@@ -1,0 +1,1317 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="실습 — 건강 불평등 가운데 불공정한 몫" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book8/09-health/python-notebook.html" />
+<meta property="og:site_name" content="기회 불평등 측정" />
+<meta property="og:description" content="이 주피터 노트북 파일은 9장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 이 실습 코드는 9장의 원 연구인 Jusot et al. (2013)의 계산을 시뮬레이션 데이터로 해 본다. 원 연구는 2006년 프랑스 건강·의료·보..." />
+<meta name="description" content="이 주피터 노트북 파일은 9장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 이 실습 코드는 9장의 원 연구인 Jusot et al. (2013)의 계산을 시뮬레이션 데이터로 해 본다. 원 연구는 2006년 프랑스 건강·의료·보..." />
+
+    <title>실습 — 건강 불평등 가운데 불공정한 몫 &#8212; 기회 불평등 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6483c133" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '09-health/python-notebook';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="10장 인종·민족·이민: 출신이 만드는 기회의 차이" href="../10-ethnicity/index.html" />
+    <link rel="prev" title="9장 건강: 생활 습관은 누구의 몫인가" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-types/index.html">3장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-regression/index.html">4장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-lower-bound/index.html">5장 측정값은 하한이다</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-lower-bound/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-income/index.html">6장 소득: 기회 불평등은 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-education/index.html">7장 교육: 시험 점수는 출신에 얼마나 좌우되는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-policy/index.html">8장 정책: 교육비를 어떻게 나눌 것인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">9장 건강: 생활 습관은 누구의 몫인가</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-ethnicity/index.html">10장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-ethnicity/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-growth/index.html">11장 성장: 기회 불평등은 성장을 해치는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-growth/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-conclusion/index.html">12장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-roemer/index.html">13장 John Roemer: 기회 불평등을 측정할 수 있게 한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book8" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/09-health/python-notebook.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>실습 — 건강 불평등 가운데 불공정한 몫</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 시뮬레이션 데이터 만들기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 데이터 살펴보기 — 노력은 환경과 상관되어 있다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 좋은 건강의 확률 모형 — 프로빗</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 분산 분해 — 각 몫을 어떻게 나누나</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barry">5. Barry의 관점</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#roemer">6. Roemer의 관점 — 노력에서 환경의 영향을 빼기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#swift">7. Swift의 관점 — 환경에서 노력의 영향을 빼기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">8. 세 관점 비교와 원 연구</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">9. 직접 불공정과 공정성 격차</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">10. 참값과 비교하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">11. 숫자를 바꿔 확인하기</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>실습 — 건강 불평등 가운데 불공정한 몫<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>이 주피터 노트북 파일은 9장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다.</p>
+<p>이 실습 코드는 9장의 원 연구인 Jusot et al. (2013)의 계산을 시뮬레이션 데이터로 해 본다. 원 연구는 2006년 프랑스 건강·의료·보험 조사(ESPS)의 16살 이상 6,074명으로 자가 평가 건강의 불평등을 세 몫으로 분해했다.</p>
+<ul class="simple">
+<li><p><strong>환경</strong> — 부모의 학력과 직업, 부모의 건강과 생활 습관, 어릴 때 집안 형편</p></li>
+<li><p><strong>노력</strong> — 담배를 피우지 않음, 비만이 아님, 채소를 날마다 먹음</p></li>
+<li><p><strong>인구 특성</strong> — 나이와 성별</p></li>
+</ul>
+<p>원 연구의 질문은 다음과 같다. 노력이 환경과 상관되어 있을 때(아버지가 담배를 피운 사람은 담배를 피우는 비율이 높다), 그 상관된 부분을 누구의 책임으로 볼 것인가? 원 연구는 세 학자의 답에 따라 차례로 계산한다.</p>
+<ul class="simple">
+<li><p><strong>Barry</strong> — 지금의 생활 습관은 모두 본인의 책임이라고 보았다. 흡연이 아버지의 영향을 받았더라도 책임이 줄지 않는다는 것이다.</p></li>
+<li><p><strong>Roemer</strong> — 노력 가운데 환경으로 설명되는 부분은 환경의 몫이라고 본다. 본인의 책임은 같은 환경의 사람들보다 더 노력한 부분뿐이다(3장 3절의 “유형 안의 순위”).</p></li>
+<li><p><strong>Swift</strong> — 부모가 자녀에게 좋은 습관을 물려준 것은 가족의 자유로 존중해야 한다고 보았다. 이 관점에서는 환경 가운데 자녀의 생활 습관과 상관된 부분을 환경의 몫에서 뺀다.</p></li>
+</ul>
+<p>이 실습 코드는 원 연구의 데이터 대신, 원 연구의 구조를 본뜬 시뮬레이션 데이터를 사용한다. 이 책은 실제 데이터를 PISA와 브라질 PNAD에만 사용한다. 시뮬레이션에는 장점도 있다. 건강을 만드는 식을 이 장이 정했으므로, 계산 결과를 참값과 비교할 수 있다. 다만 시뮬레이션에서 나온 몫의 크기는 이 장이 정한 계수에서 나온 것이고, 프랑스의 건강 불평등에 관한 증거가 아니다.</p>
+<ol class="arabic simple">
+<li><p>시뮬레이션 데이터 만들기</p></li>
+<li><p>데이터 살펴보기 — 노력은 환경과 상관되어 있다</p></li>
+<li><p>좋은 건강의 확률 모형 — 프로빗</p></li>
+<li><p>분산 분해 — 각 몫을 어떻게 나누나</p></li>
+<li><p>Barry의 관점</p></li>
+<li><p>Roemer의 관점 — 노력에서 환경의 영향을 빼기</p></li>
+<li><p>Swift의 관점 — 환경에서 노력의 영향을 빼기</p></li>
+<li><p>세 관점 비교와 원 연구</p></li>
+<li><p>직접 불공정과 공정성 격차</p></li>
+<li><p>참값과 비교하기</p></li>
+<li><p>숫자를 바꿔 확인하기</p></li>
+</ol>
+<p>원 연구의 수치는 워킹페이퍼판(IRDES Working Paper 33, 2010)의 표 V에서 가져왔다.</p>
+<section id="id2">
+<h2>준비 — 패키지와 글꼴<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>matplotlib의 한글 글꼴은 윈도우는 맑은 고딕(<code class="docutils literal notranslate"><span class="pre">Malgun</span> <span class="pre">Gothic</span></code>), 맥은 애플고딕(<code class="docutils literal notranslate"><span class="pre">AppleGothic</span></code>)을 사용한다. Colab은 새 셀에서 <code class="docutils literal notranslate"><span class="pre">!apt-get</span> <span class="pre">-qq</span> <span class="pre">install</span> <span class="pre">fonts-nanum</span></code>을 실행하고 런타임을 다시 시작한 뒤 <code class="docutils literal notranslate"><span class="pre">NanumGothic</span></code>을 지정한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                       <span class="c1"># 수치 계산</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>                      <span class="c1"># 표(데이터프레임) 다루기</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>             <span class="c1"># 프로빗 회귀</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>          <span class="c1"># 그림</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.family'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Malgun Gothic'</span>   <span class="c1"># 윈도우. 맥은 'AppleGothic'</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.unicode_minus'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>      <span class="c1"># 음수 부호(-) 깨짐 방지</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>          <span class="c1"># 축선을 기본(0.8)의 70%로</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'xtick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'ytick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'lines.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.12</span>         <span class="c1"># 선을 책 그림과 같은 굵기로(기본 1.5)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.top'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>         <span class="c1"># 위·오른쪽 축선은 그리지 않는다</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.right'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.size'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>                 <span class="c1"># 축 이름·눈금·제목은 8.5pt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.titlesize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'legend.fontsize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">7.5</span>           <span class="c1"># 범례·이름표는 7.5pt</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h2>1. 시뮬레이션 데이터 만들기<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 3절의 ‘시뮬레이션 데이터’</p>
+<p>원 연구의 변수와 비율을 본떠 6,074명을 만든다. 비율은 원 연구의 기술 통계(응답자의 70% 이상이 건강이 좋다고 답함, 73%가 비흡연, 87%가 비만 아님, 77%가 채소를 날마다 먹음, 아버지의 30% 남짓이 음주 문제, 60% 남짓이 흡연)에 가깝게 맞췄다.</p>
+<p><strong>집안 배경</strong> — 각 사람에게 데이터에 넣지 않는 집안 배경 <span class="math notranslate nohighlight">\(s\)</span>를 표준정규분포에서 뽑는다. 환경 변수들은 모두 이 <span class="math notranslate nohighlight">\(s\)</span>와 상관되어 있다. <span class="math notranslate nohighlight">\(s\)</span>가 클수록 어머니 학력과 아버지 직업의 범주가 높고, 형편이 어려웠을 확률과 부모의 건강이 나빴을 확률이 낮다.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>변수</p></th>
+<th class="head"><p>뜻</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>나이, 여성</p></td>
+<td><p>인구 특성. 18~85살, 여성 59%</p></td>
+</tr>
+<tr class="row-odd"><td><p>어머니학력</p></td>
+<td><p>0 학교 중퇴 / 1 초등 / 2 중등 전기 / 3 중등 후기 / 4 대학</p></td>
+</tr>
+<tr class="row-even"><td><p>아버지직업</p></td>
+<td><p>0 농민 / 1 단순 노무 / 2 수공업 / 3 사무직 / 4 준전문직 / 5 관리직</p></td>
+</tr>
+<tr class="row-odd"><td><p>형편어려움</p></td>
+<td><p>12살 때 집안 형편이 어려웠다</p></td>
+</tr>
+<tr class="row-even"><td><p>부모건강나쁨</p></td>
+<td><p>12살 때 부모의 건강이 보통 이하였다</p></td>
+</tr>
+<tr class="row-odd"><td><p>아버지음주</p></td>
+<td><p>아버지에게 음주 문제가 있었다</p></td>
+</tr>
+<tr class="row-even"><td><p>아버지흡연</p></td>
+<td><p>아버지가 담배를 피웠다</p></td>
+</tr>
+<tr class="row-odd"><td><p>비흡연, 비만아님, 채소</p></td>
+<td><p>노력. 지금의 생활 습관</p></td>
+</tr>
+<tr class="row-even"><td><p>건강좋음</p></td>
+<td><p>자가 평가 건강이 “좋다” 이상</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>노력</strong> — 생활 습관도 집안 배경과 부모의 습관에 영향을 받게 만든다. 아버지가 담배를 피웠으면 본인이 담배를 피울 확률이 높고, 아버지에게 음주 문제가 있었으면 비만일 확률이 높다. 이 상관이 이 장이 다루는 문제다.</p>
+<p><strong>건강</strong> — 잠재 건강 <span class="math notranslate nohighlight">\(H^*\)</span>를 인구 특성, 환경, 노력의 합에 운(표준정규)을 더해 만들고, <span class="math notranslate nohighlight">\(H^* &gt; 0\)</span>이면 건강이 “좋다”고 답한다고 본다. 3절의 프로빗 모형은 이 식과 같다.</p>
+<p><code class="docutils literal notranslate"><span class="pre">seed</span></code>를 고정했으므로 누가 실행해도 같은 데이터가 나온다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2006</span><span class="p">)</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">6074</span>
+<span class="n">noise</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>
+
+<span class="n">age</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">86</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>                     <span class="c1"># 18~85살</span>
+<span class="n">female</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">0.59</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="n">noise</span><span class="p">()</span>                                       <span class="c1"># 데이터에 넣지 않는 집안 배경</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">cut</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="p">):</span>                                    <span class="c1"># x를 분위 경계 q로 잘라 0, 1, 2, ...</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">quantile</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">q</span><span class="p">))</span>
+
+<span class="n">mother_edu</span> <span class="o">=</span> <span class="n">cut</span><span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">noise</span><span class="p">(),</span> <span class="p">[</span><span class="mf">.25</span><span class="p">,</span> <span class="mf">.60</span><span class="p">,</span> <span class="mf">.80</span><span class="p">,</span> <span class="mf">.90</span><span class="p">])</span>           <span class="c1"># 0~4</span>
+<span class="n">father_occ</span> <span class="o">=</span> <span class="n">cut</span><span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">noise</span><span class="p">(),</span> <span class="p">[</span><span class="mf">.20</span><span class="p">,</span> <span class="mf">.45</span><span class="p">,</span> <span class="mf">.57</span><span class="p">,</span> <span class="mf">.75</span><span class="p">,</span> <span class="mf">.88</span><span class="p">])</span>      <span class="c1"># 0~5</span>
+<span class="n">hardship</span> <span class="o">=</span> <span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mf">0.15</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">parent_ill</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.75</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">father_alc</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.55</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">father_smk</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.1</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># 노력: 집안 배경과 부모의 습관에 영향을 받는다</span>
+<span class="n">nonsmoker</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.62</span> <span class="o">+</span> <span class="mf">0.10</span> <span class="o">*</span> <span class="n">s</span> <span class="o">-</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">father_smk</span> <span class="o">-</span> <span class="mf">0.004</span> <span class="o">*</span> <span class="p">(</span><span class="n">age</span> <span class="o">-</span> <span class="mi">50</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">female</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">nonobese</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.45</span> <span class="o">+</span> <span class="mf">0.17</span> <span class="o">*</span> <span class="n">s</span> <span class="o">-</span> <span class="mf">0.012</span> <span class="o">*</span> <span class="p">(</span><span class="n">age</span> <span class="o">-</span> <span class="mi">50</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">father_alc</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">veg</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.55</span> <span class="o">+</span> <span class="mf">0.14</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="mf">0.010</span> <span class="o">*</span> <span class="p">(</span><span class="n">age</span> <span class="o">-</span> <span class="mi">50</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.30</span> <span class="o">*</span> <span class="n">female</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="c1"># 잠재 건강 = 인구 특성 + 환경 + 노력 + 운</span>
+<span class="n">true</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'demo'</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.023</span> <span class="o">*</span> <span class="p">(</span><span class="n">age</span> <span class="o">-</span> <span class="mi">50</span><span class="p">)</span> <span class="o">-</span> <span class="mf">0.04</span> <span class="o">*</span> <span class="n">female</span><span class="p">,</span>
+        <span class="s1">'circ'</span><span class="p">:</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">mother_edu</span> <span class="o">+</span> <span class="mf">0.065</span> <span class="o">*</span> <span class="n">father_occ</span> <span class="o">-</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">hardship</span> <span class="o">-</span> <span class="mf">0.40</span> <span class="o">*</span> <span class="n">parent_ill</span>
+                <span class="o">-</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">father_alc</span> <span class="o">-</span> <span class="mf">0.04</span> <span class="o">*</span> <span class="n">father_smk</span><span class="p">,</span>
+        <span class="s1">'effort'</span><span class="p">:</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">nonsmoker</span> <span class="o">+</span> <span class="mf">0.28</span> <span class="o">*</span> <span class="n">nonobese</span> <span class="o">+</span> <span class="mf">0.10</span> <span class="o">*</span> <span class="n">veg</span><span class="p">}</span>
+<span class="n">H_star</span> <span class="o">=</span> <span class="mf">0.25</span> <span class="o">+</span> <span class="n">true</span><span class="p">[</span><span class="s1">'demo'</span><span class="p">]</span> <span class="o">+</span> <span class="n">true</span><span class="p">[</span><span class="s1">'circ'</span><span class="p">]</span> <span class="o">+</span> <span class="n">true</span><span class="p">[</span><span class="s1">'effort'</span><span class="p">]</span> <span class="o">+</span> <span class="n">noise</span><span class="p">()</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'나이'</span><span class="p">:</span> <span class="n">age</span><span class="p">,</span> <span class="s1">'여성'</span><span class="p">:</span> <span class="n">female</span><span class="p">,</span> <span class="s1">'어머니학력'</span><span class="p">:</span> <span class="n">mother_edu</span><span class="p">,</span> <span class="s1">'아버지직업'</span><span class="p">:</span> <span class="n">father_occ</span><span class="p">,</span>
+                  <span class="s1">'형편어려움'</span><span class="p">:</span> <span class="n">hardship</span><span class="p">,</span> <span class="s1">'부모건강나쁨'</span><span class="p">:</span> <span class="n">parent_ill</span><span class="p">,</span> <span class="s1">'아버지음주'</span><span class="p">:</span> <span class="n">father_alc</span><span class="p">,</span>
+                  <span class="s1">'아버지흡연'</span><span class="p">:</span> <span class="n">father_smk</span><span class="p">,</span> <span class="s1">'비흡연'</span><span class="p">:</span> <span class="n">nonsmoker</span><span class="p">,</span> <span class="s1">'비만아님'</span><span class="p">:</span> <span class="n">nonobese</span><span class="p">,</span> <span class="s1">'채소'</span><span class="p">:</span> <span class="n">veg</span><span class="p">,</span>
+                  <span class="s1">'건강좋음'</span><span class="p">:</span> <span class="p">(</span><span class="n">H_star</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)})</span>
+<span class="n">d</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>나이        51.54
+여성         0.59
+어머니학력      1.45
+아버지직업      2.15
+형편어려움      0.45
+부모건강나쁨     0.25
+아버지음주      0.30
+아버지흡연      0.60
+비흡연        0.74
+비만아님       0.90
+채소         0.75
+건강좋음       0.72
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h2>2. 데이터 살펴보기 — 노력은 환경과 상관되어 있다<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 4절(노력은 환경과 상관되어 있다)</p>
+<p>어머니 학력에 따라 건강이 좋은 사람의 비율과 생활 습관이 어떻게 다른지 확인한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'어머니학력'</span><span class="p">)[[</span><span class="s1">'건강좋음'</span><span class="p">,</span> <span class="s1">'비흡연'</span><span class="p">,</span> <span class="s1">'비만아님'</span><span class="p">,</span> <span class="s1">'채소'</span><span class="p">]]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>건강좋음</th>
+      <th>비흡연</th>
+      <th>비만아님</th>
+      <th>채소</th>
+    </tr>
+    <tr>
+      <th>어머니학력</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.58</td>
+      <td>0.70</td>
+      <td>0.86</td>
+      <td>0.70</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>0.71</td>
+      <td>0.73</td>
+      <td>0.90</td>
+      <td>0.75</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>0.78</td>
+      <td>0.77</td>
+      <td>0.92</td>
+      <td>0.78</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>0.85</td>
+      <td>0.76</td>
+      <td>0.94</td>
+      <td>0.78</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>0.88</td>
+      <td>0.80</td>
+      <td>0.93</td>
+      <td>0.80</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s1">'아버지가 담배를 피웠을 때 본인 비흡연 비율:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s1">'아버지흡연'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s1">'비흡연'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'아버지가 담배를 안 피웠을 때 본인 비흡연 비율:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s1">'아버지흡연'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s1">'비흡연'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>아버지가 담배를 피웠을 때 본인 비흡연 비율: 0.71
+아버지가 담배를 안 피웠을 때 본인 비흡연 비율: 0.78
+</pre></div>
+</div>
+</div>
+</div>
+<p>어머니 학력이 높을수록 건강이 좋다고 답한 사람의 비율이 높고, 건강에 이로운 생활 습관의 비율도 높다. 아버지가 담배를 피운 사람은 본인이 담배를 피우는 비율도 높다(29%와 22%). 그러므로 담배를 피우지 않는 사람과 피우는 사람의 건강 차이 가운데 일부는 집안 배경의 차이일 수 있다. 이 상관을 어떻게 다루느냐에 따라 Barry, Roemer, Swift의 답이 달라진다.</p>
+</section>
+<section id="id5">
+<h2>3. 좋은 건강의 확률 모형 — 프로빗<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 5절의 ‘프로빗 — 관찰할 수 없는 건강 점수’</p>
+<p>결과 변수가 0과 1의 두 값이므로 최소제곱 회귀 대신 프로빗 모형을 사용한다. 프로빗 모형은 1절에서 데이터를 만든 식과 같다. 관찰할 수 없는 잠재 건강</p>
+<div class="math notranslate nohighlight">
+\[H^* = \alpha + C\beta + E\delta + D\eta + \varepsilon,\qquad \varepsilon \sim N(0, 1)\]</div>
+<p>이 0보다 크면 “좋다”고 답한다고 본다. 추정한 계수로 각 사람의 잠재 건강 예측값 <span class="math notranslate nohighlight">\(\hat H = C\hat\beta + E\hat\delta + D\hat\eta\)</span>를 만들 수 있다. 이 값은 세 부분의 합이므로 환경 부분 <span class="math notranslate nohighlight">\(\hat H_C = C\hat\beta\)</span>, 노력 부분 <span class="math notranslate nohighlight">\(\hat H_E = E\hat\delta\)</span>, 인구 특성 부분 <span class="math notranslate nohighlight">\(\hat H_D = D\hat\eta\)</span>로 나눌 수 있다. 그래서 원 연구는 0과 1의 결과 대신 이 예측값의 불평등을 측정한다.</p>
+<p>설명 변수 표를 만든다. 어머니 학력과 아버지 직업은 범주이므로 더미 변수로 바꾼다. 나이는 나이와 그 제곱을 넣는다(원 연구는 여섯 나이 구간의 더미 변수를 넣었다).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">D</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'나이'</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s1">'나이'</span><span class="p">],</span> <span class="s1">'나이제곱'</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s1">'나이'</span><span class="p">]</span><span class="o">**</span><span class="mi">2</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="s1">'여성'</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s1">'여성'</span><span class="p">]})</span>
+<span class="n">C</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'어머니학력'</span><span class="p">],</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'어머니학력'</span><span class="p">,</span> <span class="n">drop_first</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+               <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'아버지직업'</span><span class="p">],</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'아버지직업'</span><span class="p">,</span> <span class="n">drop_first</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+               <span class="n">d</span><span class="p">[[</span><span class="s1">'형편어려움'</span><span class="p">,</span> <span class="s1">'부모건강나쁨'</span><span class="p">,</span> <span class="s1">'아버지음주'</span><span class="p">,</span> <span class="s1">'아버지흡연'</span><span class="p">]]],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">E</span> <span class="o">=</span> <span class="n">d</span><span class="p">[[</span><span class="s1">'비흡연'</span><span class="p">,</span> <span class="s1">'비만아님'</span><span class="p">,</span> <span class="s1">'채소'</span><span class="p">]]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'환경 변수'</span><span class="p">,</span> <span class="n">C</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'개, 노력 변수'</span><span class="p">,</span> <span class="n">E</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'개, 인구 특성'</span><span class="p">,</span> <span class="n">D</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'개'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>환경 변수 13 개, 노력 변수 3 개, 인구 특성 3 개
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id6">
+<h2>4. 분산 분해 — 각 몫을 어떻게 나누나<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 5절의 ‘분산을 원천별로 나누기’</p>
+<p>건강 불평등은 <span class="math notranslate nohighlight">\(\hat H\)</span>의 분산으로 측정한다. 소득에는 MLD처럼 비율로 측정하는 지수를 사용했다. 건강에서는 모든 사람의 건강이 같은 양만큼 좋아져도 불평등은 그대로라고 본다면 분산이 알맞다(본문 2절).</p>
+<p><span class="math notranslate nohighlight">\(\hat H = \hat H_C + \hat H_E + \hat H_D\)</span>이므로 분산은 다음처럼 분해된다(분산의 자연 분해).</p>
+<div class="math notranslate nohighlight">
+\[\operatorname{Var}(\hat H) = \operatorname{Cov}(\hat H_C, \hat H) + \operatorname{Cov}(\hat H_E, \hat H) + \operatorname{Cov}(\hat H_D, \hat H)\]</div>
+<p>각 공분산을 전체 분산으로 나눈 것이 그 원천의 몫이다. 세 몫을 더하면 정확히 1이 된다. 환경 부분과 노력 부분이 상관되어 있으면 둘의 공분산 항 <span class="math notranslate nohighlight">\(2\operatorname{Cov}(\hat H_C, \hat H_E)\)</span>는 두 몫에 반씩 들어간다.</p>
+<p>5~7절에서 세 번 사용할 함수를 만든다. 환경 표와 노력 표를 받아 프로빗을 추정하고 세 몫을 돌려준다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">y</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s1">'건강좋음'</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">decompose</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">):</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">add_constant</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">,</span> <span class="n">D</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">Probit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">params</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'환경'</span><span class="p">:</span> <span class="n">C</span> <span class="o">@</span> <span class="n">b</span><span class="p">[</span><span class="n">C</span><span class="o">.</span><span class="n">columns</span><span class="p">],</span> <span class="s1">'노력'</span><span class="p">:</span> <span class="n">E</span> <span class="o">@</span> <span class="n">b</span><span class="p">[</span><span class="n">E</span><span class="o">.</span><span class="n">columns</span><span class="p">],</span> <span class="s1">'인구 특성'</span><span class="p">:</span> <span class="n">D</span> <span class="o">@</span> <span class="n">b</span><span class="p">[</span><span class="n">D</span><span class="o">.</span><span class="n">columns</span><span class="p">]}</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>                                      <span class="c1"># 잠재 건강 예측값</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span> <span class="o">+</span> <span class="s1">'의 몫'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">H</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">parts</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">out</span><span class="p">[</span><span class="s1">'분산'</span><span class="p">]</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">parts</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="barry">
+<h2>5. Barry의 관점<a class="headerlink" href="#barry" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 6절의 ‘Barry — 지금의 습관은 본인의 책임’</p>
+<p>Barry의 관점에서는 지금의 생활 습관을 그대로 노력으로 본다. 원 연구의 식(2)이다. 환경, 노력, 인구 특성을 그대로 넣고 추정한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">barry</span><span class="p">,</span> <span class="n">m_barry</span><span class="p">,</span> <span class="n">parts_barry</span> <span class="o">=</span> <span class="n">decompose</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span>
+<span class="n">truth</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s1">'비흡연'</span><span class="p">:</span> <span class="mf">0.20</span><span class="p">,</span> <span class="s1">'비만아님'</span><span class="p">:</span> <span class="mf">0.28</span><span class="p">,</span> <span class="s1">'채소'</span><span class="p">:</span> <span class="mf">0.10</span><span class="p">,</span> <span class="s1">'어머니학력_4'</span><span class="p">:</span> <span class="mf">0.60</span><span class="p">,</span> <span class="s1">'아버지직업_5'</span><span class="p">:</span> <span class="mf">0.325</span><span class="p">,</span>
+                   <span class="s1">'형편어려움'</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.20</span><span class="p">,</span> <span class="s1">'부모건강나쁨'</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.40</span><span class="p">,</span> <span class="s1">'아버지음주'</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.20</span><span class="p">,</span> <span class="s1">'아버지흡연'</span><span class="p">:</span> <span class="o">-</span><span class="mf">0.04</span><span class="p">})</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'계수'</span><span class="p">:</span> <span class="n">m_barry</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">truth</span><span class="o">.</span><span class="n">index</span><span class="p">],</span> <span class="s1">'표준오차'</span><span class="p">:</span> <span class="n">m_barry</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="n">truth</span><span class="o">.</span><span class="n">index</span><span class="p">],</span>
+                    <span class="s1">'참값'</span><span class="p">:</span> <span class="n">truth</span><span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">barry</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>            계수   표준오차     참값
+비흡연      0.224  0.042  0.200
+비만아님     0.300  0.058  0.280
+채소       0.076  0.044  0.100
+어머니학력_4  0.447  0.094  0.600
+아버지직업_5  0.397  0.089  0.325
+형편어려움   -0.130  0.042 -0.200
+부모건강나쁨  -0.429  0.042 -0.400
+아버지음주   -0.138  0.041 -0.200
+아버지흡연   -0.111  0.039 -0.040
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>환경의 몫       0.444
+노력의 몫       0.074
+인구 특성의 몫    0.481
+분산          0.445
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>계수를 1절에서 정한 참값과 비교해 보자. 어머니학력_4는 어머니가 대학을 나온 경우(학교 중퇴와 비교), 아버지직업_5는 관리직(농민과 비교)이다. 추정값과 참값의 차이는 모두 표준오차의 두 배보다 작다.</p>
+</section>
+<section id="roemer">
+<h2>6. Roemer의 관점 — 노력에서 환경의 영향을 빼기<a class="headerlink" href="#roemer" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 6절의 ‘Roemer — 습관 가운데 환경의 영향은 환경의 몫’</p>
+<p>Roemer의 관점에서 노력으로 인정하는 것은 “같은 환경의 사람들보다 더 노력한 부분”뿐이다. 그래서 먼저 각 노력 변수를 환경으로 회귀하는 보조 회귀를 추정하고, 그 잔차(환경으로 설명되지 않는 부분)를 새 노력 변수로 사용한다. 원 연구의 식(3)과 (4)다.</p>
+<div class="math notranslate nohighlight">
+\[E = \kappa + C\lambda + \nu \quad\Rightarrow\quad \hat\nu = E - \hat\kappa - C\hat\lambda\]</div>
+<p>원 연구는 보조 회귀도 프로빗으로 추정하고 그 일반화 잔차를 사용한다. 이 실습 코드는 계산을 간단히 하려고 최소제곱법(선형 확률 모형)의 잔차를 사용한다. 원 연구처럼 인구 특성은 보조 회귀에 넣지 않는다. 원 연구는 성별이나 나이를 건강에 해로운 생활 습관의 책임을 줄이는 사유로 보지 않는다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">residualize</span><span class="p">(</span><span class="n">Y</span><span class="p">,</span> <span class="n">X</span><span class="p">):</span>
+    <span class="c1"># Y의 각 열을 X로 회귀하고 잔차를 돌려준다</span>
+    <span class="n">Xc</span> <span class="o">=</span> <span class="n">sm</span><span class="o">.</span><span class="n">add_constant</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="n">sm</span><span class="o">.</span><span class="n">OLS</span><span class="p">(</span><span class="n">Y</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">Xc</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">resid</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">Y</span><span class="o">.</span><span class="n">columns</span><span class="p">})</span>
+
+<span class="n">E_roemer</span> <span class="o">=</span> <span class="n">residualize</span><span class="p">(</span><span class="n">E</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>          <span class="c1"># 환경으로 설명되지 않는 노력</span>
+<span class="n">roemer</span><span class="p">,</span> <span class="n">m_roemer</span><span class="p">,</span> <span class="n">parts_roemer</span> <span class="o">=</span> <span class="n">decompose</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E_roemer</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">roemer</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>환경의 몫       0.465
+노력의 몫       0.054
+인구 특성의 몫    0.481
+분산          0.445
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>Barry의 관점과 비교하면 환경의 몫은 44.4%에서 46.5%로 커지고 노력의 몫은 7.4%에서 5.4%로 작아진다. 노력 가운데 환경과 상관된 부분이 환경의 몫에 들어갔기 때문이다. 노력의 계수는 그대로이고, 환경의 계수는 환경이 노력을 거쳐 미치는 영향만큼 달라진다. 보조 회귀를 최소제곱법으로 추정해 그 잔차를 넣었으므로, 프로빗에서도 노력의 계수는 정확히 같다(원 연구처럼 보조 회귀도 프로빗으로 추정한 일반화 잔차를 넣으면 근사로만 성립한다). 확인해 보자.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Barry'</span><span class="p">:</span> <span class="n">m_barry</span><span class="o">.</span><span class="n">params</span><span class="p">[[</span><span class="s1">'비흡연'</span><span class="p">,</span> <span class="s1">'비만아님'</span><span class="p">,</span> <span class="s1">'아버지흡연'</span><span class="p">,</span> <span class="s1">'아버지음주'</span><span class="p">]],</span>
+              <span class="s1">'Roemer'</span><span class="p">:</span> <span class="n">m_roemer</span><span class="o">.</span><span class="n">params</span><span class="p">[[</span><span class="s1">'비흡연'</span><span class="p">,</span> <span class="s1">'비만아님'</span><span class="p">,</span> <span class="s1">'아버지흡연'</span><span class="p">,</span> <span class="s1">'아버지음주'</span><span class="p">]]})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Barry</th>
+      <th>Roemer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>비흡연</th>
+      <td>0.224</td>
+      <td>0.224</td>
+    </tr>
+    <tr>
+      <th>비만아님</th>
+      <td>0.300</td>
+      <td>0.300</td>
+    </tr>
+    <tr>
+      <th>아버지흡연</th>
+      <td>-0.111</td>
+      <td>-0.126</td>
+    </tr>
+    <tr>
+      <th>아버지음주</th>
+      <td>-0.138</td>
+      <td>-0.144</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>아버지흡연의 계수는 Barry의 관점의 −0.111에서 Roemer의 관점의 −0.126으로 절댓값이 커진다. 아버지가 담배를 피우면 자녀가 담배를 피울 확률이 높고, 자녀의 흡연을 거쳐 건강이 나빠지는 간접 효과까지 아버지흡연의 계수에 들어갔기 때문이다.</p>
+</section>
+<section id="swift">
+<h2>7. Swift의 관점 — 환경에서 노력의 영향을 빼기<a class="headerlink" href="#swift" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 6절의 ‘Swift — 물려준 습관은 가족의 자유’</p>
+<p>Swift는 부모가 자녀에게 좋은 습관을 물려주는 것을 가족이 누릴 자유라고 보았다. 그러므로 이 관점에서는 환경 가운데 자녀의 생활 습관과 상관된 부분을 환경의 몫에서 뺀다. 계산은 6절과 반대로 한다. 각 환경 변수를 노력으로 회귀한 잔차를 새 환경 변수로 사용한다. 원 연구의 식(5)와 (6)이다.</p>
+<div class="math notranslate nohighlight">
+\[C = \gamma + E\xi + \zeta \quad\Rightarrow\quad \hat\zeta = C - \hat\gamma - E\hat\xi\]</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">C_swift</span> <span class="o">=</span> <span class="n">residualize</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span>           <span class="c1"># 노력으로 설명되지 않는 환경</span>
+<span class="n">swift</span><span class="p">,</span> <span class="n">m_swift</span><span class="p">,</span> <span class="n">parts_swift</span> <span class="o">=</span> <span class="n">decompose</span><span class="p">(</span><span class="n">C_swift</span><span class="p">,</span> <span class="n">E</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">swift</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>환경의 몫       0.412
+노력의 몫       0.106
+인구 특성의 몫    0.481
+분산          0.445
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>Swift의 관점에서는 세 관점 가운데 노력의 몫(10.6%)이 가장 크고 환경의 몫(41.2%)이 가장 작다. 환경과 노력이 상관된 부분이 모두 노력의 몫에 들어갔기 때문이다.</p>
+</section>
+<section id="id7">
+<h2>8. 세 관점 비교와 원 연구<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 7절(세 관점의 결과)</p>
+<p>세 결과를 한 표와 그림으로 모으고, 원 연구 표 V와 비교한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ours</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Barry'</span><span class="p">:</span> <span class="n">barry</span><span class="p">,</span> <span class="s1">'Roemer'</span><span class="p">:</span> <span class="n">roemer</span><span class="p">,</span> <span class="s1">'Swift'</span><span class="p">:</span> <span class="n">swift</span><span class="p">})</span><span class="o">.</span><span class="n">T</span>
+<span class="n">paper</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'환경의 몫'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.457</span><span class="p">,</span> <span class="mf">0.464</span><span class="p">,</span> <span class="mf">0.445</span><span class="p">],</span> <span class="s1">'노력의 몫'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.067</span><span class="p">,</span> <span class="mf">0.061</span><span class="p">,</span> <span class="mf">0.081</span><span class="p">],</span>
+                      <span class="s1">'인구 특성의 몫'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.476</span><span class="p">,</span> <span class="mf">0.474</span><span class="p">,</span> <span class="mf">0.473</span><span class="p">],</span> <span class="s1">'분산'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.435</span><span class="p">,</span> <span class="mf">0.435</span><span class="p">,</span> <span class="mf">0.437</span><span class="p">]},</span>
+                     <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'Barry'</span><span class="p">,</span> <span class="s1">'Roemer'</span><span class="p">,</span> <span class="s1">'Swift'</span><span class="p">])</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">({</span><span class="s1">'이 실습 코드'</span><span class="p">:</span> <span class="n">ours</span><span class="p">,</span> <span class="s1">'원 연구(표 V)'</span><span class="p">:</span> <span class="n">paper</span><span class="p">},</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead tr th {
+        text-align: left;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr>
+      <th></th>
+      <th colspan="4" halign="left">이 실습 코드</th>
+      <th colspan="4" halign="left">원 연구(표 V)</th>
+    </tr>
+    <tr>
+      <th></th>
+      <th>환경의 몫</th>
+      <th>노력의 몫</th>
+      <th>인구 특성의 몫</th>
+      <th>분산</th>
+      <th>환경의 몫</th>
+      <th>노력의 몫</th>
+      <th>인구 특성의 몫</th>
+      <th>분산</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Barry</th>
+      <td>0.444</td>
+      <td>0.074</td>
+      <td>0.481</td>
+      <td>0.445</td>
+      <td>0.457</td>
+      <td>0.067</td>
+      <td>0.476</td>
+      <td>0.435</td>
+    </tr>
+    <tr>
+      <th>Roemer</th>
+      <td>0.465</td>
+      <td>0.054</td>
+      <td>0.481</td>
+      <td>0.445</td>
+      <td>0.464</td>
+      <td>0.061</td>
+      <td>0.474</td>
+      <td>0.435</td>
+    </tr>
+    <tr>
+      <th>Swift</th>
+      <td>0.412</td>
+      <td>0.106</td>
+      <td>0.481</td>
+      <td>0.445</td>
+      <td>0.445</td>
+      <td>0.081</td>
+      <td>0.473</td>
+      <td>0.437</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.5</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">))</span>
+<span class="n">left</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">colors</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'환경의 몫'</span><span class="p">:</span> <span class="s1">'#08306B'</span><span class="p">,</span> <span class="s1">'노력의 몫'</span><span class="p">:</span> <span class="s1">'#6BAED6'</span><span class="p">,</span> <span class="s1">'인구 특성의 몫'</span><span class="p">:</span> <span class="s1">'#BDD7EE'</span><span class="p">}</span>   <span class="c1"># 진하기가 다른 파랑으로 구분한다. 흑백으로 인쇄해도 구별된다</span>
+<span class="k">for</span> <span class="n">col</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">ours</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">ours</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">left</span><span class="o">=</span><span class="n">left</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mf">0.65</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.56</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">col</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'의 몫'</span><span class="p">,</span> <span class="s1">''</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">ours</span><span class="p">[</span><span class="n">col</span><span class="p">]):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">left</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">v</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">v</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span>
+                <span class="n">color</span><span class="o">=</span><span class="s1">'white'</span> <span class="k">if</span> <span class="n">col</span> <span class="o">==</span> <span class="s1">'환경의 몫'</span> <span class="k">else</span> <span class="s1">'black'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>
+    <span class="n">left</span> <span class="o">+=</span> <span class="n">ours</span><span class="p">[</span><span class="n">col</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xticklabels</span><span class="p">([</span><span class="s1">'0'</span><span class="p">,</span> <span class="s1">'20'</span><span class="p">,</span> <span class="s1">'40'</span><span class="p">,</span> <span class="s1">'60'</span><span class="p">,</span> <span class="s1">'80'</span><span class="p">,</span> <span class="s1">'100'</span><span class="p">])</span>   <span class="c1"># 이름표가 %이므로 축도 %로</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'잠재 건강 예측값의 분산 가운데 몫(%)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">ncol</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s1">'lower center'</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/dc5779565a1d8e06d977fccd4a39df863f55c53e24c95dc8277398f9b87fb8c8.png" src="../_images/dc5779565a1d8e06d977fccd4a39df863f55c53e24c95dc8277398f9b87fb8c8.png" />
+</div>
+</div>
+<p>결과의 방향은 원 연구와 같다.</p>
+<ul class="simple">
+<li><p>환경의 몫은 Roemer에서 가장 크고 Swift에서 가장 작다. 노력의 몫은 그 반대다.</p></li>
+<li><p>관점에 따른 환경의 몫의 차이는 이 실습에서 5.3%포인트, 원 연구에서 1.9%포인트다. 원 연구는 이 데이터에서는 어느 관점을 선택하든 큰 차이가 없다고 결론지었다.</p></li>
+<li><p>어느 관점에서든 환경의 몫(41~47%)이 노력의 몫(5~11%)보다 크다. 원 연구는 모형의 설정을 바꿔도 노력의 몫이 11.5%를 넘지 않았다고 보고했다.</p></li>
+<li><p>나머지 절반쯤은 인구 특성(나이와 성별)의 몫이다. 나이에 따른 건강 차이를 공정하다고 볼지 불공정하다고 볼지는 이 계산으로 정할 수 없다. 원 연구는 이 몫을 따로 둔다.</p></li>
+</ul>
+<p>시뮬레이션에서 세 관점의 차이가 원 연구보다 큰 것은 1절에서 정한 계수에서 나온 결과이고, 프랑스 데이터의 성질이 아니다. 노력과 환경이 상관되어 있지 않다면 세 관점의 결과는 거의 같다(11절의 1번 문제).</p>
+</section>
+<section id="id8">
+<h2>9. 직접 불공정과 공정성 격차<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 8절(직접 불공정과 공정성 격차)</p>
+<p>Fleurbaey and Schokkaert (2009)는 불공정한 불평등을 측정하는 두 가지 방법을 제안했다.</p>
+<ul class="simple">
+<li><p><strong>직접 불공정</strong> — 공정한 차이(노력과 인구 특성. 이 계산에서는 원 연구를 따라 인구 특성을 공정한 쪽에 둔다)를 모두 없애고 남은 불평등. 모든 사람에게 평균적인 노력과 인구 특성을 주고 환경만 그대로 둔 분포의 불평등이다.</p></li>
+<li><p><strong>공정성 격차</strong> — 전체 불평등에서, 불공정한 차이(환경)만 없앤 분포의 불평등을 뺀 것.</p></li>
+</ul>
+<p>분산으로 측정하면 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[DU = \operatorname{Var}(\hat H_C), \qquad FG = \operatorname{Var}(\hat H) - \operatorname{Var}(\hat H - \hat H_C)\]</div>
+<p>환경 부분이 다른 부분과 상관되어 있으면 두 값은 다르다. 원 연구는 4절에서 환경의 몫을 구할 때 사용한 공분산이 정확히 두 값의 평균임을 보여 주었다. 확인해 보자.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">du_fg</span><span class="p">(</span><span class="n">parts</span><span class="p">):</span>
+    <span class="n">H</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">parts</span><span class="o">.</span><span class="n">values</span><span class="p">())</span>
+    <span class="n">HC</span> <span class="o">=</span> <span class="n">parts</span><span class="p">[</span><span class="s1">'환경'</span><span class="p">]</span>
+    <span class="n">du</span> <span class="o">=</span> <span class="n">HC</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">fg</span> <span class="o">=</span> <span class="n">H</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">H</span> <span class="o">-</span> <span class="n">HC</span><span class="p">)</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">cov</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">HC</span><span class="p">,</span> <span class="n">H</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">'DU'</span><span class="p">:</span> <span class="n">du</span><span class="p">,</span> <span class="s1">'FG'</span><span class="p">:</span> <span class="n">fg</span><span class="p">,</span> <span class="s1">'(DU+FG)/2'</span><span class="p">:</span> <span class="p">(</span><span class="n">du</span> <span class="o">+</span> <span class="n">fg</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="s1">'Cov(H_C, H)'</span><span class="p">:</span> <span class="n">cov</span><span class="p">}</span>
+
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'Barry'</span><span class="p">:</span> <span class="n">du_fg</span><span class="p">(</span><span class="n">parts_barry</span><span class="p">),</span> <span class="s1">'Roemer'</span><span class="p">:</span> <span class="n">du_fg</span><span class="p">(</span><span class="n">parts_roemer</span><span class="p">),</span>
+              <span class="s1">'Swift'</span><span class="p">:</span> <span class="n">du_fg</span><span class="p">(</span><span class="n">parts_swift</span><span class="p">)})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Barry</th>
+      <th>Roemer</th>
+      <th>Swift</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>DU</th>
+      <td>0.1851</td>
+      <td>0.2026</td>
+      <td>0.1808</td>
+    </tr>
+    <tr>
+      <th>FG</th>
+      <td>0.2105</td>
+      <td>0.2115</td>
+      <td>0.1864</td>
+    </tr>
+    <tr>
+      <th>(DU+FG)/2</th>
+      <td>0.1978</td>
+      <td>0.2070</td>
+      <td>0.1836</td>
+    </tr>
+    <tr>
+      <th>Cov(H_C, H)</th>
+      <td>0.1978</td>
+      <td>0.2070</td>
+      <td>0.1836</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>세 관점 모두에서 DU와 FG의 평균이 공분산과 같다. 그러므로 4절의 분산 분해에서 환경의 몫은 두 측정의 평균으로 해석할 수 있다.</p>
+<p>Roemer의 관점에서는 환경과 노력(잔차)이 상관되어 있지 않으므로 DU와 FG의 차이(0.009)가 환경 부분과 인구 특성 부분의 공분산에서만 생긴다. Barry의 관점에서는 환경 부분과 노력 부분이 상관되어 있어 그 차이가 0.025로 더 크다. 환경 부분과 노력 부분의 공분산이 FG에는 들어가고 DU에는 들어가지 않기 때문이다.</p>
+</section>
+<section id="id9">
+<h2>10. 참값과 비교하기<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 9절(설명되지 않은 건강)</p>
+<p>시뮬레이션에서는 1절에서 정한 계수의 참값을 알고 있다. 계수의 참값으로 Barry의 관점의 분산 분해를 하면 몫은 얼마인가?</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">H_true</span> <span class="o">=</span> <span class="n">true</span><span class="p">[</span><span class="s1">'circ'</span><span class="p">]</span> <span class="o">+</span> <span class="n">true</span><span class="p">[</span><span class="s1">'effort'</span><span class="p">]</span> <span class="o">+</span> <span class="n">true</span><span class="p">[</span><span class="s1">'demo'</span><span class="p">]</span>
+<span class="n">true_share</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">cov</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">H_true</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">H_true</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">ddof</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+              <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'환경의 몫'</span><span class="p">,</span> <span class="n">true</span><span class="p">[</span><span class="s1">'circ'</span><span class="p">]),</span> <span class="p">(</span><span class="s1">'노력의 몫'</span><span class="p">,</span> <span class="n">true</span><span class="p">[</span><span class="s1">'effort'</span><span class="p">]),</span> <span class="p">(</span><span class="s1">'인구 특성의 몫'</span><span class="p">,</span> <span class="n">true</span><span class="p">[</span><span class="s1">'demo'</span><span class="p">])]}</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'잠재 건강 H* 분산 가운데 인구 특성, 환경, 노력으로 설명되는 비율:'</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="n">H_true</span><span class="o">.</span><span class="n">var</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">H_true</span><span class="o">.</span><span class="n">var</span><span class="p">()</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>      <span class="c1"># 운의 분산은 1</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'참값으로 구한 몫'</span><span class="p">:</span> <span class="n">true_share</span><span class="p">,</span>
+              <span class="s1">'추정(Barry, 5절)'</span><span class="p">:</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">barry</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">true_share</span><span class="p">}})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>잠재 건강 H* 분산 가운데 인구 특성, 환경, 노력으로 설명되는 비율: 0.308
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>참값으로 구한 몫</th>
+      <th>추정(Barry, 5절)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>환경의 몫</th>
+      <td>0.463</td>
+      <td>0.444</td>
+    </tr>
+    <tr>
+      <th>노력의 몫</th>
+      <td>0.065</td>
+      <td>0.074</td>
+    </tr>
+    <tr>
+      <th>인구 특성의 몫</th>
+      <td>0.472</td>
+      <td>0.481</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>추정한 몫은 참값으로 구한 몫에 가깝다(차이는 모두 2%포인트보다 작다). 그러나 이것은 1절에서 건강에 직접 영향을 주는 환경을 모두 데이터에 넣었기 때문이다. 1절의 집안 배경 <span class="math notranslate nohighlight">\(s\)</span>는 건강에 직접 영향을 주지 않고 환경 변수와 생활 습관을 거쳐서만 영향을 주도록 만들었다. 현실에서는 부모의 재산이나 유전자처럼 데이터에 없는 환경이 건강에 직접 영향을 줄 수 있다. 그러면 그 몫은 잔차에 들어가 이 계산에서 빠진다. 원 연구는 예측값의 분산을 분해하므로, 잔차, 즉 설명되지 않은 건강 차이는 계산에 들어가지 않는다. 원 연구의 몫은 “설명된 건강 불평등” 가운데의 몫이다. 위 출력에서 보듯이 이 시뮬레이션에서 설명된 부분은 잠재 건강 분산의 30.8%다.</p>
+</section>
+<section id="id10">
+<h2>11. 숫자를 바꿔 확인하기<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 9장 1절, 6절, 7절, 10절</p>
+<ol class="arabic simple">
+<li><p>1절에서 노력이 집안 배경과 아버지 습관에 영향을 받지 않게 만들어 보자. 예를 들어 <code class="docutils literal notranslate"><span class="pre">nonsmoker</span></code>, <code class="docutils literal notranslate"><span class="pre">nonobese</span></code>, <code class="docutils literal notranslate"><span class="pre">veg</span></code> 식에서 <code class="docutils literal notranslate"><span class="pre">s</span></code>와 아버지 변수의 계수를 0으로 바꾼다. 세 관점의 결과는 어떻게 되나? 왜 그런가?</p></li>
+<li><p>비만은 유전의 영향도 받는다. 비만아님을 노력으로 보는 것은 공정한가? 비만아님을 노력에서 빼고 환경으로 옮기면 세 몫은 어떻게 변하나?</p></li>
+<li><p>원 연구는 나이와 성별을 공정한지 불공정한지 정하지 않고 따로 두었다. 여러분이라면 성별에 따른 건강 차이를 어느 쪽에 넣겠는가? 나이는?</p></li>
+<li><p>담배를 피우거나 술을 많이 마셔 병을 얻은 환자는 스스로 병의 원인을 만들었으므로 이식을 받지 못하게 해야 한다는 주장이 있었다(원 연구의 서론). Barry의 관점과 Roemer의 관점은 이 주장에 각각 어떻게 답할까?</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./09-health"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">9장 건강: 생활 습관은 누구의 몫인가</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../10-ethnicity/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">10장 인종·민족·이민: 출신이 만드는 기회의 차이</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 시뮬레이션 데이터 만들기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 데이터 살펴보기 — 노력은 환경과 상관되어 있다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 좋은 건강의 확률 모형 — 프로빗</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 분산 분해 — 각 몫을 어떻게 나누나</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#barry">5. Barry의 관점</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#roemer">6. Roemer의 관점 — 노력에서 환경의 영향을 빼기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#swift">7. Swift의 관점 — 환경에서 노력의 영향을 빼기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">8. 세 관점 비교와 원 연구</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">9. 직접 불공정과 공정성 격차</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">10. 참값과 비교하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">11. 숫자를 바꿔 확인하기</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

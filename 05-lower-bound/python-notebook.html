@@ -1,0 +1,1583 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="실습 — 환경을 하나씩 더하면" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book8/05-lower-bound/python-notebook.html" />
+<meta property="og:site_name" content="기회 불평등 측정" />
+<meta property="og:description" content="이 주피터 노트북 파일은 5장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 이 실습 코드는 5장에서 다룬 연구, Hufe, Peichl, Roemer and Ungerer (2017)의 계산을 따라 해 본다. 원 연구는 어린 ..." />
+<meta name="description" content="이 주피터 노트북 파일은 5장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 이 실습 코드는 5장에서 다룬 연구, Hufe, Peichl, Roemer and Ungerer (2017)의 계산을 따라 해 본다. 원 연구는 어린 ..." />
+
+    <title>실습 — 환경을 하나씩 더하면 &#8212; 기회 불평등 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6483c133" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '05-lower-bound/python-notebook';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="6장 소득: 기회 불평등은 나라마다 얼마나 다른가" href="../06-income/index.html" />
+    <link rel="prev" title="5장 측정값은 하한이다" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-types/index.html">3장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-regression/index.html">4장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">5장 측정값은 하한이다</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-income/index.html">6장 소득: 기회 불평등은 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-education/index.html">7장 교육: 시험 점수는 출신에 얼마나 좌우되는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-policy/index.html">8장 정책: 교육비를 어떻게 나눌 것인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-health/index.html">9장 건강: 생활 습관은 누구의 몫인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-ethnicity/index.html">10장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-ethnicity/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-growth/index.html">11장 성장: 기회 불평등은 성장을 해치는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-growth/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-conclusion/index.html">12장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-roemer/index.html">13장 John Roemer: 기회 불평등을 측정할 수 있게 한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book8" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/05-lower-bound/python-notebook.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>실습 — 환경을 하나씩 더하면</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 원 연구의 숫자</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 가상 코호트 만들기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 불평등 지수와 파라미터형 몫</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 환경의 묶음을 차례로 더하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">5. 707명의 표본에서 — 부트스트랩으로 차이 검정하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6. 책임질 나이를 바꾸면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7. 능력을 빼면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">8. 하한과 상한</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">9. 작은 표본에 변수가 많으면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">10. 숫자를 바꿔 확인하기</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>실습 — 환경을 하나씩 더하면<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>이 주피터 노트북 파일은 5장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다.</p>
+<p>이 실습 코드는 5장에서 다룬 연구, Hufe, Peichl, Roemer and Ungerer (2017)의 계산을 따라 해 본다. 원 연구는 어린 시절부터 같은 사람을 계속 조사한 미국(NLSY79)과 영국(BCS70)의 패널 데이터로, 환경의 묶음을 하나씩 더해 가며 소득 불평등 가운데 환경의 몫이 얼마나 커지는지 측정했다. 흔히 사용하는 환경만 넣으면 미국에서 27.1%였던 몫이, 어린 시절의 건강과 능력까지 넣으면 43.5%가 되었다.</p>
+<p>이 실습 코드는 원 데이터를 사용하지 않는다. 현실의 데이터로는 참값을 모르기 때문이다. 그래서 이 실습 코드는 원 연구의 구조를 본뜬 가상의 출생 코호트를 만든다. 가상 코호트에서는 연구자가 관찰하지 못하는 환경의 값도 알고 있으므로, 측정한 몫이 참값보다 얼마나 작은지, 반대로 언제 참값보다 커지는지 확인할 수 있다.</p>
+<ol class="arabic simple">
+<li><p>원 연구의 숫자</p></li>
+<li><p>가상 코호트 만들기</p></li>
+<li><p>불평등 지수와 파라미터형 몫</p></li>
+<li><p>환경의 묶음을 차례로 더하기</p></li>
+<li><p>707명의 표본에서 — 부트스트랩으로 차이 검정하기</p></li>
+<li><p>책임질 나이를 바꾸면</p></li>
+<li><p>능력을 빼면</p></li>
+<li><p>하한과 상한</p></li>
+<li><p>작은 표본에 변수가 많으면</p></li>
+<li><p>숫자를 바꿔 확인하기</p></li>
+</ol>
+<p>원 연구의 수치는 학술지판(Social Choice and Welfare 49권)의 표 2와 표 3에서 가져왔다.</p>
+<section id="id2">
+<h2>준비 — 패키지와 글꼴<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>matplotlib의 한글 글꼴은 윈도우는 맑은 고딕(<code class="docutils literal notranslate"><span class="pre">Malgun</span> <span class="pre">Gothic</span></code>), 맥은 애플고딕(<code class="docutils literal notranslate"><span class="pre">AppleGothic</span></code>)을 사용한다. Colab은 새 셀에서 <code class="docutils literal notranslate"><span class="pre">!apt-get</span> <span class="pre">-qq</span> <span class="pre">install</span> <span class="pre">fonts-nanum</span></code>을 실행하고 런타임을 다시 시작한 뒤 <code class="docutils literal notranslate"><span class="pre">NanumGothic</span></code>을 지정한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                       <span class="c1"># 수치 계산</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>                      <span class="c1"># 표(데이터프레임) 다루기</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>          <span class="c1"># 그림</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.family'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Malgun Gothic'</span>   <span class="c1"># 윈도우. 맥은 'AppleGothic'</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.unicode_minus'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>      <span class="c1"># 음수 부호(-) 깨짐 방지</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>          <span class="c1"># 축선을 기본(0.8)의 70%로</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'xtick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'ytick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'lines.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.12</span>         <span class="c1"># 선을 책 그림과 같은 굵기로(기본 1.5)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.top'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>        <span class="c1"># 위·오른쪽 축선은 그리지 않는다</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.right'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.size'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>                <span class="c1"># 축 이름, 눈금, 패널 제목</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.titlesize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'legend.fontsize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">7.5</span>          <span class="c1"># 범례, 값 이름표, 주석</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h2>1. 원 연구의 숫자<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 1절(원 연구와 데이터), 4절(환경을 넓히면)</p>
+<p>원 연구는 환경 변수를 다섯 묶음으로 나누고, 첫째 묶음에서 시작해 한 묶음씩 더해 가며 환경의 몫을 계산한다.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>묶음</p></th>
+<th class="head"><p>담긴 것(미국 NLSY79의 예)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 기본</p></td>
+<td><p>성별, 태어난 나라, 인종·민족, 출생 연도, 어머니의 학력과 직업, 도시에서 자랐는지, 가족 소득, 키</p></td>
+</tr>
+<tr class="row-odd"><td><p>2 부모와의 관계</p></td>
+<td><p>부모가 함께 사는지, 부모와 함께 노는지, 숙제를 도와주는지, 부모와 보내고 싶은 시간</p></td>
+</tr>
+<tr class="row-even"><td><p>3 건강</p></td>
+<td><p>건강 때문에 학교생활이나 놀이에 제약이 있었는지, 어머니의 출산 나이, 어머니의 흡연·음주</p></td>
+</tr>
+<tr class="row-odd"><td><p>4 능력</p></td>
+<td><p>수학과 읽기 시험 점수(PIAT), 어머니의 지능 검사 점수(AFQT)</p></td>
+</tr>
+<tr class="row-even"><td><p>5 그 밖</p></td>
+<td><p>사립학교 여부, 집안 사람들의 학력, 아이의 행동 문제 지수, 어머니의 심리 검사 점수, 어머니의 범죄 경력</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>결과 변수는 개인의 세전 소득이다. 미국은 25~30살의 2010~2012년 평균 소득(707명), 영국은 1970년에 태어난 사람의 2008년과 2012년 평균 세전 근로소득(524명)이다. 불평등은 평균로그편차(MLD)로 측정한다. 아래 표의 IO는 전체 소득의 MLD, IOp는 환경으로 예측한 소득의 MLD, r은 그 비율이다. 원 연구의 이름을 그대로 사용하므로, 본문의 기호로는 r이 파라미터형 몫 <span class="math notranslate nohighlight">\(\text{IOp}_P\)</span>이고 IOp는 <span class="math notranslate nohighlight">\(\text{MLD}(\hat y)\)</span>다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">orig</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">'묶음'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'1 기본'</span><span class="p">,</span> <span class="s1">'2 + 부모와의 관계'</span><span class="p">,</span> <span class="s1">'3 + 건강'</span><span class="p">,</span> <span class="s1">'4 + 능력'</span><span class="p">,</span> <span class="s1">'5 + 그 밖'</span><span class="p">],</span>
+    <span class="s1">'미국 IOp'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.162</span><span class="p">,</span> <span class="mf">0.168</span><span class="p">,</span> <span class="mf">0.209</span><span class="p">,</span> <span class="mf">0.232</span><span class="p">,</span> <span class="mf">0.259</span><span class="p">],</span>
+    <span class="s1">'미국 r'</span><span class="p">:</span>   <span class="p">[</span><span class="mf">0.271</span><span class="p">,</span> <span class="mf">0.281</span><span class="p">,</span> <span class="mf">0.350</span><span class="p">,</span> <span class="mf">0.388</span><span class="p">,</span> <span class="mf">0.435</span><span class="p">],</span>
+    <span class="s1">'영국 IOp'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.084</span><span class="p">,</span> <span class="mf">0.090</span><span class="p">,</span> <span class="mf">0.102</span><span class="p">,</span> <span class="mf">0.120</span><span class="p">,</span> <span class="mf">0.126</span><span class="p">],</span>
+    <span class="s1">'영국 r'</span><span class="p">:</span>   <span class="p">[</span><span class="mf">0.179</span><span class="p">,</span> <span class="mf">0.192</span><span class="p">,</span> <span class="mf">0.217</span><span class="p">,</span> <span class="mf">0.255</span><span class="p">,</span> <span class="mf">0.269</span><span class="p">],</span>
+<span class="p">})</span>
+<span class="n">IO_US</span><span class="p">,</span> <span class="n">IO_UK</span> <span class="o">=</span> <span class="mf">0.597</span><span class="p">,</span> <span class="mf">0.470</span>    <span class="c1"># 전체 소득의 MLD</span>
+<span class="n">orig</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>묶음</th>
+      <th>미국 IOp</th>
+      <th>미국 r</th>
+      <th>영국 IOp</th>
+      <th>영국 r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>1 기본</td>
+      <td>0.162</td>
+      <td>0.271</td>
+      <td>0.084</td>
+      <td>0.179</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>2 + 부모와의 관계</td>
+      <td>0.168</td>
+      <td>0.281</td>
+      <td>0.090</td>
+      <td>0.192</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>3 + 건강</td>
+      <td>0.209</td>
+      <td>0.350</td>
+      <td>0.102</td>
+      <td>0.217</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>4 + 능력</td>
+      <td>0.232</td>
+      <td>0.388</td>
+      <td>0.120</td>
+      <td>0.255</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>5 + 그 밖</td>
+      <td>0.259</td>
+      <td>0.435</td>
+      <td>0.126</td>
+      <td>0.269</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>원 연구의 그림처럼 막대로 그려 보자. 묶음을 더할 때마다 몫이 커진다. 회귀에 변수를 더하면 결정계수가 줄지 않는 것과 같은 원리다(2장 8절).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="p">(</span><span class="n">country</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="p">[(</span><span class="s1">'미국 NLSY79'</span><span class="p">,</span> <span class="s1">'미국 r'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'영국 BCS70'</span><span class="p">,</span> <span class="s1">'영국 r'</span><span class="p">)]):</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">bar</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">orig</span><span class="p">[</span><span class="n">col</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#9ECAE1'</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">orig</span><span class="p">[</span><span class="n">col</span><span class="p">]):</span>
+        <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="o">+</span> <span class="mf">0.01</span><span class="p">,</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">v</span><span class="si">:</span><span class="s1">.1%</span><span class="si">}</span><span class="s1">'</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="p">[</span><span class="s1">'1'</span><span class="p">,</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">,</span> <span class="s1">'4'</span><span class="p">,</span> <span class="s1">'5'</span><span class="p">])</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'더한 환경의 묶음'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">country</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'환경의 몫 r'</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.55</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/e82f04fe8f9d3f19a78e341dbe759371928c9f176efbae08bb1385a5ff7fb01b.png" src="../_images/e82f04fe8f9d3f19a78e341dbe759371928c9f176efbae08bb1385a5ff7fb01b.png" />
+</div>
+</div>
+</section>
+<section id="id4">
+<h2>2. 가상 코호트 만들기<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 6절(답을 아는 가상 코호트)</p>
+<p>같은 해에 태어난 5만 명을 어른이 될 때까지 계속 관찰한다고 하자. 소득은 다음 변수들로 정해진다. 원 연구의 다섯 묶음에 해당하는 변수를 모두 두고, 연구자가 관찰하지 못하는 환경 둘(집안 형편, 이웃과 또래)과 어른이 된 뒤의 노력, 운을 더했다.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>변수</p></th>
+<th class="head"><p>뜻</p></th>
+<th class="head"><p>묶음</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>여성, 소수 집단, 어머니 학력(3범주), 출생 연도(6범주)</p></td>
+<td><p>태어날 때 정해진 것</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p>가족 소득, 도시, 키</p></td>
+<td><p>16살 무렵의 집안과 몸</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>부모 동거, 부모와 보내는 시간</p></td>
+<td><p>부모와의 관계</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>건강 제약, 어머니 흡연, 어머니 출산 나이</p></td>
+<td><p>건강</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>어머니 지능 점수, 16살 시험 점수</p></td>
+<td><p>능력</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p>행동 문제 지수, 사립학교</p></td>
+<td><p>그 밖</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>12살 시험 점수</p></td>
+<td><p>6절에서 사용한다</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>집안 형편, 이웃과 또래</p></td>
+<td><p>관찰하지 못하는 환경</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>노력</p></td>
+<td><p>어른이 된 뒤의 노력. 어린 시절의 능력과 집안 형편의 영향을 받는다</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>운</p></td>
+<td><p>나머지 모든 우연</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>어린 시절 능력은 물려받은 소질, 집안 형편, 어머니 학력, 부모와 보내는 시간, 건강의 영향을 받는다. 시험 점수는 그 능력을 측정 오차와 함께 측정한 값이다. 계수는 다섯 묶음을 차례로 더할 때의 몫이 원 연구의 미국 값과 비슷해지도록 정했다. 그러므로 이 코호트의 숫자가 현실에서 환경의 몫의 참값이 얼마인지를 알려 주지는 않는다. 확인하려는 것은 측정한 몫이 참값과 어느 방향으로, 왜 달라지는가이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">2017</span><span class="p">)</span>
+<span class="n">N</span> <span class="o">=</span> <span class="mi">50000</span>
+<span class="n">z</span> <span class="o">=</span> <span class="k">lambda</span><span class="p">:</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">(</span><span class="n">N</span><span class="p">)</span>      <span class="c1"># 표준정규분포에서 N개</span>
+
+<span class="c1"># 태어날 때</span>
+<span class="n">female</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">.5</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">minority</span> <span class="o">=</span> <span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="n">N</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mf">.3</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">gene</span> <span class="o">=</span> <span class="n">z</span><span class="p">()</span>                                <span class="c1"># 물려받은 소질(관찰하지 못함)</span>
+<span class="n">famres</span> <span class="o">=</span> <span class="n">z</span><span class="p">()</span>                              <span class="c1"># 집안 형편(관찰하지 못함)</span>
+<span class="n">m_afqt</span> <span class="o">=</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="n">gene</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">-</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">minority</span> <span class="o">+</span> <span class="mf">0.7</span> <span class="o">*</span> <span class="n">z</span><span class="p">()</span>               <span class="c1"># 어머니 지능 점수</span>
+<span class="n">m_edu</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">digitize</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">m_afqt</span> <span class="o">+</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">minority</span> <span class="o">+</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">z</span><span class="p">(),</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">])</span>   <span class="c1"># 0, 1, 2</span>
+<span class="n">m_age</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">22</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">m_edu</span> <span class="o">+</span> <span class="mf">0.8</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="mf">2.5</span> <span class="o">*</span> <span class="n">z</span><span class="p">()),</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>   <span class="c1"># 어머니 출산 나이</span>
+<span class="n">cohort</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>                                                 <span class="c1"># 출생 연도(6개)</span>
+
+<span class="c1"># 16살까지</span>
+<span class="n">faminc</span> <span class="o">=</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">m_edu</span> <span class="o">+</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">minority</span> <span class="o">+</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="n">z</span><span class="p">()</span>              <span class="c1"># 가족 소득(표준화)</span>
+<span class="n">urban</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+<span class="n">height</span> <span class="o">=</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span>
+<span class="n">together</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.6</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">m_edu</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span> <span class="o">&gt;</span> <span class="o">-</span><span class="mf">0.3</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>               <span class="c1"># 부모 동거</span>
+<span class="n">ptime</span> <span class="o">=</span> <span class="mf">0.4</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">together</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span>                                    <span class="c1"># 부모와 보내는 시간</span>
+<span class="n">healthlim</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.9</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>                            <span class="c1"># 건강 제약</span>
+<span class="n">msmoke</span> <span class="o">=</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.4</span> <span class="o">*</span> <span class="n">m_edu</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">0.6</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>                 <span class="c1"># 어머니 흡연</span>
+<span class="n">ability</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.55</span> <span class="o">*</span> <span class="n">gene</span> <span class="o">+</span> <span class="mf">0.35</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">m_edu</span> <span class="o">+</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">ptime</span>
+           <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">healthlim</span> <span class="o">+</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="n">z</span><span class="p">())</span>                                      <span class="c1"># 어린 시절 능력</span>
+<span class="n">test12</span> <span class="o">=</span> <span class="n">ability</span> <span class="o">+</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="n">z</span><span class="p">()</span>                                                   <span class="c1"># 12살 시험 점수</span>
+<span class="n">test16</span> <span class="o">=</span> <span class="n">ability</span> <span class="o">+</span> <span class="mf">0.6</span> <span class="o">*</span> <span class="n">z</span><span class="p">()</span>                                                   <span class="c1"># 16살 시험 점수</span>
+<span class="n">bpi</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.3</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">together</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">healthlim</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span>                   <span class="c1"># 행동 문제 지수</span>
+<span class="n">private</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="mf">0.3</span> <span class="o">*</span> <span class="n">m_edu</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mf">1.3</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>                 <span class="c1"># 사립학교</span>
+<span class="n">peer</span> <span class="o">=</span> <span class="n">z</span><span class="p">()</span>                                                                     <span class="c1"># 이웃과 또래(관찰하지 못함)</span>
+
+<span class="c1"># 어른이 된 뒤</span>
+<span class="n">effort</span> <span class="o">=</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">ability</span> <span class="o">+</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">-</span> <span class="mf">0.1</span> <span class="o">*</span> <span class="n">bpi</span> <span class="o">+</span> <span class="n">z</span><span class="p">()</span>
+<span class="n">luck</span> <span class="o">=</span> <span class="n">z</span><span class="p">()</span>
+
+<span class="n">lny</span> <span class="o">=</span> <span class="p">(</span><span class="mi">10</span> <span class="o">-</span> <span class="mf">0.25</span> <span class="o">*</span> <span class="n">female</span> <span class="o">-</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">minority</span> <span class="o">+</span> <span class="mf">0.06</span> <span class="o">*</span> <span class="n">m_edu</span> <span class="o">+</span> <span class="mf">0.01</span> <span class="o">*</span> <span class="n">cohort</span>
+       <span class="o">+</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">faminc</span> <span class="o">+</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">urban</span> <span class="o">+</span> <span class="mf">0.03</span> <span class="o">*</span> <span class="n">height</span>
+       <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">together</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">ptime</span>
+       <span class="o">-</span> <span class="mf">0.35</span> <span class="o">*</span> <span class="n">healthlim</span> <span class="o">-</span> <span class="mf">0.08</span> <span class="o">*</span> <span class="n">msmoke</span>
+       <span class="o">+</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">ability</span> <span class="o">-</span> <span class="mf">0.10</span> <span class="o">*</span> <span class="n">bpi</span> <span class="o">+</span> <span class="mf">0.06</span> <span class="o">*</span> <span class="n">private</span>
+       <span class="o">+</span> <span class="mf">0.10</span> <span class="o">*</span> <span class="n">famres</span> <span class="o">+</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">peer</span> <span class="o">+</span> <span class="mf">0.20</span> <span class="o">*</span> <span class="n">effort</span> <span class="o">+</span> <span class="mf">0.50</span> <span class="o">*</span> <span class="n">luck</span><span class="p">)</span>
+
+<span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span>
+    <span class="n">로그소득</span><span class="o">=</span><span class="n">lny</span><span class="p">,</span> <span class="n">여성</span><span class="o">=</span><span class="n">female</span><span class="p">,</span> <span class="n">소수</span><span class="o">=</span><span class="n">minority</span><span class="p">,</span> <span class="n">어머니학력</span><span class="o">=</span><span class="n">m_edu</span><span class="p">,</span> <span class="n">출생연도</span><span class="o">=</span><span class="n">cohort</span><span class="p">,</span>
+    <span class="n">가족소득</span><span class="o">=</span><span class="n">faminc</span><span class="p">,</span> <span class="n">도시</span><span class="o">=</span><span class="n">urban</span><span class="p">,</span> <span class="n">키</span><span class="o">=</span><span class="n">height</span><span class="p">,</span> <span class="n">부모동거</span><span class="o">=</span><span class="n">together</span><span class="p">,</span> <span class="n">부모시간</span><span class="o">=</span><span class="n">ptime</span><span class="p">,</span>
+    <span class="n">건강제약</span><span class="o">=</span><span class="n">healthlim</span><span class="p">,</span> <span class="n">어머니흡연</span><span class="o">=</span><span class="n">msmoke</span><span class="p">,</span> <span class="n">출산나이</span><span class="o">=</span><span class="n">m_age</span><span class="p">,</span> <span class="n">어머니지능</span><span class="o">=</span><span class="n">m_afqt</span><span class="p">,</span>
+    <span class="n">시험16</span><span class="o">=</span><span class="n">test16</span><span class="p">,</span> <span class="n">시험12</span><span class="o">=</span><span class="n">test12</span><span class="p">,</span> <span class="n">행동문제</span><span class="o">=</span><span class="n">bpi</span><span class="p">,</span> <span class="n">사립</span><span class="o">=</span><span class="n">private</span><span class="p">,</span>
+    <span class="n">집안형편</span><span class="o">=</span><span class="n">famres</span><span class="p">,</span> <span class="n">또래</span><span class="o">=</span><span class="n">peer</span><span class="p">,</span> <span class="n">능력</span><span class="o">=</span><span class="n">ability</span><span class="p">,</span> <span class="n">노력</span><span class="o">=</span><span class="n">effort</span><span class="p">))</span>
+<span class="n">d</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">])</span>
+<span class="n">d</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">T</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>로그소득</th>
+      <td>50000.0</td>
+      <td>9.93</td>
+      <td>0.77</td>
+      <td>6.92</td>
+      <td>9.41</td>
+      <td>9.94</td>
+      <td>10.46</td>
+      <td>13.22</td>
+    </tr>
+    <tr>
+      <th>여성</th>
+      <td>50000.0</td>
+      <td>0.50</td>
+      <td>0.50</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>소수</th>
+      <td>50000.0</td>
+      <td>0.30</td>
+      <td>0.46</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>어머니학력</th>
+      <td>50000.0</td>
+      <td>0.87</td>
+      <td>0.76</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>2.00</td>
+    </tr>
+    <tr>
+      <th>출생연도</th>
+      <td>50000.0</td>
+      <td>2.50</td>
+      <td>1.71</td>
+      <td>0.00</td>
+      <td>1.00</td>
+      <td>2.00</td>
+      <td>4.00</td>
+      <td>5.00</td>
+    </tr>
+    <tr>
+      <th>가족소득</th>
+      <td>50000.0</td>
+      <td>0.29</td>
+      <td>0.92</td>
+      <td>-3.40</td>
+      <td>-0.34</td>
+      <td>0.29</td>
+      <td>0.93</td>
+      <td>4.05</td>
+    </tr>
+    <tr>
+      <th>도시</th>
+      <td>50000.0</td>
+      <td>0.50</td>
+      <td>0.50</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>키</th>
+      <td>50000.0</td>
+      <td>0.00</td>
+      <td>1.02</td>
+      <td>-4.34</td>
+      <td>-0.68</td>
+      <td>0.00</td>
+      <td>0.69</td>
+      <td>4.51</td>
+    </tr>
+    <tr>
+      <th>부모동거</th>
+      <td>50000.0</td>
+      <td>0.65</td>
+      <td>0.48</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>부모시간</th>
+      <td>50000.0</td>
+      <td>0.13</td>
+      <td>1.09</td>
+      <td>-4.17</td>
+      <td>-0.61</td>
+      <td>0.14</td>
+      <td>0.87</td>
+      <td>5.09</td>
+    </tr>
+    <tr>
+      <th>건강제약</th>
+      <td>50000.0</td>
+      <td>0.20</td>
+      <td>0.40</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>어머니흡연</th>
+      <td>50000.0</td>
+      <td>0.19</td>
+      <td>0.39</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>출산나이</th>
+      <td>50000.0</td>
+      <td>23.75</td>
+      <td>3.20</td>
+      <td>15.00</td>
+      <td>22.00</td>
+      <td>24.00</td>
+      <td>26.00</td>
+      <td>36.00</td>
+    </tr>
+    <tr>
+      <th>어머니지능</th>
+      <td>50000.0</td>
+      <td>-0.08</td>
+      <td>0.98</td>
+      <td>-4.16</td>
+      <td>-0.74</td>
+      <td>-0.08</td>
+      <td>0.58</td>
+      <td>4.07</td>
+    </tr>
+    <tr>
+      <th>시험16</th>
+      <td>50000.0</td>
+      <td>0.12</td>
+      <td>1.14</td>
+      <td>-4.27</td>
+      <td>-0.66</td>
+      <td>0.12</td>
+      <td>0.90</td>
+      <td>5.12</td>
+    </tr>
+    <tr>
+      <th>시험12</th>
+      <td>50000.0</td>
+      <td>0.12</td>
+      <td>1.14</td>
+      <td>-5.15</td>
+      <td>-0.64</td>
+      <td>0.11</td>
+      <td>0.89</td>
+      <td>4.76</td>
+    </tr>
+    <tr>
+      <th>행동문제</th>
+      <td>50000.0</td>
+      <td>-0.09</td>
+      <td>1.07</td>
+      <td>-4.29</td>
+      <td>-0.81</td>
+      <td>-0.10</td>
+      <td>0.63</td>
+      <td>4.39</td>
+    </tr>
+    <tr>
+      <th>사립</th>
+      <td>50000.0</td>
+      <td>0.19</td>
+      <td>0.39</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>0.00</td>
+      <td>1.00</td>
+    </tr>
+    <tr>
+      <th>집안형편</th>
+      <td>50000.0</td>
+      <td>0.01</td>
+      <td>1.00</td>
+      <td>-3.86</td>
+      <td>-0.67</td>
+      <td>-0.00</td>
+      <td>0.67</td>
+      <td>4.04</td>
+    </tr>
+    <tr>
+      <th>또래</th>
+      <td>50000.0</td>
+      <td>0.01</td>
+      <td>1.00</td>
+      <td>-4.54</td>
+      <td>-0.68</td>
+      <td>0.01</td>
+      <td>0.68</td>
+      <td>4.10</td>
+    </tr>
+    <tr>
+      <th>능력</th>
+      <td>50000.0</td>
+      <td>0.12</td>
+      <td>0.97</td>
+      <td>-3.85</td>
+      <td>-0.54</td>
+      <td>0.12</td>
+      <td>0.77</td>
+      <td>4.08</td>
+    </tr>
+    <tr>
+      <th>노력</th>
+      <td>50000.0</td>
+      <td>0.03</td>
+      <td>1.04</td>
+      <td>-4.51</td>
+      <td>-0.67</td>
+      <td>0.03</td>
+      <td>0.73</td>
+      <td>4.14</td>
+    </tr>
+    <tr>
+      <th>소득</th>
+      <td>50000.0</td>
+      <td>27639.08</td>
+      <td>24461.35</td>
+      <td>1008.45</td>
+      <td>12242.66</td>
+      <td>20751.08</td>
+      <td>34732.08</td>
+      <td>548623.42</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+</section>
+<section id="id5">
+<h2>3. 불평등 지수와 파라미터형 몫<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 2절(왜 하한인가)</p>
+<p>원 연구는 4장에서 본 파라미터형 방법을 사용한다. 로그 소득을 환경 변수로 회귀하고, 예측값으로 만든 소득 <span class="math notranslate nohighlight">\(\hat y_i = \exp(\hat\alpha^* + C_i\hat\psi)\)</span>의 MLD를 전체 소득의 MLD로 나눈다.</p>
+<div class="math notranslate nohighlight">
+\[\text{IOp}_P = \frac{\text{MLD}(\hat y)}{\text{MLD}(y)}\]</div>
+<p>코드에서는 원 연구처럼 이 몫을 <code class="docutils literal notranslate"><span class="pre">r</span></code>이라고 부른다.</p>
+<p>어머니 학력과 출생 연도는 범주이므로 더미 변수로 바꿔 넣는다. 회귀는 <code class="docutils literal notranslate"><span class="pre">numpy</span></code>의 최소제곱 함수로 한다. 환경의 목록만 바꿔 가며 같은 계산을 되풀이하므로 함수로 만들어 둔다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">CATEGORICAL</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'어머니학력'</span><span class="p">,</span> <span class="s1">'출생연도'</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mld</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+    <span class="c1"># 평균로그편차: 평균을 각 값으로 나눈 비율의 로그를 평균한 것</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">y</span><span class="p">))</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">design</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cols</span><span class="p">):</span>
+    <span class="c1"># 회귀에 넣을 행렬: 상수항 + 변수(범주는 더미로)</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">df</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'상수'</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">CATEGORICAL</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">prefix</span><span class="o">=</span><span class="n">c</span><span class="p">,</span> <span class="n">drop_first</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">parts</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">share</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="c1"># 파라미터형 몫. extra에 행렬을 주면 회귀에 그 열들을 더한다(9절)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">design</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">cols</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">extra</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">X</span><span class="p">,</span> <span class="n">extra</span><span class="p">])</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">'로그소득'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">mld</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">X</span> <span class="o">@</span> <span class="n">b</span><span class="p">))</span> <span class="o">/</span> <span class="n">mld</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">])</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'전체 소득의 MLD:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">mld</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s1">'소득'</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>전체 소득의 MLD: 0.294
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id6">
+<h2>4. 환경의 묶음을 차례로 더하기<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 6절(답을 아는 가상 코호트)</p>
+<p>원 연구와 같은 순서로 다섯 묶음을 더한다. 5만 명 전체로 계산하므로 표본에 따라 값이 달라지는 정도는 매우 작다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">SETS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'1 기본'</span><span class="p">:</span> <span class="p">[</span><span class="s1">'여성'</span><span class="p">,</span> <span class="s1">'소수'</span><span class="p">,</span> <span class="s1">'어머니학력'</span><span class="p">,</span> <span class="s1">'출생연도'</span><span class="p">,</span> <span class="s1">'가족소득'</span><span class="p">,</span> <span class="s1">'도시'</span><span class="p">,</span> <span class="s1">'키'</span><span class="p">],</span>
+<span class="p">}</span>
+<span class="n">SETS</span><span class="p">[</span><span class="s1">'2 + 부모와의 관계'</span><span class="p">]</span> <span class="o">=</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'1 기본'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'부모동거'</span><span class="p">,</span> <span class="s1">'부모시간'</span><span class="p">]</span>
+<span class="n">SETS</span><span class="p">[</span><span class="s1">'3 + 건강'</span><span class="p">]</span> <span class="o">=</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'2 + 부모와의 관계'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'건강제약'</span><span class="p">,</span> <span class="s1">'어머니흡연'</span><span class="p">,</span> <span class="s1">'출산나이'</span><span class="p">]</span>
+<span class="n">SETS</span><span class="p">[</span><span class="s1">'4 + 능력'</span><span class="p">]</span> <span class="o">=</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'3 + 건강'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'어머니지능'</span><span class="p">,</span> <span class="s1">'시험16'</span><span class="p">]</span>
+<span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">]</span> <span class="o">=</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'4 + 능력'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'행동문제'</span><span class="p">,</span> <span class="s1">'사립'</span><span class="p">]</span>
+
+<span class="n">pop</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">SETS</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'가상 코호트 r'</span><span class="p">:</span> <span class="n">pop</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s1">'원 연구 미국 r'</span><span class="p">:</span> <span class="n">orig</span><span class="p">[</span><span class="s1">'미국 r'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>가상 코호트 r</th>
+      <th>원 연구 미국 r</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1 기본</th>
+      <td>0.266</td>
+      <td>0.271</td>
+    </tr>
+    <tr>
+      <th>2 + 부모와의 관계</th>
+      <td>0.288</td>
+      <td>0.281</td>
+    </tr>
+    <tr>
+      <th>3 + 건강</th>
+      <td>0.340</td>
+      <td>0.350</td>
+    </tr>
+    <tr>
+      <th>4 + 능력</th>
+      <td>0.392</td>
+      <td>0.388</td>
+    </tr>
+    <tr>
+      <th>5 + 그 밖</th>
+      <td>0.429</td>
+      <td>0.435</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>다섯째 묶음까지 넣은 몫은 43%다. 그런데 이 코호트에는 연구자가 관찰하지 못한 환경이 셋 있다. 집안 형편, 이웃과 또래, 그리고 시험 점수로는 측정 오차와 함께만 관찰되는 어린 시절의 능력 자체다. 이것까지 모두 넣은 몫이 원 연구의 기준(16살까지의 모든 것은 환경)에 따른 참값이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">TRUE_SET</span> <span class="o">=</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'집안형편'</span><span class="p">,</span> <span class="s1">'또래'</span><span class="p">,</span> <span class="s1">'능력'</span><span class="p">]</span>
+<span class="n">true_r</span> <span class="o">=</span> <span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">TRUE_SET</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'참값:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_r</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'다섯째 묶음까지 측정한 몫:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'관찰하지 못해 빠진 몫:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">true_r</span> <span class="o">-</span> <span class="n">pop</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>참값: 0.502
+다섯째 묶음까지 측정한 몫: 0.429
+관찰하지 못해 빠진 몫: 0.073
+</pre></div>
+</div>
+</div>
+</div>
+<p>원 연구만큼 풍부한 데이터로도 측정한 몫은 참값에 7.3%포인트 못 미친다. 관찰하지 못한 환경이 남아 있는 한 측정한 몫은 하한이다.</p>
+</section>
+<section id="id7">
+<h2>5. 707명의 표본에서 — 부트스트랩으로 차이 검정하기<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 4절(환경을 넓히면)</p>
+<p>원 연구의 미국 표본은 707명이다. 5만 명에서 707명을 뽑아 같은 계산을 해 보자. 묶음을 하나 더해 몫이 커졌을 때, 그것이 이 표본에서 우연히 나타난 결과인지 확인하려면 표준오차가 필요하다. 원 연구는 부트스트랩(bootstrap)을 100번 해서 구했다. 표본에서 같은 크기의 표본을 복원 추출로 다시 뽑아 계산하기를 되풀이하고, 그 값들의 표준편차를 표준오차로 삼는 방법이다. 차이의 표준오차는 같은 부트스트랩 표본에서 두 묶음의 몫을 함께 계산해 그 차이로 구한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sample</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">707</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="mi">707</span><span class="p">)</span>
+<span class="n">names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">SETS</span><span class="p">)</span>
+<span class="n">est</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">share</span><span class="p">(</span><span class="n">sample</span><span class="p">,</span> <span class="n">SETS</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">names</span><span class="p">])</span>
+
+<span class="n">rb</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">boot</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">bs</span> <span class="o">=</span> <span class="n">sample</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">rb</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">sample</span><span class="p">))]</span>   <span class="c1"># 복원 추출</span>
+    <span class="n">boot</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">share</span><span class="p">(</span><span class="n">bs</span><span class="p">,</span> <span class="n">SETS</span><span class="p">[</span><span class="n">k</span><span class="p">])</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">names</span><span class="p">])</span>
+<span class="n">boot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">boot</span><span class="p">)</span>
+
+<span class="n">diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">est</span><span class="p">)</span>                      <span class="c1"># 앞 묶음과의 차이</span>
+<span class="n">se_diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">diff</span><span class="p">(</span><span class="n">boot</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'707명의 r'</span><span class="p">:</span> <span class="n">est</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+              <span class="s1">'앞 묶음과의 차이'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">diff</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+              <span class="s1">'차이의 표준오차'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">se_diff</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span>
+              <span class="s1">'t 값'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">r_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">diff</span> <span class="o">/</span> <span class="n">se_diff</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)},</span> <span class="n">index</span><span class="o">=</span><span class="n">names</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>707명의 r</th>
+      <th>앞 묶음과의 차이</th>
+      <th>차이의 표준오차</th>
+      <th>t 값</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1 기본</th>
+      <td>0.218</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2 + 부모와의 관계</th>
+      <td>0.246</td>
+      <td>0.027</td>
+      <td>0.011</td>
+      <td>2.5</td>
+    </tr>
+    <tr>
+      <th>3 + 건강</th>
+      <td>0.321</td>
+      <td>0.075</td>
+      <td>0.015</td>
+      <td>5.1</td>
+    </tr>
+    <tr>
+      <th>4 + 능력</th>
+      <td>0.371</td>
+      <td>0.050</td>
+      <td>0.013</td>
+      <td>3.8</td>
+    </tr>
+    <tr>
+      <th>5 + 그 밖</th>
+      <td>0.405</td>
+      <td>0.034</td>
+      <td>0.012</td>
+      <td>2.9</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>707명의 몫은 5만 명의 몫과 몇 %포인트씩 다르다. 표본에 따라 값이 달라지기 때문이다. 그래도 이 가상 코호트에서는 한 묶음씩 더한 차이가 모두 표준오차의 두 배를 넘는다. 원 연구는 그렇지 않았다. 미국은 건강 묶음, 영국은 능력 묶음을 더할 때만 차이가 5% 수준에서 유의했다. 현실의 데이터에서는 한 묶음이 더하는 몫이 이 가상 코호트보다 작거나 불안정하다는 뜻이다. 그 대신 첫째 묶음과 다섯째 묶음의 차이는 두 나라 모두 1% 수준에서 유의했다. 이 차이도 같은 방법으로 검정해 보자.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">d15</span> <span class="o">=</span> <span class="n">est</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">est</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">se15</span> <span class="o">=</span> <span class="p">(</span><span class="n">boot</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">boot</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'첫째와 다섯째 묶음의 차이: </span><span class="si">{</span><span class="n">d15</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, 표준오차 </span><span class="si">{</span><span class="n">se15</span><span class="si">:</span><span class="s1">.3f</span><span class="si">}</span><span class="s1">, t = </span><span class="si">{</span><span class="n">d15</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">se15</span><span class="si">:</span><span class="s1">.1f</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>첫째와 다섯째 묶음의 차이: 0.187, 표준오차 0.024, t = 7.9
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h2>6. 책임질 나이를 바꾸면<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 5절(기준을 바꾸면 결과는 달라지는가)</p>
+<p>원 연구는 16살까지의 모든 것을 환경으로 보았다. 이 기준에 대한 반론을 고려해 원 연구는 환경의 범위를 바꿔 다시 계산했다. 미국에서는 태어날 때 정해진 환경만 넣으면 19.5%, 여기에 12살에 관찰한 환경을 더하면 44.6%, 16살에 관찰한 환경도 더하면 58.8%였다(428명).</p>
+<p>가상 코호트에서도 해 보자. 12살 기준은 16살 시험 점수 대신 12살 시험 점수를 넣는다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">BIRTH</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'여성'</span><span class="p">,</span> <span class="s1">'소수'</span><span class="p">,</span> <span class="s1">'어머니학력'</span><span class="p">,</span> <span class="s1">'출생연도'</span><span class="p">,</span> <span class="s1">'출산나이'</span><span class="p">,</span> <span class="s1">'어머니지능'</span><span class="p">]</span>
+<span class="n">AGE12</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">if</span> <span class="n">c</span> <span class="o">!=</span> <span class="s1">'시험16'</span> <span class="k">else</span> <span class="s1">'시험12'</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">]]</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span>
+    <span class="s1">'태어날 때'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">BIRTH</span><span class="p">),</span>
+    <span class="s1">'12살까지'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">AGE12</span><span class="p">),</span>
+    <span class="s1">'16살까지(기본 계산)'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">]),</span>
+    <span class="s1">'12살과 16살 모두'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'시험12'</span><span class="p">]),</span>
+<span class="p">})</span>
+<span class="n">cut</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>태어날 때           0.208
+12살까지           0.427
+16살까지(기본 계산)    0.429
+12살과 16살 모두     0.437
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>태어날 때 정해진 환경만으로도 몫이 20%를 넘는다. 12살 기준과 16살 기준의 차이는 작다. 12살과 16살의 점수를 모두 넣으면 몫이 조금 더 커지는데, 같은 능력을 두 번 측정해 측정 오차가 줄기 때문이다. 원 연구에서 58.8%로 크게 커진 데는 변수의 수가 늘어난 효과도 있다. 표본이 428명으로 작으므로 9절에서 볼 과적합으로 커진 부분도 들어 있을 수 있다.</p>
+</section>
+<section id="id9">
+<h2>7. 능력을 빼면<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 5절(기준을 바꾸면 결과는 달라지는가)</p>
+<p>타고난 능력에서 생긴 소득 차이는 정당하다고 보는 사람도 있다. 원 연구는 이 반론을 고려해 능력 묶음(시험 점수와 어머니의 지능 점수)을 빼고 다시 계산했다. 미국은 43.5%에서 40.7%로, 영국은 26.9%에서 23.6%로 줄었다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">NO_ABILITY</span> <span class="o">=</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">]</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s1">'어머니지능'</span><span class="p">,</span> <span class="s1">'시험16'</span><span class="p">)]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'능력을 넣을 때:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'능력을 뺄 때:  '</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">NO_ABILITY</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>능력을 넣을 때: 0.429
+능력을 뺄 때:   0.38
+</pre></div>
+</div>
+</div>
+</div>
+<p>가상 코호트에서는 원 연구보다 조금 더 줄어든다. 능력 묶음을 빼도 몫의 대부분이 남는 것은 능력이 어머니 학력, 부모와 보낸 시간, 건강 같은 다른 환경과 상관되어 있기 때문이다. 능력에서 생긴 소득 차이의 일부는 다른 묶음의 변수가 대신 설명한다.</p>
+</section>
+<section id="id10">
+<h2>8. 하한과 상한<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 6절(답을 아는 가상 코호트)</p>
+<p>관찰한 환경이 많아질수록 측정한 몫은 참값에 가까워진다. 반대로 참값보다 작을 수 없는 값, 즉 상한도 생각할 수 있다. 환경에 어른이 된 뒤의 노력까지 넣고 운만 남기면, 그 몫은 참값보다 작을 수 없다. Niehues and Peichl (2014)은 같은 사람을 여러 해 관찰한 패널 데이터에서 해가 바뀌어도 변하지 않는 부분을 추정해 이런 상한을 구했다. 그 부분에는 환경이 모두 들어가고, 잘 변하지 않는 노력의 요소도 함께 들어가기 때문이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">upper</span> <span class="o">=</span> <span class="n">share</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">TRUE_SET</span> <span class="o">+</span> <span class="p">[</span><span class="s1">'노력'</span><span class="p">])</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">({</span><span class="s1">'기본 묶음(흔한 데이터)'</span><span class="p">:</span> <span class="n">pop</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+           <span class="s1">'다섯째 묶음까지(원 연구 수준)'</span><span class="p">:</span> <span class="n">pop</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+           <span class="s1">'참값'</span><span class="p">:</span> <span class="n">true_r</span><span class="p">,</span>
+           <span class="s1">'노력까지 넣은 상한'</span><span class="p">:</span> <span class="n">upper</span><span class="p">})</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>기본 묶음(흔한 데이터)        0.266
+다섯째 묶음까지(원 연구 수준)    0.429
+참값                   0.502
+노력까지 넣은 상한           0.571
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>참값은 하한과 상한 사이에 있다. 현실에서는 참값을 모르므로, 하한을 높이는 연구(원 연구)와 상한을 낮추는 연구(Niehues and Peichl)가 함께 참값이 있는 범위를 좁힌다.</p>
+</section>
+<section id="id11">
+<h2>9. 작은 표본에 변수가 많으면<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 7절(측정한 몫이 참값보다 커질 수도 있다)</p>
+<p>환경 변수를 더하면 몫이 줄지 않는다는 성질은, 더한 변수에 환경에 대한 정보가 전혀 없어도 성립한다. 표본에서는 서로 아무 관계가 없는 두 변수 사이에도 우연히 약한 상관이 나타나므로, 소득과 아무 관계가 없는 변수를 더해도 그 변수는 표본 안에서 소득 차이의 일부를 설명한다. 이것이 과적합이다. 표본이 크면 과적합으로 커지는 부분은 무시할 수 있을 만큼 작지만, 표본이 작고 변수가 많으면 커진다.</p>
+<p>707명의 표본을 200번 뽑고, 다섯째 묶음까지의 변수에 소득과 무관한 변수(표준정규분포에서 뽑은 난수)를 0개, 25개, 50개, 100개 더해 몫의 평균을 구한다. 실행에 몇십 초 걸린다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rn</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span>
+<span class="n">noise_res</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">]:</span>
+    <span class="n">vals</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mi">707</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">rn</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mf">1e9</span><span class="p">)))</span>
+        <span class="n">Z</span> <span class="o">=</span> <span class="n">rn</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="mi">707</span><span class="p">,</span> <span class="n">k</span><span class="p">))</span> <span class="k">if</span> <span class="n">k</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">share</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">SETS</span><span class="p">[</span><span class="s1">'5 + 그 밖'</span><span class="p">],</span> <span class="n">extra</span><span class="o">=</span><span class="n">Z</span><span class="p">))</span>
+    <span class="n">noise_res</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">vals</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">vals</span><span class="p">))</span>
+<span class="n">noise</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">noise_res</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s1">'평균'</span><span class="p">,</span> <span class="s1">'표준편차'</span><span class="p">])</span><span class="o">.</span><span class="n">T</span>
+<span class="n">noise</span><span class="o">.</span><span class="n">index</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="s1">'무관한 변수의 수'</span>
+<span class="n">noise</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>평균</th>
+      <th>표준편차</th>
+    </tr>
+    <tr>
+      <th>무관한 변수의 수</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>0.447</td>
+      <td>0.028</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>0.464</td>
+      <td>0.027</td>
+    </tr>
+    <tr>
+      <th>50</th>
+      <td>0.483</td>
+      <td>0.029</td>
+    </tr>
+    <tr>
+      <th>100</th>
+      <td>0.527</td>
+      <td>0.028</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">4.5</span><span class="p">,</span> <span class="mf">2.8</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">errorbar</span><span class="p">(</span><span class="n">noise</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">noise</span><span class="p">[</span><span class="s1">'평균'</span><span class="p">],</span> <span class="n">yerr</span><span class="o">=</span><span class="n">noise</span><span class="p">[</span><span class="s1">'표준편차'</span><span class="p">],</span> <span class="n">marker</span><span class="o">=</span><span class="s1">'o'</span><span class="p">,</span> <span class="n">capsize</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#1F3F8F'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">pop</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'0.45'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">true_r</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#D55E00'</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">ls</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="n">pop</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="s1">' 5만 명의 값'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="n">true_r</span><span class="p">,</span> <span class="s1">' 참값'</span><span class="p">,</span> <span class="n">va</span><span class="o">=</span><span class="s1">'center'</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mf">7.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'더한 무관한 변수의 수'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'707명 표본의 몫(200번 평균)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/b6f7a4de311482de620cf6923dd145575640f0e4a26ef828353b355fbdc24418.png" src="../_images/b6f7a4de311482de620cf6923dd145575640f0e4a26ef828353b355fbdc24418.png" />
+</div>
+</div>
+<p>무관한 변수를 하나도 더하지 않아도 707명 표본의 평균(0.447)은 5만 명의 값(0.429)보다 조금 크다. 다섯째 묶음까지의 변수가 이미 20개 남짓이기 때문이다. 무관한 변수를 100개 더하면 몫의 평균이 참값보다도 커진다. 환경에 대한 정보가 전혀 없는 변수를 더한 것만으로 측정한 몫이 참값보다 커진 것이다. 커지는 폭은 대략 변수의 수를 표본 크기로 나눈 값에 비례한다. 원 연구의 묶음은 범주형 변수를 범주마다의 더미 변수로 넣으면 변수가 많고, 몫은 회귀를 피팅한 그 표본의 예측값으로 계산한다. 그러므로 원 연구의 숫자에도 과적합으로 커진 부분이 들어 있을 수 있다.</p>
+<p>과적합을 줄이려면 회귀를 피팅하는 표본과 몫을 계산하는 표본을 나누거나, 변수의 수를 줄여야 한다. 비파라미터형 방법에서 유형을 잘게 나눌수록 유형마다 사람이 적어져 몫이 크게 측정되는 것과 원인이 같다.</p>
+</section>
+<section id="id12">
+<h2>10. 숫자를 바꿔 확인하기<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 5장 3절, 5절, 6절, 7절</p>
+<ol class="arabic simple">
+<li><p>2절의 소득을 정하는 식에서 이웃과 또래의 계수 0.15를 0.30으로 키우고 다시 실행해 보자. 다섯째 묶음까지의 몫과 참값의 차이는 어떻게 변하나? 현실의 연구자는 이 차이를 알 수 있나?</p></li>
+<li><p>2절에서 시험 점수의 측정 오차(0.6)를 0으로 줄이면 4절의 몫과 6절의 “12살과 16살 모두”는 어떻게 변하나? 원 연구가 같은 시험을 여러 나이에 걸쳐 넣은 것은 어떤 뜻이 있나?</p></li>
+<li><p>5절에서 표본을 707명 대신 5,000명으로 하면 한 묶음씩 더한 차이의 t 값은 어떻게 변하나?</p></li>
+<li><p>9절에서 표본을 2,000명으로 늘리고 무관한 변수 100개를 더해 보자. 과적합으로 커지는 부분은 얼마나 줄어드나?</p></li>
+<li><p>여러분은 16살까지의 시험 점수를 환경으로 보는 원 연구의 기준에 동의하나? 동의하지 않는다면 몇 살을 기준으로 삼겠나? 그 기준에서는 어떤 변수를 빼야 하나?</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./05-lower-bound"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">5장 측정값은 하한이다</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../06-income/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">6장 소득: 기회 불평등은 나라마다 얼마나 다른가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 원 연구의 숫자</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 가상 코호트 만들기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 불평등 지수와 파라미터형 몫</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 환경의 묶음을 차례로 더하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">5. 707명의 표본에서 — 부트스트랩으로 차이 검정하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6. 책임질 나이를 바꾸면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7. 능력을 빼면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">8. 하한과 상한</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">9. 작은 표본에 변수가 많으면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">10. 숫자를 바꿔 확인하기</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

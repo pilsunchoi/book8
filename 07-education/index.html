@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="7장 교육: 시험 점수는 출신에 얼마나 좌우되는가" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book8/07-education/index.html" />
+<meta property="og:site_name" content="기회 불평등 측정" />
+<meta property="og:description" content="앞 장에서는 소득 불평등 가운데 환경으로 설명되는 몫을 측정했다. 이 장은 열다섯 살 학생의 시험 점수에서 같은 몫을 측정한 Ferreira and Gignoux (2014)를 소개한다. 앞 장의 원 연구와 같은 저자들이 같은 방법을 국제 학업성취도 평가(Programme for ..." />
+<meta name="description" content="앞 장에서는 소득 불평등 가운데 환경으로 설명되는 몫을 측정했다. 이 장은 열다섯 살 학생의 시험 점수에서 같은 몫을 측정한 Ferreira and Gignoux (2014)를 소개한다. 앞 장의 원 연구와 같은 저자들이 같은 방법을 국제 학업성취도 평가(Programme for ..." />
+
+    <title>7장 교육: 시험 점수는 출신에 얼마나 좌우되는가 &#8212; 기회 불평등 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6483c133" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '07-education/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="실습 — PISA로 교육 기회 불평등 측정하기" href="python-notebook.html" />
+    <link rel="prev" title="실습 — 소득 불평등 가운데 기회 불평등은 몇 퍼센트인가" href="../06-income/python-notebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-types/index.html">3장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-regression/index.html">4장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-lower-bound/index.html">5장 측정값은 하한이다</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-lower-bound/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-income/index.html">6장 소득: 기회 불평등은 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">7장 교육: 시험 점수는 출신에 얼마나 좌우되는가</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-policy/index.html">8장 정책: 교육비를 어떻게 나눌 것인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-health/index.html">9장 건강: 생활 습관은 누구의 몫인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-ethnicity/index.html">10장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-ethnicity/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-growth/index.html">11장 성장: 기회 불평등은 성장을 해치는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-growth/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-conclusion/index.html">12장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-roemer/index.html">13장 John Roemer: 기회 불평등을 측정할 수 있게 한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book8" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/07-education/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>7장 교육: 시험 점수는 출신에 얼마나 좌우되는가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 같은 교실, 다른 출발선</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pisa-2006">PISA 2006</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">열 가지 환경</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 점수의 불평등은 무엇으로 측정하는가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 집에 있는 책</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#r-2">5. <span class="math notranslate nohighlight">\(R^2\)</span>으로 측정하는 기회 불평등</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">6. 왜 하한인가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">환경을 더할수록</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">환경 하나의 몫은 넣는 순서에 따라 다르다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">설명되지 않은 79%는 노력의 결과인가</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">7. 57개 나라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">8. 학교 소재지는 환경인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">9. 학교 제도와 기회 불평등</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">10. 측정값은 얼마나 믿을 만한가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">11. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>7장 교육: 시험 점수는 출신에 얼마나 좌우되는가<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>앞 장에서는 소득 불평등 가운데 환경으로 설명되는 몫을 측정했다. 이 장은 열다섯 살 학생의 시험 점수에서 같은 몫을 측정한 Ferreira and Gignoux (2014)를 소개한다. 앞 장의 원 연구와 같은 저자들이 같은 방법을 국제 학업성취도 평가(Programme for International Student Assessment, PISA)에 적용한 연구다. 방법은 앞 장의 파라미터형 방법과 거의 같다. 하지만 시험 점수는 소득과 달리 0점과 점수의 비율에 뜻이 없으므로, MLD 대신 분산으로 불평등을 측정한다. PISA 데이터는 누구나 OECD 사이트에서 받을 수 있으므로, 이 장은 원래 데이터로 원 연구의 57개 나라 결과를 다시 계산한다.</p>
+<section id="id2">
+<h2>1. 같은 교실, 다른 출발선<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>2006년 한국의 열다섯 살 학생 두 명을 생각해 보자. 한 학생의 집에는 책이 많아야 열 권이다. 다른 학생의 집에는 책이 백 권 넘게 있다. 두 학생은 같은 시험지로 PISA 수학 시험을 보았다.</p>
+<p>두 학생 모두 자기가 태어날 집을 선택하지 않았다. 그런데 두 학생처럼 책이 열 권 이하인 집과 백 권 넘게 있는 집에서 자란 학생들의 수학 점수를 각각 평균하면, 445점과 575점이다. 130점 차이로, 한국 학생 점수의 표준편차 92점보다 크다. 책이 열 권 이하인 집의 학생은 한국 학생의 5%이고, 백 권 넘게 있는 집의 학생은 52%다.</p>
+<p>이 차이가 모두 책의 효과는 아니다. 책의 수에는 부모의 학력, 집안의 문화와 경제 형편이 함께 반영되어 있다. 또한 책의 수가 같은 집의 학생들 사이에서도 점수는 크게 다르다. 그렇다면 한국 학생들의 점수 차이 가운데 이런 가정 배경의 차이로 설명되는 것은 얼마나 되고, 다른 나라와 비교하면 많은 편일까?</p>
+</section>
+<section id="id3">
+<h2>2. 원 연구와 데이터<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<div class="book-box box-study admonition">
+<p class="admonition-title">Ferreira and Gignoux (2014)의 PISA 57개 나라 비교</p>
+<ul class="simple">
+<li><p>나라와 데이터: 57개 나라, PISA 2006. 만 15살 학생 약 40만 명.</p></li>
+<li><p>환경: 성별, 아버지 학력, 어머니 학력, 아버지 직업, 집에서 사용하는 언어, 이민 배경, 집에 있는 책, 내구재, 문화 소유물, 학교 소재지의 열 가지.</p></li>
+<li><p>결과 변수: 읽기, 수학, 과학 점수.</p></li>
+<li><p>방법: 점수를 환경으로 회귀한 <span class="math notranslate nohighlight">\(R^2\)</span>, 즉 점수 분산 가운데 환경으로 설명되는 몫. 나라마다 따로 구한다.</p></li>
+<li><p>핵심 결과: 수학에서 몫은 4.4%(아제르바이잔)에서 35.1%(독일)까지다. 대륙 유럽의 대부분과 중남미가 아시아, 북유럽, 북미보다 높다. 몫은 나라의 평균 점수와 관계가 없고, 1인당 국내총생산과는 약한 음의 관계가 있지만 통계적으로 유의하지 않다. 중등학교에서 기술·직업 계열에 다니는 학생의 비율이 높은 나라일수록 몫이 크다.</p></li>
+</ul>
+</div>
+<p>이 장은 원 연구의 숫자를 학술지판(2014)과 제목과 방법이 같은 세계은행 워킹페이퍼판(Ferreira and Gignoux, 2011b)의 표에서 가져왔다.</p>
+<section id="pisa-2006">
+<h3>PISA 2006<a class="headerlink" href="#pisa-2006" title="Link to this heading">#</a></h3>
+<p>PISA는 OECD가 3년마다 만 15살 학생의 읽기, 수학, 과학 능력을 평가하는 국제 시험이다. 표본의 크기는 나라마다 달라서 리히텐슈타인은 339명, 멕시코는 30,971명이다. 실습 데이터의 학생은 모두 398,750명이고, 한국은 5,176명이다. 학생은 시험과 함께 가정 배경을 묻는 설문지에 답하고, 학교장은 학교 설문지에 답한다. 학생마다 그 나라의 열다섯 살 학생 몇 명을 대표하는지를 나타내는 가중치(weight)가 있다. 이 장의 평균과 회귀는 모두 이 가중치를 사용한다.</p>
+<p>PISA 2006은 OECD 사이트에서 등록 없이 받을 수 있다. 하지만 프로그램으로 받으려 하면 사람인지 확인하는 화면이 나오므로, 네 파일(학생 데이터, 학교 데이터, 각각의 열 위치를 적은 SAS 파일)을 브라우저로 받아 주피터 노트북 파일 옆의 <code class="docutils literal notranslate"><span class="pre">data/pisa-2006/</span></code> 폴더에 넣는다. 받은 데이터는 다른 사람에게 배포하지 말고, 각자 OECD 사이트에서 받게 한다.</p>
+</section>
+<section id="id4">
+<h3>열 가지 환경<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>원 연구는 학생 설문지와 학교 설문지에서 열다섯 살 학생 본인이 선택하지 않은 열 가지를 환경으로 사용한다. 표 7-1은 이 장이 실습에서 만든 범주다. 원 연구의 범주를 따르되, 책과 학교 소재지에는 무응답 범주를 더했다. 앞 장의 환경은 인종, 부모의 학력, 아버지의 직업, 출생 지역이었고, 이 장에도 부모의 학력과 아버지의 직업이 있다. 그 밖에 PISA 설문지는 부모의 소득을 묻지 않는 대신, 책과 내구재, 문화 소유물로 집안의 형편과 문화를 간접적으로 측정한다.</p>
+<p><strong>표 7-1. 열 가지 환경과 실습의 범주</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>환경</p></th>
+<th class="head text-left"><p>범주</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>성별</p></td>
+<td class="text-left"><p>여학생 / 남학생</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>아버지 학력, 어머니 학력</p></td>
+<td class="text-left"><p>없음·모름 / 초등 / 중등 / 대학</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>아버지 직업</p></td>
+<td class="text-left"><p>관리·전문·기술·사무 / 서비스·기능·조립·무직 / 농림어업·단순노무·모름</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>집에서 사용하는 언어</p></td>
+<td class="text-left"><p>시험 언어 / 다른 언어</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>이민 배경</p></td>
+<td class="text-left"><p>본토 / 이민 1세대·2세대</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>집에 있는 책</p></td>
+<td class="text-left"><p>0~10권 / 11~25권 / 26~100권 / 100권 넘음 / 무응답</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>내구재</p></td>
+<td class="text-left"><p>식기세척기, DVD 플레이어, 휴대전화, 텔레비전, 컴퓨터, 자동차(여섯 가지, 각각 있음 / 없음)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>문화 소유물</p></td>
+<td class="text-left"><p>문학책, 시집, 미술품(세 가지, 각각 있음 / 없음)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>학교 소재지</p></td>
+<td class="text-left"><p>시골·작은 마을 / 소도시 / 도시 / 무응답</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 휴대전화, 텔레비전, 컴퓨터, 자동차는 몇 개 있는지를 묻는 문항이어서, 하나 이상 있으면 “있음”으로 했다. 내구재와 문화 소유물 문항에 답하지 않은 학생은 “없음”에 넣었다. 학교 소재지는 학교 설문지의 값을 나라와 학교 번호로 학생에게 붙였다. 프랑스, 홍콩, 리히텐슈타인은 학교 소재지를 묻지 않아 무응답이다.<br />
+자료: 원 연구는 Ferreira and Gignoux (2011b)의 2절. 실습은 PISA 2006(7장 실습 코드 4절).</p>
+<p>이 연구는 앞 장의 원 연구와 달리 유형을 만들지 않고 파라미터형 방법만 사용한다. 환경이 이렇게 많으면 유형 평균을 구할 수 없다. 표 7-1의 범주를 모두 곱하면 유형이 약 390만 개가 되므로, 한국의 학생 5,176명으로는 대부분의 유형에 학생이 한 명도 없다.</p>
+</section>
+</section>
+<section id="id5">
+<h2>3. 점수의 불평등은 무엇으로 측정하는가<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>원 연구는 시험 점수에 MLD를 사용하지 않는다. 이유는 점수를 만드는 방법에 있다.</p>
+<p>PISA 점수는 맞힌 문제의 수가 아니다. 학생마다 푼 문제가 달라서, 문항 반응 이론(item response theory)이라는 통계 모형으로 실력을 추정한다. 그리고 그 값에 일정한 수를 곱하고 더해 OECD 나라 학생들의 평균이 500, 표준편차가 100이 되게 한다. 이것을 표준화(standardization)라고 한다. 0점은 “아무것도 모른다”는 뜻이 아니고, 600점이 300점의 두 배만큼 안다는 뜻도 아니다. 그러므로 이런 점수에서는 0점과 점수의 비율에 뜻이 없다.</p>
+<p>MLD와 지니 계수는 모든 점수에 같은 수를 곱해도 값이 그대로인 지수다. 하지만 모든 학생에게 같은 점수를 더하면 값이 달라지고, 나라의 순서까지 바뀔 수 있다. 원 연구가 근거로 드는 Zheng (1994)에 따르면, 같은 배수로 늘여도 같은 점수를 더해도 값이 그대로인 불평등 지수는 없다. 표준화는 곱하기와 더하기를 모두 하므로, 적어도 나라의 순서는 그대로인 지수를 선택해야 한다.</p>
+<p>분산이 그런 지수다. 점수를 <span class="math notranslate nohighlight">\(b\)</span>배로 늘이고 <span class="math notranslate nohighlight">\(a\)</span>점을 더하면 분산은 <span class="math notranslate nohighlight">\(b^2\)</span>배가 될 뿐이어서, 모든 나라의 순서가 그대로다. 그래서 원 연구는 분산(과 표준편차)으로 점수의 불평등을 측정한다. 원 연구의 표 1에서 수학 점수의 표준편차는 아제르바이잔이 48로 가장 작고, 그다음으로 인도네시아, 에스토니아, 핀란드가 80~81로 작다. 가장 큰 나라는 이스라엘(107)과 벨기에(106)다. 한편 기회 불평등의 몫, 즉 점수를 환경으로 회귀한 <span class="math notranslate nohighlight">\(R^2\)</span>은 표준화를 해도 값이 변하지 않는다. 그 이유는 뒤의 상자에 있다.</p>
+</section>
+<section id="id6">
+<h2>4. 집에 있는 책<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>회귀에 앞서 환경 하나와 점수의 관계를 보자. 그림 7-1은 한국 학생의 수학 점수 평균을 집에 있는 책의 범주마다 구한 것이다. 책이 많은 집의 학생일수록 점수가 높다. 0~10권인 집과 11~25권인 집의 차이가 57점으로 가장 크고, 그 위 범주로 갈 때마다 31점, 42점씩 높아진다.</p>
+<p><strong>그림 7-1. 한국 학생의 집에 있는 책과 수학 점수 평균</strong></p>
+<a class="reference internal image-reference" href="../_images/books-math.png"><img alt="../_images/books-math.png" src="../_images/books-math.png" style="width: 484px;" />
+</a>
+<p>주: 만 15살 학생 5,176명, 학생 가중치 사용. 수학 점수는 첫째 추정값(PV1)이다. 점선은 한국 전체의 평균이다. 책 문항에 답하지 않은 9명은 뺐다.<br />
+자료: PISA 2006(7장 실습 코드 5절).</p>
+<p>집에 있는 책은 교육 연구에서 널리 사용되는 가정 배경 변수다. 학생이 부모의 학력이나 소득은 잘 몰라도 책장의 크기는 짐작할 수 있기 때문이다. Schütz et al. (2008)은 다른 국제 시험인 TIMSS(Third International Mathematics and Science Study, 1995년과 1999년 조사)에서 책이 한 범주 많아질 때 점수가 몇 점 오르는지, 즉 가정 배경 기울기로 가정 배경의 효과를 측정한다. 반면 이 장의 원 연구는 책 하나가 아니라 열 가지 환경을 함께 사용한다.</p>
+</section>
+<section id="r-2">
+<h2>5. <span class="math notranslate nohighlight">\(R^2\)</span>으로 측정하는 기회 불평등<a class="headerlink" href="#r-2" title="Link to this heading">#</a></h2>
+<p>이제 한국 학생의 수학 점수를 열 가지 환경으로 회귀한다.</p>
+<div class="math notranslate nohighlight">
+\[y_i = \alpha^* + C_i\psi + u_i\]</div>
+<p>여기에서 <span class="math notranslate nohighlight">\(y_i\)</span>는 학생 <span class="math notranslate nohighlight">\(i\)</span>의 점수이고, <span class="math notranslate nohighlight">\(C_i\)</span>는 환경 범주의 더미 변수들이다. 원 연구는 이 회귀의 <span class="math notranslate nohighlight">\(R^2\)</span>을 교육 기회 불평등(IOp)의 측정값으로 제안한다. 파라미터형 몫(4장 4절)에서 MLD 대신 분산을 사용한 것이다.</p>
+<p>한국의 <span class="math notranslate nohighlight">\(R^2\)</span>은 0.214다. 즉 한국 학생들의 수학 점수 분산 가운데 21%쯤이 열 가지 환경으로 설명된다.</p>
+<div class="book-box box-concept admonition">
+<p class="admonition-title">표준화해도 <span class="math notranslate nohighlight">\(R^2\)</span>이 그대로인 이유</p>
+<p>이 상자는 건너뛰어도 이 장을 이해하는 데 지장이 없다.</p>
+<p>앞의 회귀식으로 예측한 점수를 <span class="math notranslate nohighlight">\(\hat y_i\)</span>라고 하자. 예측값은 환경이 같은 학생에게 모두 같은 값을 주므로, 앞 장에서 각 사람의 소득을 유형의 평균 소득으로 바꿔 만든 분포와 같은 역할을 한다. <span class="math notranslate nohighlight">\(R^2\)</span>은 예측값의 분산을 점수의 분산으로 나눈 것이다.</p>
+<div class="math notranslate nohighlight">
+\[R^2 = \frac{\operatorname{Var}(\hat y)}{\operatorname{Var}(y)}\]</div>
+<p>이제 모든 점수를 <span class="math notranslate nohighlight">\(y_i' = a + b\,y_i\)</span>로 바꾸자(<span class="math notranslate nohighlight">\(b &gt; 0\)</span>). 같은 환경으로 다시 회귀하면 기울기 계수는 모두 <span class="math notranslate nohighlight">\(b\)</span>배가 되고 상수항 <span class="math notranslate nohighlight">\(\alpha^*\)</span>는 <span class="math notranslate nohighlight">\(a + b\,\alpha^*\)</span>가 되어, 예측값도 <span class="math notranslate nohighlight">\(\hat y_i' = a + b\,\hat y_i\)</span>가 된다. 그러면 점수와 예측값의 분산은 모두 더한 값 <span class="math notranslate nohighlight">\(a\)</span>와 상관없이 곱한 수의 제곱인 <span class="math notranslate nohighlight">\(b^2\)</span>배가 된다.</p>
+<div class="math notranslate nohighlight">
+\[\frac{\operatorname{Var}(\hat y')}{\operatorname{Var}(y')} = \frac{b^2\,\operatorname{Var}(\hat y)}{b^2\,\operatorname{Var}(y)} = R^2\]</div>
+<p>분자와 분모의 <span class="math notranslate nohighlight">\(b^2\)</span>이 약분되므로 <span class="math notranslate nohighlight">\(R^2\)</span>은 그대로다. 하지만 MLD로 구한 몫은 그렇지 않다. 실습 코드에서 한국 학생의 점수에 모두 100점을 더하면 <span class="math notranslate nohighlight">\(R^2\)</span>은 0.214 그대로다. 반면 MLD로 구한 몫은 원래 0.213인데, 100점을 더하면 0.214, 1,000점을 더하면 0.216이 된다. 나라마다 바뀌는 정도가 다르므로 순서가 바뀔 수 있다. 평균 0, 표준편차 1로 바꾸면 음수가 생겨 MLD를 구할 수 없다.</p>
+</div>
+<p>원 연구는 이 회귀의 계수를 하나하나 해석하지 않는다. 회귀에 없는 부모의 소득은 책의 수와 상관되어 있을 것이므로, 책의 계수에는 부모 소득의 효과도 들어 있다(누락 변수 편향, 2장 7절). 원 연구는 계수를 인과적으로 해석할 수 없다고 분명히 밝혔다. 그래서 환경 전체가 설명하는 몫인 <span class="math notranslate nohighlight">\(R^2\)</span>만 사용한다.</p>
+<p>원 연구는 성별만 빼면 열 가지 환경이 모두 가정 배경이라고 보고, 이 몫을 세대 간 지속성(persistence), 즉 이동성의 반대로도 해석할 수 있다고 적었다.</p>
+</section>
+<section id="id7">
+<h2>6. 왜 하한인가<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<section id="id8">
+<h3>환경을 더할수록<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>소득에서처럼 이 몫도 기회 불평등의 하한이다. 원 연구는 환경이 노력을 거쳐 미친 효과까지 환경의 몫에 포함하도록 노력 변수(얼마나 공부했는지, 어느 학교와 반을 선택했는지)를 일부러 넣지 않는다. 이렇게 하면 환경의 몫에서 빠지는 것은 관찰하지 못한 환경의 효과뿐이다. 설명 변수를 더하면 <span class="math notranslate nohighlight">\(R^2\)</span>은 커지거나 그대로이므로, 환경을 더 관찰할수록 몫은 커지거나 그대로이고 작아지지 않는다(6장 9절).</p>
+<p>그림 7-2는 한국에서 환경을 하나씩 더해 가며 <span class="math notranslate nohighlight">\(R^2\)</span>을 구한 것이다.</p>
+<p><strong>그림 7-2. 환경을 하나씩 더할 때 한국의 수학 점수 <span class="math notranslate nohighlight">\(R^2\)</span></strong></p>
+<a class="reference internal image-reference" href="../_images/adding-circumstances1.png"><img alt="../_images/adding-circumstances1.png" src="../_images/adding-circumstances1.png" style="width: 700px;" />
+</a>
+<p>주: 앞의 환경을 모두 넣은 채로 다음 환경을 더했다. 학생 가중치 사용, 수학 점수는 첫째 추정값(PV1)이다.<br />
+자료: PISA 2006(7장 실습 코드 8절).</p>
+<p>그림 7-2에서 보듯이 성별만으로는 0.002로 거의 0이다. 부모 학력을 더하면 0.066이 된다. 아버지 직업을 더해도 <span class="math notranslate nohighlight">\(R^2\)</span>은 거의 늘지 않고, 언어와 이민 배경도 마찬가지다. 한국에는 이민 가정의 학생이나 집에서 다른 언어를 사용하는 학생이 거의 없기 때문이다. 책을 더하면 0.166으로 크게 늘고, 내구재와 문화 소유물, 학교 소재지를 더해 0.214가 된다. 부모의 소득이나 사교육처럼 데이터에 없는 환경을 더하면 몫은 0.214보다 커지거나 그대로다.</p>
+</section>
+<section id="id9">
+<h3>환경 하나의 몫은 넣는 순서에 따라 다르다<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>그림 7-2에서 환경 하나를 더할 때 늘어난 <span class="math notranslate nohighlight">\(R^2\)</span>을 그 환경의 몫으로 해석하면 안 된다. 실습 코드에서 책을 맨 처음에 넣으면 <span class="math notranslate nohighlight">\(R^2\)</span>이 0.141 늘지만, 다른 아홉 가지를 모두 넣은 뒤 마지막에 넣으면 0.043만 늘어난다. 부모 학력은 처음에 넣으면 0.064, 마지막에 넣으면 0.008이다. 책과 부모 학력이 서로 상관되어 있어서, 두 환경이 함께 설명하는 부분이 먼저 넣은 환경의 증가분에 모두 들어가기 때문이다.</p>
+<p>원 연구는 넣는 순서에 따라 달라지지 않는 방법을 사용한다. 앞 장에서 본 섀플리 분해다(6장 6절). 다만 회귀를 순서마다 다시 추정하지 않고, 열 가지 환경을 모두 넣은 회귀의 계수를 고정한 채 예측 점수를 환경마다의 성분으로 분해한다. 이렇게 하면 환경마다의 몫을 모두 더한 값이 정확히 <span class="math notranslate nohighlight">\(R^2\)</span>이 된다. 식과 계산은 뒤에서 다룬다(10장 6절).</p>
+<p>원 연구의 분해 결과에서는 57개 나라의 평균 몫 24.7% 가운데 집에 있는 책이 7.2%포인트로 가장 컸다. 교육·문화 자원(부모 학력, 언어, 책, 문화 소유물)이 15.0%포인트, 경제 자원(아버지 직업, 내구재, 이민 배경)이 7.8%포인트였다. 학교 소재지는 평균 1.6%포인트지만 키르기스스탄에서는 10.7%포인트에 이르렀고, 성별은 평균 0.6%포인트로 작았다.</p>
+</section>
+<section id="id10">
+<h3>설명되지 않은 79%는 노력의 결과인가<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>환경으로 설명되지 않은 79%가 모두 학생의 노력에서 생긴 차이는 아니다. 거기에는 노력뿐 아니라 운, 타고난 재능, 시험 당일의 몸 상태, 그리고 데이터에 없는 환경이 함께 들어 있다.</p>
+<p>또한 책임질 나이의 문제가 있다. Roemer에 따르면, 부모가 자녀에게 공부하라고 얼마나 압박하는지처럼 조사되지 않는 환경이 많으므로, 관찰한 환경만으로는 교육 성취의 차이를 다 설명할 수 없다. 더 나아가 책임질 나이 전의 아이가 하는 일은 모두 타고난 것이나 길러진 것의 결과라고 본다면, 아이의 성취 전체를 환경의 결과로 보아야 한다. 열다섯 살은 아직 책임질 나이 전일 수 있다(1장 10절). 이 입장을 따르면 나머지 79%도 학생에게 책임을 물을 수 없는 차이다. 물론 열다섯 살의 공부는 본인의 노력이라고 보는 견해도 있다(5장 3절). 어느 쪽이든 <span class="math notranslate nohighlight">\(R^2\)</span>은 환경 때문에 생긴 몫의 하한이다.</p>
+</section>
+</section>
+<section id="id11">
+<h2>7. 57개 나라<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<p>그림 7-3은 나라마다 같은 회귀로 얻은 <span class="math notranslate nohighlight">\(R^2\)</span>을 값이 큰 나라부터 차례로 나타낸 것이다.</p>
+<p><strong>그림 7-3. 57개 나라의 수학 점수 기회 불평등(<span class="math notranslate nohighlight">\(R^2\)</span>)</strong></p>
+<a class="reference internal image-reference" href="../_images/countries.png"><img alt="../_images/countries.png" src="../_images/countries.png" style="width: 700px;" />
+</a>
+<p>주: 나라마다 수학 점수(PV1)를 열 가지 환경으로 회귀한 <span class="math notranslate nohighlight">\(R^2\)</span>이다. 학생 가중치 사용. 남색 막대가 한국이다.<br />
+자료: PISA 2006(7장 실습 코드 9절).</p>
+<p>그림 7-3에서 보듯이 가장 큰 독일은 0.343, 그다음인 프랑스는 0.340이고, 가장 작은 아제르바이잔은 0.046, 평균은 0.249다. 0.3을 넘는 열세 나라 가운데 아홉은 벨기에, 헝가리, 오스트리아 같은 유럽 나라이고, 나머지 넷은 칠레, 브라질, 아르헨티나와 키르기스스탄이다. 0.2가 안 되는 아홉 나라에는 홍콩과 마카오 같은 아시아 나라, 핀란드와 노르웨이 같은 북유럽 나라가 있다. 미국과 영국은 0.27쯤으로 중간이다. 한국은 0.214로 큰 쪽에서 43번째이고, 57개 나라 가운데 작은 편이다. 원 연구는 프랑스와 독일의 몫이 미국보다 통계적으로 유의하게 크고, 핀란드와 노르웨이, 일본과 한국의 몫은 미국보다 유의하게 작다고 보고했다. 또한 아제르바이잔의 값이 다른 나라보다 훨씬 작은 것은 데이터를 모은 방법 때문일 수 있다고 보았다.</p>
+<p>몫과 나라의 평균 점수 사이의 관계는 약하다. 실습 코드에서 나라별 평균 수학 점수와 <span class="math notranslate nohighlight">\(R^2\)</span>의 상관계수는 −0.275로, 평균 점수가 높은 나라의 몫이 조금 작은 정도다. 원 연구는 평균 점수와도, 1인당 국내총생산과도 통계적으로 유의한 관계를 찾지 못했다. 이상값인 나라를 빼고 다시 추정했을 때에만 수학에서 1인당 국내총생산과의 음의 관계가 10% 수준에서 유의했다.</p>
+<p>그림 7-4는 나라마다 원 연구의 <span class="math notranslate nohighlight">\(R^2\)</span>(가로축)과 실습 코드로 다시 구한 <span class="math notranslate nohighlight">\(R^2\)</span>(세로축)을 점 하나로 나타낸 것이다.</p>
+<p><strong>그림 7-4. 원 연구와 실습 코드의 수학 점수 기회 불평등</strong></p>
+<a class="reference internal image-reference" href="../_images/replication.png"><img alt="../_images/replication.png" src="../_images/replication.png" style="width: 484px;" />
+</a>
+<p>주: 원 연구 표 4와 나라를 맞출 수 있었던 52개 나라. 점선은 두 값이 같은 선이다. 속을 칠한 점은 본문에서 다룬 한국과 요르단이다. 오스트레일리아, 캐나다, 뉴질랜드, 슬로바키아, 슬로베니아는 원 연구 표에서 나라와 값의 짝을 확정하지 못해 뺐다.<br />
+자료: 원 연구는 Ferreira and Gignoux (2011b)의 표 4. 실습은 PISA 2006(7장 실습 코드 9절).</p>
+<p>그림 7-4에서 보듯이 거의 모든 나라의 점이 두 값이 같은 점선 가까이에 있다. 52개 나라에서 두 값의 상관계수는 0.995이고, 차이의 중위값은 0.002다. 49개 나라에서 차이가 0.01 이하이고, 가장 크게 다른 나라는 요르단으로 실습이 0.024 크다. 이 장은 공개 데이터로 원 연구의 결과를 거의 그대로 다시 얻었다. 남은 차이는 원 연구가 무응답과 가중치를 어떻게 처리했는지 모두 밝히지 않아, 실습의 처리가 원 연구와 다른 데서 생겼을 것이다.</p>
+</section>
+<section id="id12">
+<h2>8. 학교 소재지는 환경인가<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p>열 가지 환경 가운데 학교에 관한 변수는 학교 소재지 하나다. 원 연구는 학교의 다른 특성을 모두 환경이 아니라 노력으로 분류한다. 열다섯 살 학생은 어느 학교에 다닐지, 어느 반에 들어갈지에 어느 정도 영향을 줄 수 있기 때문이다. 그러나 학교 소재지는 학생이 시골에서 자랐는지 도시에서 자랐는지를 나타내는 변수로 보고 환경에 넣는다.</p>
+<p>이 선택에 따라 몇몇 나라의 결과가 크게 달라진다. 실습에서 학교 소재지를 빼고 아홉 가지 환경으로 다시 계산하면 키르기스스탄은 0.324에서 0.261로, 인도네시아는 0.246에서 0.208로, 멕시코는 0.268에서 0.242로 작아지고, 원 연구의 값과 차이가 커진다. 도시와 시골의 점수 차이가 큰 나라들이다. 52개 나라 전체로 보면 소재지 없이 구한 값과 원 연구의 상관계수는 0.986으로, 넣을 때의 0.995보다 낮다.</p>
+<p>어떤 변수를 환경으로 볼지는 데이터로 정해지지 않고, 책임에 관한 판단으로 정해진다. 학교 소재지 하나로 몇몇 나라의 몫이 0.06까지 달라지므로, 연구 결과를 보고할 때는 환경을 무엇으로 정했는지 밝혀야 한다.</p>
+</section>
+<section id="id13">
+<h2>9. 학교 제도와 기회 불평등<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>기회 불평등의 몫이 나라마다 다른 이유 가운데 하나로 학교 제도를 생각할 수 있다. 원 연구는 두 가지 제도 변수와 몫의 관계를 살펴본다. 하나는 공교육비 가운데 초등학교에 배분되는 비율이다. 다른 하나는 중등학교 학생 가운데 기술·직업 계열 학생의 비율로, 학생을 일반 계열과 직업 계열로 나누는 계열 분리(tracking)의 정도를 나타낸다.</p>
+<p>계열 분리가 기회 불평등에 주는 영향의 방향은 이론만으로는 정해지지 않는다. 한편으로 비슷한 학생끼리 모으면 수준에 맞춰 수업할 수 있다. 다른 한편으로 어느 계열에 들어가는지가 이미 가정 배경에 좌우된다면, 계열 분리는 가정 배경의 효과를 더 키울 수 있다. 표 7-2는 이 물음을 다룬 두 연구를 정리한 것이다.</p>
+<p><strong>표 7-2. 학교 제도와 기회 불평등을 연결한 두 연구</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-left"><p>Ferreira and Gignoux (2014)</p></th>
+<th class="head text-left"><p>Schütz et al. (2008)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>데이터</p></td>
+<td class="text-left"><p>PISA 2006, 57개 나라</p></td>
+<td class="text-left"><p>TIMSS와 TIMSS-Repeat, 54개 나라</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>기회 불평등의 측정</p></td>
+<td class="text-left"><p>열 가지 환경의 <span class="math notranslate nohighlight">\(R^2\)</span>(몫)</p></td>
+<td class="text-left"><p>집에 있는 책에 따른 점수 기울기</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>계열 분리</p></td>
+<td class="text-left"><p>기술·직업 계열 비율이 10%포인트 높으면 몫이 1~2%포인트 크다</p></td>
+<td class="text-left"><p>계열을 늦게 나누는 나라일수록 기울기가 작다</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>그 밖의 제도</p></td>
+<td class="text-left"><p>초등학교 교육비 비율이 10%포인트 높으면 몫이 1~3%포인트 작다</p></td>
+<td class="text-left"><p>취학 전 교육이 긴 나라일수록 기울기가 작다</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 두 연구 모두 나라 사이의 상관을 본 것이다. 원 연구의 숫자는 세 과목의 결과와, 1인당 국내총생산과 학생 1인당 공교육비를 통제한 회귀를 포함한 범위다. 초등학교 교육비 비율의 계수는 수학에서는 통제 변수를 넣고 이상값인 나라를 뺀 회귀에서만 통계적으로 유의했다.<br />
+자료: Ferreira and Gignoux (2011b)의 5절, Schütz et al. (2008).</p>
+<p>표 7-2에서 보듯이 두 연구는 측정 방법도 데이터도 다르지만 결과의 방향이 같다. 계열 분리가 이르거나 그 정도가 큰 나라일수록 가정 배경과 점수의 관계가 강하다. 가정 배경 기울기는 Roemer의 유형과 노력의 틀을 따른 측정값은 아니지만, 측정하는 대상은 이 장의 몫과 비슷하다.</p>
+<p>다만 원 연구는 이 관계에서 인과를 전혀 추론할 수 없다고 강조했다. 계열 분리를 일찍 하는 독일과 오스트리아 같은 나라는 다른 제도와 특성도 서로 비슷하고, 분석한 나라가 50개쯤이어서 그런 차이를 모두 통제할 수 없다. 이 결과는 “계열 분리를 늦추면 기회 불평등이 줄어든다”가 아니라 “그런 관계가 있는지 더 조사할 만하다”로 해석해야 한다.</p>
+</section>
+<section id="id14">
+<h2>10. 측정값은 얼마나 믿을 만한가<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<p>PISA로 측정한 값을 해석할 때는 세 가지를 고려해야 한다.</p>
+<p><strong>추정값이 다섯 개다.</strong> 학생은 시험 문제의 일부만 풀었으므로 실력을 숫자 하나로 정확히 알 수 없다. 그래서 PISA는 학생마다 그 학생의 응답과 배경 설문으로 추정한 실력의 분포에서 다섯 번 뽑은 값(plausible values)을 준다. 원 연구와 실습은 첫째 값만 사용했다. 다섯 값으로 한국의 <span class="math notranslate nohighlight">\(R^2\)</span>을 각각 구하면 0.205에서 0.214까지다. 이 차이 0.009는 한국과 독일의 차이 0.13보다 훨씬 작지만, <span class="math notranslate nohighlight">\(R^2\)</span>이 비슷한 나라끼리는 순서가 바뀔 수 있다.</p>
+<p><strong>학교 밖의 열다섯 살은 빠져 있다.</strong> PISA는 7학년 이상에 재학 중인 학생만 평가한다. 그래서 열다섯 살 인구 가운데 PISA 표본이 대표하는 비율이 튀르키예는 0.47에 그친다. 학교를 그만둔 학생은 대개 부모의 학력과 소득이 낮고, 시험을 보았다면 점수도 낮았을 것이다. 원 연구는 이 비율이 가장 낮은 브라질, 인도네시아, 멕시코, 튀르키예에서 이 문제를 살펴보았다. 학교 밖의 학생이 데이터에 있는 특성(성별, 어머니 학력, 아버지 직업)에서만 다르다고 보고 가중치를 보정하면 결과가 거의 그대로였다. 그러나 학교 밖의 학생이 같은 특성의 PISA 학생 가운데 가장 낮은 점수를 받는다고 극단적으로 가정하면 점수의 불평등이 44~92% 커졌고 기회 불평등도 멕시코를 빼고 모두 커졌다. 원 연구는 표본 비율이 낮은 나라의 불평등이 작게 측정되었을 수 있다고 경고했다.</p>
+<p><strong>표본이 작으면 <span class="math notranslate nohighlight">\(R^2\)</span>이 실제보다 크게 측정될 수 있다.</strong> 환경 변수가 많고 학생이 적으면, 회귀가 점수의 우연한 차이까지 설명해 <span class="math notranslate nohighlight">\(R^2\)</span>이 커진다(과적합, 5장 7절). 학생이 339명뿐인데 변수가 스무 개 남짓인 리히텐슈타인이 그림 7-3에서 일곱째로 큰 것은 이 때문일 수 있다. 원 연구도 표본이 작아 추정값을 믿기 어렵다는 이유로, 학교 제도와의 관계를 분석할 때 리히텐슈타인을 뺐다.</p>
+</section>
+<section id="id15">
+<h2>11. 다른 분야에서<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>이 장의 방법은 점수처럼 0과 단위를 임의로 정한 결과라면 어디에든 사용할 수 있다. 어느 분야든 보고할 때 밝혀야 할 것은 같다. 어떤 변수를 환경으로 정했는지, 결과의 눈금에 맞는 지수를 선택했는지, 표본에서 빠진 사람은 누구인지, 그리고 그 몫이 하한이라는 것이다.</p>
+<p>다음 장은 측정이 아니라 정책을 다룬다. 미국의 교육재정을 다룬 Betts and Roemer (2007)를 소개하며, 기회를 평등하게 하려면 교육비를 누구에게 얼마나 배분해야 하는지를 계산한다.</p>
+</section>
+<section id="id16">
+<h2>직접 해 보기<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<p>이 장의 실습 코드는 주피터 노트북 파일 <a class="reference download internal" download="" href="../_downloads/7a74658d34ff60b5f6a2fb98ea8e57c9/python-notebook.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">python-notebook.ipynb</span></code></a>다. 설명 글과 파이썬 코드가 번갈아 들어 있어서, 위에서부터 차례로 실행하며 따라 할 수 있다. PISA 2006으로 다음을 차례로 해 본다.</p>
+<ol class="arabic simple">
+<li><p>OECD 사이트에서 학생·학교 데이터와 SAS 파일 네 개를 브라우저로 받고, SAS 파일에서 변수의 열 위치를 찾는다.</p></li>
+<li><p>40만 명의 기록에서 필요한 열만 골라 열 가지 환경을 만들고, 학교 파일에서 학교 소재지를 붙인다.</p></li>
+<li><p>한국 학생의 수학 점수를 집에 있는 책에 따라 비교하고, 열 가지 환경으로 회귀해 <span class="math notranslate nohighlight">\(R^2\)</span>을 구한다. 점수의 눈금을 바꿔도 <span class="math notranslate nohighlight">\(R^2\)</span>이 그대로인지 확인한다.</p></li>
+<li><p>환경을 하나씩 더해 가며 <span class="math notranslate nohighlight">\(R^2\)</span>이 어떻게 커지는지, 넣는 순서에 따라 몫이 어떻게 달라지는지 확인한다.</p></li>
+<li><p>57개 나라에서 같은 계산을 하고 원 연구의 표 4와 비교한다. 학교 소재지를 빼고 다시 계산한다.</p></li>
+<li><p>수학 점수의 추정값 다섯 개로 한국의 <span class="math notranslate nohighlight">\(R^2\)</span>을 각각 구한다.</p></li>
+</ol>
+<p>학생 파일이 커서(압축을 풀면 약 720MB) 읽는 데 몇 분 걸린다. 수학 대신 읽기(<code class="docutils literal notranslate"><span class="pre">read</span></code>)나 과학(<code class="docutils literal notranslate"><span class="pre">scie</span></code>)으로 바꿔 다시 실행해 보자. 원 연구는 세 과목의 나라 순서가 비슷하다고 보고했다(순위 상관계수 0.75~0.92).</p>
+<p>숫자를 바꿔 확인하는 문제는 실습 코드 12절에 있다.</p>
+</section>
+<section id="id17">
+<h2>참고문헌<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Ferreira, F. H. G., and J. Gignoux (2011b). “The Measurement of Educational Inequality: Achievement and Opportunity.” World Bank Policy Research Working Paper 5873.</p></li>
+<li><p>Ferreira, F. H. G., and J. Gignoux (2014). “The Measurement of Educational Inequality: Achievement and Opportunity.” <em>World Bank Economic Review</em> 28(2), 210~246.</p></li>
+<li><p>Schütz, G., H. W. Ursprung, and L. Woessmann (2008). “Education Policy and Equality of Opportunity.” <em>Kyklos</em> 61(2), 279~308.</p></li>
+<li><p>Zheng, B. (1994). “Can a Poverty Index Be Both Relative and Absolute?” <em>Econometrica</em> 62(6), 1453~1458.</p></li>
+</ul>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./07-education"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../06-income/python-notebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">실습 — 소득 불평등 가운데 기회 불평등은 몇 퍼센트인가</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python-notebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">실습 — PISA로 교육 기회 불평등 측정하기</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 같은 교실, 다른 출발선</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pisa-2006">PISA 2006</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">열 가지 환경</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 점수의 불평등은 무엇으로 측정하는가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 집에 있는 책</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#r-2">5. <span class="math notranslate nohighlight">\(R^2\)</span>으로 측정하는 기회 불평등</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">6. 왜 하한인가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">환경을 더할수록</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">환경 하나의 몫은 넣는 순서에 따라 다르다</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">설명되지 않은 79%는 노력의 결과인가</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">7. 57개 나라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">8. 학교 소재지는 환경인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">9. 학교 제도와 기회 불평등</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">10. 측정값은 얼마나 믿을 만한가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">11. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

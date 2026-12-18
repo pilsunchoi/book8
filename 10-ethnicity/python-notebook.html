@@ -1,0 +1,1888 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="실습 — 출신이 만드는 기회의 차이" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book8/10-ethnicity/python-notebook.html" />
+<meta property="og:site_name" content="기회 불평등 측정" />
+<meta property="og:description" content="이 주피터 노트북 파일은 10장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 기회 불평등 연구에서 인종, 민족, 이민 배경은 언제나 환경 변수다. 본인이 선택할 수 없기 때문이다. 그러나 이 책이 연구를 선택한 기준(그 분야에..." />
+<meta name="description" content="이 주피터 노트북 파일은 10장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다. 기회 불평등 연구에서 인종, 민족, 이민 배경은 언제나 환경 변수다. 본인이 선택할 수 없기 때문이다. 그러나 이 책이 연구를 선택한 기준(그 분야에..." />
+
+    <title>실습 — 출신이 만드는 기회의 차이 &#8212; 기회 불평등 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6483c133" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '10-ethnicity/python-notebook';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="11장 성장: 기회 불평등은 성장을 해치는가" href="../11-growth/index.html" />
+    <link rel="prev" title="10장 인종·민족·이민: 출신이 만드는 기회의 차이" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-types/index.html">3장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-regression/index.html">4장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-lower-bound/index.html">5장 측정값은 하한이다</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-lower-bound/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-income/index.html">6장 소득: 기회 불평등은 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-education/index.html">7장 교육: 시험 점수는 출신에 얼마나 좌우되는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-policy/index.html">8장 정책: 교육비를 어떻게 나눌 것인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-health/index.html">9장 건강: 생활 습관은 누구의 몫인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">10장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-growth/index.html">11장 성장: 기회 불평등은 성장을 해치는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-growth/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-conclusion/index.html">12장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-roemer/index.html">13장 John Roemer: 기회 불평등을 측정할 수 있게 한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book8" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/10-ethnicity/python-notebook.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>실습 — 출신이 만드는 기회의 차이</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 데이터 준비</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">1부 브라질의 인종</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2. 브라질 — 표본과 환경 변수</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 인종만으로 나누면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">4. 다른 환경을 고정하면 — 인종의 기여</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">5. 두 값은 왜 다른가 — 인종과 부모 학력</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">6. 가장 불리한 유형은 누구인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2부 이민 배경과 가정 언어</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pisa">7. PISA — 데이터 읽기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">8. 한 나라에서 변수 하나의 몫을 측정하는 세 가지 길</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">9. 섀플리 분해 — 모든 나라, 모든 환경</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">10. 원 연구 표 5와 비교하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">11. 몫이 크다는 것은 불리하다는 뜻인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">12. 한국과 다문화</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">13. 숫자를 바꿔 확인하기</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>실습 — 출신이 만드는 기회의 차이<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>이 주피터 노트북 파일은 10장의 실습 코드다. 주피터 노트북이나 주피터랩, 구글 코랩에서 열고, 셀을 위에서부터 차례로 실행한다.</p>
+<p>기회 불평등 연구에서 인종, 민족, 이민 배경은 언제나 환경 변수다. 본인이 선택할 수 없기 때문이다. 그러나 이 책이 연구를 선택한 기준(그 분야에서 가장 널리 인용된 연구)에 맞는 연구 가운데 이것만 따로 다룬 연구는 없다. 대신 앞 장의 대표 연구들이 이 변수들을 다른 환경과 함께 넣었다. 이 실습 코드는 그 연구들의 데이터로 <strong>환경 변수 하나의 몫을 따로 측정하는 방법</strong>을 계산해 본다.</p>
+<p>두 데이터를 사용한다. 둘 다 앞 장에서 받은 실제 데이터다.</p>
+<ul class="simple">
+<li><p><strong>1부 브라질의 인종</strong> — 6장의 PNAD 1996과 Ferreira and Gignoux (2011a)의 표본. 흑인·혼혈과 백인의 소득 차이가 기회 불평등에서 얼마를 차지하나.</p></li>
+<li><p><strong>2부 이민 배경과 가정 언어</strong> — 7장의 PISA 2006과 Ferreira and Gignoux (2014). 이민 가정 학생과 집에서 다른 말을 사용하는 학생의 점수 차이가 나라마다 기회 불평등에서 얼마를 차지하나.</p></li>
+</ul>
+<ol class="arabic simple">
+<li><p>데이터 준비</p></li>
+<li><p>브라질 — 표본과 환경 변수(6장 실습과 같음)</p></li>
+<li><p>인종만으로 나누면</p></li>
+<li><p>다른 환경을 고정하면 — 인종의 기여</p></li>
+<li><p>두 값은 왜 다른가 — 인종과 부모 학력</p></li>
+<li><p>가장 불리한 유형은 누구인가</p></li>
+<li><p>PISA — 데이터 읽기(7장 실습과 같음)</p></li>
+<li><p>한 나라에서 변수 하나의 몫을 측정하는 세 가지 길</p></li>
+<li><p>섀플리 분해 — 모든 나라, 모든 환경</p></li>
+<li><p>원 연구 표 5와 비교하기</p></li>
+<li><p>몫이 크다는 것은 불리하다는 뜻인가</p></li>
+<li><p>한국과 다문화</p></li>
+<li><p>숫자를 바꿔 확인하기</p></li>
+</ol>
+<section id="id2">
+<h2>준비 — 패키지와 글꼴<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>matplotlib의 한글 글꼴은 윈도우는 맑은 고딕(<code class="docutils literal notranslate"><span class="pre">Malgun</span> <span class="pre">Gothic</span></code>), 맥은 애플고딕(<code class="docutils literal notranslate"><span class="pre">AppleGothic</span></code>)을 사용한다. Colab은 새 셀에서 <code class="docutils literal notranslate"><span class="pre">!apt-get</span> <span class="pre">-qq</span> <span class="pre">install</span> <span class="pre">fonts-nanum</span></code>을 실행하고 런타임을 다시 시작한 뒤 <code class="docutils literal notranslate"><span class="pre">NanumGothic</span></code>을 지정한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">re</span><span class="o">,</span><span class="w"> </span><span class="nn">zipfile</span><span class="o">,</span><span class="w"> </span><span class="nn">urllib.request</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>                       <span class="c1"># 수치 계산</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>                      <span class="c1"># 표(데이터프레임) 다루기</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.formula.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">smf</span>    <span class="c1"># 회귀분석</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>          <span class="c1"># 그림</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.family'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'Malgun Gothic'</span>   <span class="c1"># 윈도우. 맥은 'AppleGothic'</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.unicode_minus'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>      <span class="c1"># 음수 부호(-) 깨짐 방지</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>          <span class="c1"># 축선을 기본(0.8)의 70%로</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'xtick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'ytick.major.width'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.56</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'lines.linewidth'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.12</span>         <span class="c1"># 선을 책 그림과 같은 굵기로(기본 1.5)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.top'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>         <span class="c1"># 위·오른쪽 축선은 그리지 않는다</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.spines.right'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'font.size'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>                 <span class="c1"># 축 이름·눈금·제목은 8.5pt</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'axes.titlesize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">8.5</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="p">[</span><span class="s1">'legend.fontsize'</span><span class="p">]</span> <span class="o">=</span> <span class="mf">7.5</span>           <span class="c1"># 범례·이름표는 7.5pt</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h2>1. 데이터 준비<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 2절(원 연구와 데이터)</p>
+<p>두 데이터를 이 주피터 노트북 파일 옆의 <code class="docutils literal notranslate"><span class="pre">data/</span></code> 폴더에 둔다.</p>
+<ul class="simple">
+<li><p><strong>PNAD 1996</strong> — 아래 셀이 IBGE에서 받아 <code class="docutils literal notranslate"><span class="pre">data/pnad-1996/</span></code>에 푼다(약 31MB, 풀면 500MB). 4장이나 6장 실습에서 받았다면 그 <code class="docutils literal notranslate"><span class="pre">data/pnad-1996</span></code> 폴더를 복사해 와도 된다.</p></li>
+<li><p><strong>PISA 2006</strong> — OECD 사이트는 자동 다운로드를 막으므로 7장 실습 1절의 네 파일(학생 데이터와 학교 데이터, 각각의 SAS 파일)을 브라우저로 받아 <code class="docutils literal notranslate"><span class="pre">data/pisa-2006/</span></code>에 넣는다. 7장 실습에서 받았다면 그 폴더를 복사해 온다.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">URL</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'https://ftp.ibge.gov.br/Trabalho_e_Rendimento/'</span>
+       <span class="s1">'Pesquisa_Nacional_por_Amostra_de_Domicilios_anual/microdados/1996/Dados.zip'</span><span class="p">)</span>
+<span class="n">PNAD_DIR</span> <span class="o">=</span> <span class="s1">'data/pnad-1996'</span>
+<span class="n">PESSOA</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PNAD_DIR</span><span class="p">,</span> <span class="s1">'Dados'</span><span class="p">,</span> <span class="s1">'P96BR.TXT'</span><span class="p">)</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">PESSOA</span><span class="p">):</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">PNAD_DIR</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">zip_path</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PNAD_DIR</span><span class="p">,</span> <span class="s1">'Dados.zip'</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">zip_path</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'PNAD 받는 중(약 31MB) ...'</span><span class="p">)</span>
+        <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlretrieve</span><span class="p">(</span><span class="n">URL</span><span class="p">,</span> <span class="n">zip_path</span><span class="p">)</span>
+    <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">zip_path</span><span class="p">)</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">PNAD_DIR</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">PESSOA</span><span class="p">,</span> <span class="s1">'있음'</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">PESSOA</span><span class="p">)</span> <span class="k">else</span> <span class="s1">'없음'</span><span class="p">)</span>
+
+<span class="n">PISA_DIR</span> <span class="o">=</span> <span class="s1">'data/pisa-2006'</span>
+<span class="n">files</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'INT_Stu06_Dec07.zip'</span><span class="p">,</span> <span class="s1">'PISA2006_SAS_student.sas'</span><span class="p">,</span> <span class="s1">'INT_Sch06_Dec07.zip'</span><span class="p">,</span> <span class="s1">'PISA2006_SAS_school.sas'</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">files</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="s1">'있음'</span> <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">,</span> <span class="n">f</span><span class="p">))</span> <span class="k">else</span> <span class="s1">'없음 — 브라우저로 받아 넣는다'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'INT_Stu06_Dec07'</span><span class="p">,</span> <span class="s1">'INT_Sch06_Dec07'</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">,</span> <span class="n">z</span> <span class="o">+</span> <span class="s1">'.txt'</span><span class="p">)):</span>
+        <span class="n">zipfile</span><span class="o">.</span><span class="n">ZipFile</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">,</span> <span class="n">z</span> <span class="o">+</span> <span class="s1">'.zip'</span><span class="p">))</span><span class="o">.</span><span class="n">extractall</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>data/pnad-1996\Dados\P96BR.TXT 있음
+INT_Stu06_Dec07.zip 있음
+PISA2006_SAS_student.sas 있음
+INT_Sch06_Dec07.zip 있음
+PISA2006_SAS_school.sas 있음
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h2>1부 브라질의 인종<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+</section>
+<section id="id5">
+<h2>2. 브라질 — 표본과 환경 변수<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 2절(원 연구와 데이터)</p>
+<p>6장 실습과 동일한 표본과 변수를 만든다. 30~49살 가구주와 배우자, 결과는 1인당 가족 소득, 환경은 다섯 가지다. 인종은 백인과 흑인·혼혈 두 범주이고, 수가 아주 적은 아시아계와 원주민은 뺀다. 자세한 설명은 6장 실습 2~5절에 있다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cols</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'uf'</span><span class="p">:</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s1">'age'</span><span class="p">:</span> <span class="p">(</span><span class="mi">23</span><span class="p">,</span> <span class="mi">26</span><span class="p">),</span> <span class="s1">'rel'</span><span class="p">:</span> <span class="p">(</span><span class="mi">26</span><span class="p">,</span> <span class="mi">27</span><span class="p">),</span> <span class="s1">'race'</span><span class="p">:</span> <span class="p">(</span><span class="mi">29</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="s1">'birth_uf'</span><span class="p">:</span> <span class="p">(</span><span class="mi">36</span><span class="p">,</span> <span class="mi">38</span><span class="p">),</span>
+        <span class="s1">'fed'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1402</span><span class="p">,</span> <span class="mi">1404</span><span class="p">),</span> <span class="s1">'med'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1405</span><span class="p">,</span> <span class="mi">1407</span><span class="p">),</span> <span class="s1">'faminc'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1478</span><span class="p">,</span> <span class="mi">1490</span><span class="p">),</span> <span class="s1">'famsize'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1492</span><span class="p">,</span> <span class="mi">1494</span><span class="p">),</span>
+        <span class="s1">'weight'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1510</span><span class="p">,</span> <span class="mi">1515</span><span class="p">),</span> <span class="s1">'focc'</span><span class="p">:</span> <span class="p">(</span><span class="mi">1522</span><span class="p">,</span> <span class="mi">1523</span><span class="p">)}</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_fwf</span><span class="p">(</span><span class="n">PESSOA</span><span class="p">,</span> <span class="n">colspecs</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">cols</span><span class="o">.</span><span class="n">values</span><span class="p">()),</span> <span class="n">names</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">cols</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'latin1'</span><span class="p">)</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<span class="n">num</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">edu3</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="s1">'없음·모름'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">'02'</span><span class="p">,</span> <span class="s1">'03'</span><span class="p">])]</span> <span class="o">=</span> <span class="s1">'1~4학년'</span>
+    <span class="n">out</span><span class="p">[</span><span class="n">x</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">'04'</span><span class="p">,</span> <span class="s1">'05'</span><span class="p">,</span> <span class="s1">'06'</span><span class="p">,</span> <span class="s1">'07'</span><span class="p">,</span> <span class="s1">'08'</span><span class="p">,</span> <span class="s1">'09'</span><span class="p">,</span> <span class="s1">'10'</span><span class="p">])]</span> <span class="o">=</span> <span class="s1">'5학년+'</span>
+    <span class="k">return</span> <span class="n">out</span>
+
+<span class="n">uf_birth</span> <span class="o">=</span> <span class="n">num</span><span class="p">(</span><span class="s1">'birth_uf'</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mi">53</span><span class="p">),</span> <span class="n">num</span><span class="p">(</span><span class="s1">'uf'</span><span class="p">))</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">'인종'</span><span class="p">:</span> <span class="n">raw</span><span class="p">[</span><span class="s1">'race'</span><span class="p">]</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="s1">'2'</span><span class="p">:</span> <span class="s1">'백인'</span><span class="p">,</span> <span class="s1">'4'</span><span class="p">:</span> <span class="s1">'흑인·혼혈'</span><span class="p">,</span> <span class="s1">'8'</span><span class="p">:</span> <span class="s1">'흑인·혼혈'</span><span class="p">}),</span>
+    <span class="s1">'아버지직업'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s1">'focc'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'3'</span><span class="p">,</span> <span class="s1">'농업'</span><span class="p">,</span> <span class="s1">'그밖'</span><span class="p">),</span>
+    <span class="s1">'아버지학력'</span><span class="p">:</span> <span class="n">edu3</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s1">'fed'</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">''</span><span class="p">)),</span> <span class="s1">'어머니학력'</span><span class="p">:</span> <span class="n">edu3</span><span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="s1">'med'</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">''</span><span class="p">)),</span>
+    <span class="s1">'출생지역'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">select</span><span class="p">([</span><span class="n">uf_birth</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">35</span><span class="p">,</span> <span class="mi">53</span><span class="p">]),</span> <span class="p">(</span><span class="n">uf_birth</span> <span class="o">//</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])],</span>
+                       <span class="p">[</span><span class="s1">'상파울루·연방구'</span><span class="p">,</span> <span class="s1">'남동·남·중서부'</span><span class="p">],</span> <span class="n">default</span><span class="o">=</span><span class="s1">'북동·북부'</span><span class="p">),</span>
+    <span class="s1">'y'</span><span class="p">:</span> <span class="p">(</span><span class="n">num</span><span class="p">(</span><span class="s1">'faminc'</span><span class="p">)</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mf">1e11</span><span class="p">)</span> <span class="o">/</span> <span class="n">num</span><span class="p">(</span><span class="s1">'famsize'</span><span class="p">))</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s1">'w'</span><span class="p">:</span> <span class="n">num</span><span class="p">(</span><span class="s1">'weight'</span><span class="p">),</span>
+<span class="p">})</span>
+<span class="n">keep</span> <span class="o">=</span> <span class="n">raw</span><span class="p">[</span><span class="s1">'rel'</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">'1'</span><span class="p">,</span> <span class="s1">'2'</span><span class="p">])</span> <span class="o">&amp;</span> <span class="n">num</span><span class="p">(</span><span class="s1">'age'</span><span class="p">)</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">49</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">b</span><span class="p">[</span><span class="s1">'인종'</span><span class="p">]</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span>
+<span class="n">b</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="n">keep</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">b</span><span class="p">[</span><span class="s1">'lny'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="s1">'명'</span><span class="p">)</span>
+<span class="n">b</span><span class="p">[</span><span class="s1">'인종'</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">(</span><span class="n">normalize</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>70135 명
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>인종
+백인       0.563
+흑인·혼혈    0.437
+Name: proportion, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id6">
+<h2>3. 인종만으로 나누면<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 3절(인종만으로 나누면)</p>
+<p>가장 단순한 질문에서 시작한다. 사람들을 인종 하나로만 두 집단으로 나누면, 두 집단 사이의 불평등이 전체 불평등의 몇 퍼센트인가? 6장 실습 8절의 비파라미터형 방법을 유형 두 개로 적용한 것이다. 지수는 평균로그편차(MLD)다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">w</span> <span class="o">=</span> <span class="n">b</span><span class="p">[</span><span class="s1">'w'</span><span class="p">]</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mld</span><span class="p">(</span><span class="n">y</span><span class="p">):</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span> <span class="o">/</span> <span class="n">y</span><span class="p">),</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">group_mean</span><span class="p">(</span><span class="n">col</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">*</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="n">col</span><span class="p">])</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s1">'sum'</span><span class="p">)</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="n">col</span><span class="p">])</span><span class="o">.</span><span class="n">transform</span><span class="p">(</span><span class="s1">'sum'</span><span class="p">)</span>
+
+<span class="n">total</span> <span class="o">=</span> <span class="n">mld</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">])</span>
+<span class="n">alone</span> <span class="o">=</span> <span class="n">mld</span><span class="p">(</span><span class="n">group_mean</span><span class="p">(</span><span class="s1">'인종'</span><span class="p">))</span> <span class="o">/</span> <span class="n">total</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'전체 MLD:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">total</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'인종만으로 나눈 몫:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">alone</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'인종'</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">g</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">g</span><span class="p">[</span><span class="s1">'y'</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">g</span><span class="p">[</span><span class="s1">'w'</span><span class="p">]),</span> <span class="n">include_groups</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>전체 MLD: 0.69
+인종만으로 나눈 몫: 0.111
+인종
+백인       378.0
+흑인·혼혈    165.0
+dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>백인의 1인당 가족 소득 평균은 흑인·혼혈의 두 배가 넘는다. 인종 하나로 나눈 두 집단 사이의 불평등이 전체 소득 불평등의 11%다. 6장에서 다섯 환경 모두로 108개 유형을 만들었을 때 기회 불평등의 몫이 32%였으므로, 인종 하나가 그 3분의 1쯤에 해당한다.</p>
+</section>
+<section id="id7">
+<h2>4. 다른 환경을 고정하면 — 인종의 기여<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 4절(다른 환경을 고정하면)</p>
+<p>6장 실습 10절에서 본 방법으로 인종의 기여(6장의 환경별 기여)를 다시 측정한다. 로그 소득을 다섯 환경에 회귀한 뒤, 인종만 모든 사람에게 평균값을 주고 다른 환경과 잔차는 그대로 둔다. 이때 불평등이 줄어드는 비율이 인종의 기여다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">circ</span> <span class="o">=</span> <span class="s1">'C(인종) + C(아버지직업) + C(아버지학력) + C(어머니학력) + C(출생지역)'</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">wls</span><span class="p">(</span><span class="s1">'lny ~ '</span> <span class="o">+</span> <span class="n">circ</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">b</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">X</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">exog</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">exog_names</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">b</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">race_cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">X</span><span class="o">.</span><span class="n">columns</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'C(인종)'</span><span class="p">)]</span>
+<span class="n">Xr</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">Xr</span><span class="p">[</span><span class="n">race_cols</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="n">race_cols</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>       <span class="c1"># 인종만 평균으로</span>
+<span class="n">partial</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">mld</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Xr</span> <span class="o">@</span> <span class="n">m</span><span class="o">.</span><span class="n">params</span> <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">resid</span><span class="p">))</span> <span class="o">/</span> <span class="n">total</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'인종의 기여:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">partial</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">' (원 연구 0.086)'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>인종의 기여: 0.079  (원 연구 0.086)
+</pre></div>
+</div>
+</div>
+</div>
+<p>인종의 기여는 8%로, 인종만으로 나눈 몫 11%보다 작다. 인종만으로 나눈 차이 가운데 일부가 다른 환경의 차이와 겹치기 때문이다.</p>
+</section>
+<section id="id8">
+<h2>5. 두 값은 왜 다른가 — 인종과 부모 학력<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 4절(다른 환경을 고정하면)</p>
+<p>두 값이 다른 것은 인종에 따라 다른 환경도 다르기 때문이다. 어머니 학력의 분포를 인종별로 구한다(가중 비율).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pd</span><span class="o">.</span><span class="n">crosstab</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'인종'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'어머니학력'</span><span class="p">],</span> <span class="n">values</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="n">aggfunc</span><span class="o">=</span><span class="s1">'sum'</span><span class="p">,</span> <span class="n">normalize</span><span class="o">=</span><span class="s1">'index'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>어머니학력</th>
+      <th>1~4학년</th>
+      <th>5학년+</th>
+      <th>없음·모름</th>
+    </tr>
+    <tr>
+      <th>인종</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>백인</th>
+      <td>0.444</td>
+      <td>0.118</td>
+      <td>0.437</td>
+    </tr>
+    <tr>
+      <th>흑인·혼혈</th>
+      <td>0.303</td>
+      <td>0.048</td>
+      <td>0.649</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>흑인·혼혈의 어머니는 3분의 2가 학교를 다니지 못했거나 학력을 모른다. 백인은 그 비율이 44%다. 노예제가 1888년에야 폐지된 브라질에서 인종 사이의 교육 격차는 여러 세대에 걸쳐 이어졌다. 그러므로 “흑인·혼혈이어서 소득이 낮다”는 차이의 일부는 “부모가 배우지 못해서 소득이 낮다”는 차이와 겹친다.</p>
+<p>로그 소득의 인종 격차로 확인해 보자. 아무것도 고정하지 않은 격차와, 다른 환경을 고정한 회귀계수를 비교한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">wmean</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">mask</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">[</span><span class="n">mask</span><span class="p">])</span>
+
+<span class="n">raw_gap</span> <span class="o">=</span> <span class="n">wmean</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'lny'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'인종'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'백인'</span><span class="p">)</span> <span class="o">-</span> <span class="n">wmean</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'lny'</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s1">'인종'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'흑인·혼혈'</span><span class="p">)</span>
+<span class="n">adj_gap</span> <span class="o">=</span> <span class="o">-</span><span class="n">m</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s1">'C(인종)[T.흑인·혼혈]'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'로그 소득 격차, 그대로:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">raw_gap</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'→ 소득 비율'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">raw_gap</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s1">'배'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'로그 소득 격차, 다른 환경 고정:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">adj_gap</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'→ 소득 비율'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">adj_gap</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s1">'배'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>로그 소득 격차, 그대로: 0.768 → 소득 비율 2.15 배
+로그 소득 격차, 다른 환경 고정: 0.392 → 소득 비율 1.48 배
+</pre></div>
+</div>
+</div>
+</div>
+<p>격차의 절반쯤이 다른 환경(주로 부모 학력과 출생 지역)과 겹친다. 그렇다면 인종의 몫은 11%인가, 8%인가?</p>
+<ul class="simple">
+<li><p><strong>11%(인종만의 몫)</strong> — 부모 학력의 인종 격차도 인종 때문에 생긴 것이라고 본다면 이 값이 인종의 몫이다. 노예제와 차별이 부모 세대의 교육을 막았다고 보고, 부모 학력을 거친 영향까지 인종의 몫으로 본다.</p></li>
+<li><p><strong>8%(인종의 기여)</strong> — “부모 학력이 같은 사람끼리도 인종에 따라 얼마나 다른가”를 묻는다면 이 값이 인종의 몫이다. 겹치는 부분은 부모 학력의 몫이 된다.</p></li>
+</ul>
+<p>두 값은 서로 다른 질문의 답이다. 그러므로 연구에서 “변수 하나의 몫”을 볼 때는 어느 쪽 값인지 확인해야 한다. 다만 인종의 기여는 회귀계수가 편향되지 않았을 때만 믿을 수 있는 값이다(본문 10장 4절). 겹치는 부분을 두 변수에 나누는 방법도 있다. 2부에서 다룬다.</p>
+</section>
+<section id="id9">
+<h2>6. 가장 불리한 유형은 누구인가<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 5절(가장 불리한 유형)</p>
+<p>기회 불평등의 몫은 불평등을 숫자 하나로 요약한다. 원 연구는 다른 질문도 다룬다. 평균 소득이 가장 낮은 유형에는 어떤 사람들이 속하는가? 108개 유형을 평균 소득이 낮은 순서로 정렬한 다음, 아래에서부터 인구의 10%를 넘지 않는 데까지 유형을 모은다. 이 실습 코드는 이렇게 모은 유형을 가장 불리한 유형이라고 부른다. 원 연구는 이런 유형들의 목록을 기회 박탈 프로필이라 부르고, 워킹페이퍼판(Ferreira and Gignoux 2008, 세계은행 Working Paper 4659)에서 유형과 상관없이 1인당 가족 소득이 가장 낮은 10%(가장 가난한 10%)의 특성과 비교했다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">cols5</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'인종'</span><span class="p">,</span> <span class="s1">'아버지직업'</span><span class="p">,</span> <span class="s1">'아버지학력'</span><span class="p">,</span> <span class="s1">'어머니학력'</span><span class="p">,</span> <span class="s1">'출생지역'</span><span class="p">]</span>
+<span class="n">types</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">wy</span><span class="o">=</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">*</span> <span class="n">w</span><span class="p">)</span>
+          <span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">cols5</span><span class="p">)</span>
+          <span class="o">.</span><span class="n">agg</span><span class="p">(</span><span class="n">사람수</span><span class="o">=</span><span class="p">(</span><span class="s1">'y'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">),</span> <span class="n">가중치</span><span class="o">=</span><span class="p">(</span><span class="s1">'w'</span><span class="p">,</span> <span class="s1">'sum'</span><span class="p">),</span> <span class="n">wy</span><span class="o">=</span><span class="p">(</span><span class="s1">'wy'</span><span class="p">,</span> <span class="s1">'sum'</span><span class="p">)))</span>
+<span class="n">types</span><span class="p">[</span><span class="s1">'평균소득'</span><span class="p">]</span> <span class="o">=</span> <span class="n">types</span><span class="p">[</span><span class="s1">'wy'</span><span class="p">]</span> <span class="o">/</span> <span class="n">types</span><span class="p">[</span><span class="s1">'가중치'</span><span class="p">]</span>
+<span class="n">types</span> <span class="o">=</span> <span class="n">types</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'평균소득'</span><span class="p">)</span>
+<span class="n">types</span><span class="p">[</span><span class="s1">'누적 비율'</span><span class="p">]</span> <span class="o">=</span> <span class="n">types</span><span class="p">[</span><span class="s1">'가중치'</span><span class="p">]</span><span class="o">.</span><span class="n">cumsum</span><span class="p">()</span> <span class="o">/</span> <span class="n">types</span><span class="p">[</span><span class="s1">'가중치'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">bottom</span> <span class="o">=</span> <span class="n">types</span><span class="p">[</span><span class="n">types</span><span class="p">[</span><span class="s1">'누적 비율'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mf">0.10</span><span class="p">]</span>                        <span class="c1"># 10%를 넘지 않는 데까지</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'가장 불리한 유형:'</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">bottom</span><span class="p">),</span> <span class="s1">'개, 인구 비율'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">bottom</span><span class="p">[</span><span class="s1">'누적 비율'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'다음 유형을 더하면 인구 비율:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">types</span><span class="p">[</span><span class="s1">'누적 비율'</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">bottom</span><span class="p">)],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">types</span><span class="p">[[</span><span class="s1">'사람수'</span><span class="p">,</span> <span class="s1">'평균소득'</span><span class="p">,</span> <span class="s1">'누적 비율'</span><span class="p">]]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">bottom</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>가장 불리한 유형: 6 개, 인구 비율 0.084
+다음 유형을 더하면 인구 비율: 0.148
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th>사람수</th>
+      <th>평균소득</th>
+      <th>누적 비율</th>
+    </tr>
+    <tr>
+      <th>인종</th>
+      <th>아버지직업</th>
+      <th>아버지학력</th>
+      <th>어머니학력</th>
+      <th>출생지역</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="7" valign="top">흑인·혼혈</th>
+      <th rowspan="6" valign="top">농업</th>
+      <th>5학년+</th>
+      <th>없음·모름</th>
+      <th>상파울루·연방구</th>
+      <td>2</td>
+      <td>80.046</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>없음·모름</th>
+      <th>없음·모름</th>
+      <th>북동·북부</th>
+      <td>4308</td>
+      <td>80.712</td>
+      <td>0.064</td>
+    </tr>
+    <tr>
+      <th>5학년+</th>
+      <th>없음·모름</th>
+      <th>북동·북부</th>
+      <td>22</td>
+      <td>101.475</td>
+      <td>0.064</td>
+    </tr>
+    <tr>
+      <th rowspan="2" valign="top">없음·모름</th>
+      <th>1~4학년</th>
+      <th>북동·북부</th>
+      <td>658</td>
+      <td>101.780</td>
+      <td>0.073</td>
+    </tr>
+    <tr>
+      <th>5학년+</th>
+      <th>남동·남·중서부</th>
+      <td>17</td>
+      <td>104.324</td>
+      <td>0.073</td>
+    </tr>
+    <tr>
+      <th>1~4학년</th>
+      <th>없음·모름</th>
+      <th>북동·북부</th>
+      <td>696</td>
+      <td>106.018</td>
+      <td>0.084</td>
+    </tr>
+    <tr>
+      <th>그밖</th>
+      <th>없음·모름</th>
+      <th>없음·모름</th>
+      <th>북동·북부</th>
+      <td>5399</td>
+      <td>111.083</td>
+      <td>0.148</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">key</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="n">cols5</span><span class="p">)</span><span class="o">.</span><span class="n">index</span>
+<span class="n">deprived</span> <span class="o">=</span> <span class="n">key</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">bottom</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>                                   <span class="c1"># 가장 불리한 유형에 속한 사람</span>
+<span class="n">cut10</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">])[</span><span class="n">np</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">)])</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="mf">0.10</span><span class="p">)]</span>
+<span class="n">poor</span> <span class="o">=</span> <span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">cut10</span><span class="p">)</span><span class="o">.</span><span class="n">values</span>                                     <span class="c1"># 소득이 가장 낮은 10%</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">profile</span><span class="p">(</span><span class="n">mask</span><span class="p">):</span>
+    <span class="n">ww</span> <span class="o">=</span> <span class="n">w</span><span class="p">[</span><span class="n">mask</span><span class="p">]</span>
+    <span class="n">share</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">cond</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">cond</span><span class="p">[</span><span class="n">mask</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">ww</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">'인구 비율'</span><span class="p">:</span> <span class="n">ww</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">w</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span>
+            <span class="s1">'흑인·혼혈'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'인종'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'흑인·혼혈'</span><span class="p">),</span>
+            <span class="s1">'북동·북부 출생'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'출생지역'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'북동·북부'</span><span class="p">),</span>
+            <span class="s1">'어머니 학력 없음·모름'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'어머니학력'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'없음·모름'</span><span class="p">),</span>
+            <span class="s1">'아버지 학력 없음·모름'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'아버지학력'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'없음·모름'</span><span class="p">),</span>
+            <span class="s1">'아버지 농업'</span><span class="p">:</span> <span class="n">share</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'아버지직업'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'농업'</span><span class="p">),</span>
+            <span class="s1">'소득 비율'</span><span class="p">:</span> <span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">*</span> <span class="n">w</span><span class="p">)[</span><span class="n">mask</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="s1">'y'</span><span class="p">]</span> <span class="o">*</span> <span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()}</span>
+
+<span class="n">prof</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'가장 불리한 유형'</span><span class="p">:</span> <span class="n">profile</span><span class="p">(</span><span class="n">deprived</span><span class="p">),</span> <span class="s1">'가장 가난한 10%'</span><span class="p">:</span> <span class="n">profile</span><span class="p">(</span><span class="n">poor</span><span class="p">),</span>
+                     <span class="s1">'전체'</span><span class="p">:</span> <span class="n">profile</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">b</span><span class="p">),</span> <span class="nb">bool</span><span class="p">))})</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'두 집단에 모두 속한 사람의 비율(가장 불리한 유형 가운데):'</span><span class="p">,</span>
+      <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">poor</span><span class="p">[</span><span class="n">deprived</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">[</span><span class="n">deprived</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">prof</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>두 집단에 모두 속한 사람의 비율(가장 불리한 유형 가운데): 0.331
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>가장 불리한 유형</th>
+      <th>가장 가난한 10%</th>
+      <th>전체</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>인구 비율</th>
+      <td>0.084</td>
+      <td>0.100</td>
+      <td>1.000</td>
+    </tr>
+    <tr>
+      <th>흑인·혼혈</th>
+      <td>1.000</td>
+      <td>0.676</td>
+      <td>0.404</td>
+    </tr>
+    <tr>
+      <th>북동·북부 출생</th>
+      <td>0.997</td>
+      <td>0.682</td>
+      <td>0.352</td>
+    </tr>
+    <tr>
+      <th>어머니 학력 없음·모름</th>
+      <td>0.887</td>
+      <td>0.780</td>
+      <td>0.523</td>
+    </tr>
+    <tr>
+      <th>아버지 학력 없음·모름</th>
+      <td>0.872</td>
+      <td>0.761</td>
+      <td>0.496</td>
+    </tr>
+    <tr>
+      <th>아버지 농업</th>
+      <td>1.000</td>
+      <td>0.532</td>
+      <td>0.327</td>
+    </tr>
+    <tr>
+      <th>소득 비율</th>
+      <td>0.025</td>
+      <td>0.007</td>
+      <td>1.000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>가장 불리한 유형은 6개이고 인구의 8.4%다. 다음 유형까지 넣으면 15%가 되어 10%를 넘으므로 여기서 멈춘다. 6개 유형은 모두 흑인·혼혈이고 아버지가 농사를 지었으며, 거의 모두 북동부나 북부에서 태어났다. 어머니가 학교를 다니지 못했거나 학력을 모르는 비율은 89%다. 원 연구는 10%를 넘기는 유형까지 넣어 프로필이 인구의 10%가 되게 한다. 그래서 원 연구의 브라질 프로필은 6개 유형이고, 그 여섯째가 위 표의 일곱째 유형(아버지의 직업이 농업이 아닌 유형)이다. 원 연구의 프로필에서는 모두 흑인·혼혈이고 북동부나 북부에서 태어났으며, 어머니가 학교를 다니지 못했거나 학력을 모르는 비율이 91%, 아버지가 농사를 지은 비율이 88%였다. 맨 아래 유형은 표본이 2명뿐이다. 6장 실습 7절에서 본 작은 유형의 문제가 여기에서도 나타난다.</p>
+<p>가장 가난한 10%에서는 이 비율들이 더 낮다. 흑인·혼혈과 북동·북부 출생이 각각 68%이고, 아버지가 농사를 지은 사람은 절반쯤이다. 가장 불리한 유형에 속한 사람 가운데 가장 가난한 10%에도 드는 사람은 3분의 1이다. 즉 가장 불리한 유형에 속해도 3분의 2는 가장 가난한 10%에 들지 않고, 반대로 가장 가난한 10%의 대부분은 가장 불리한 유형에 속하지 않는다.</p>
+<p>원 연구의 워킹페이퍼판은 두 집단이 가진 소득이 전체 소득에서 차지하는 비율도 비교했다. 가장 불리한 유형이 가진 소득이 가장 가난한 10%의 소득보다 훨씬 크다면, 가장 불리한 유형에 속한 사람 가운데 가난을 벗어난 사람이 많다는 뜻이다. 이 실습에서는 2.5%와 0.7%이고, 원 연구의 브라질 값은 2.9%와 0.7%였다.</p>
+</section>
+<section id="id10">
+<h2>2부 이민 배경과 가정 언어<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+</section>
+<section id="pisa">
+<h2>7. PISA — 데이터 읽기<a class="headerlink" href="#pisa" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 2절(원 연구와 데이터)</p>
+<p>7장 실습 2~4절과 동일한 방법으로 학생 데이터와 학교 데이터를 읽고 환경 열 가지를 만든다. 결과는 수학 점수의 첫째 추정값(PV1MATH)이다. 파일이 커서 몇 분 걸린다.</p>
+<p>이 장에서 중요한 두 변수는 다음과 같다.</p>
+<ul class="simple">
+<li><p><strong>이민 배경(IMMIG)</strong> — 1 본토 학생, 2 2세대(본인은 그 나라에서 태어났고 부모는 외국에서 태어남), 3 1세대(본인도 외국에서 태어남). 원 연구처럼 2와 3을 합쳐 “이민 가정”으로 본다.</p></li>
+<li><p><strong>가정 언어(ST12Q01)</strong> — 집에서 주로 사용하는 말이 시험 언어(그 나라 말)가 아니면 1.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'^\s*(\w+)\s+\$?\s*(\d+)\s*-\s*(\d+)'</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_positions</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8-sig'</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">):</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">finditer</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">M</span><span class="p">)}</span>
+<span class="n">pos</span> <span class="o">=</span> <span class="n">read_positions</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">,</span> <span class="s1">'PISA2006_SAS_student.sas'</span><span class="p">))</span>
+<span class="n">pos_s</span> <span class="o">=</span> <span class="n">read_positions</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">,</span> <span class="s1">'PISA2006_SAS_school.sas'</span><span class="p">))</span>
+
+<span class="n">need</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'CNT'</span><span class="p">,</span> <span class="s1">'SCHOOLID'</span><span class="p">,</span> <span class="s1">'ST04Q01'</span><span class="p">,</span> <span class="s1">'FISCED'</span><span class="p">,</span> <span class="s1">'MISCED'</span><span class="p">,</span> <span class="s1">'ST08Q01'</span><span class="p">,</span> <span class="s1">'ST12Q01'</span><span class="p">,</span> <span class="s1">'IMMIG'</span><span class="p">,</span> <span class="s1">'ST15Q01'</span><span class="p">,</span>
+        <span class="s1">'ST13Q13'</span><span class="p">,</span> <span class="s1">'ST13Q14'</span><span class="p">,</span> <span class="s1">'ST14Q01'</span><span class="p">,</span> <span class="s1">'ST14Q02'</span><span class="p">,</span> <span class="s1">'ST14Q03'</span><span class="p">,</span> <span class="s1">'ST14Q04'</span><span class="p">,</span> <span class="s1">'ST13Q08'</span><span class="p">,</span> <span class="s1">'ST13Q09'</span><span class="p">,</span> <span class="s1">'ST13Q10'</span><span class="p">,</span>
+        <span class="s1">'PV1MATH'</span><span class="p">,</span> <span class="s1">'W_FSTUWT'</span><span class="p">]</span>
+<span class="n">pr</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_fwf</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">,</span> <span class="s1">'INT_Stu06_Dec07.txt'</span><span class="p">),</span> <span class="n">colspecs</span><span class="o">=</span><span class="p">[</span><span class="n">pos</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">need</span><span class="p">],</span>
+                 <span class="n">names</span><span class="o">=</span><span class="n">need</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<span class="n">sch</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_fwf</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">PISA_DIR</span><span class="p">,</span> <span class="s1">'INT_Sch06_Dec07.txt'</span><span class="p">),</span>
+                  <span class="n">colspecs</span><span class="o">=</span><span class="p">[</span><span class="n">pos_s</span><span class="p">[</span><span class="n">v</span><span class="p">]</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'CNT'</span><span class="p">,</span> <span class="s1">'SCHOOLID'</span><span class="p">,</span> <span class="s1">'SC07Q01'</span><span class="p">]],</span>
+                  <span class="n">names</span><span class="o">=</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">,</span> <span class="s1">'SCHOOLID'</span><span class="p">,</span> <span class="s1">'SC07Q01'</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+<span class="n">pnum</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">to_numeric</span><span class="p">(</span><span class="n">pr</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="n">errors</span><span class="o">=</span><span class="s1">'coerce'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">pr</span><span class="p">),</span> <span class="s1">'명,'</span><span class="p">,</span> <span class="n">pr</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">(),</span> <span class="s1">'개 나라'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>398750 명, 57 개 나라
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">yes</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="p">(</span><span class="n">pnum</span><span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">some</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">pnum</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>   <span class="c1"># ST14: 2~4이면 하나 이상 있음(7, 8, 9는 무응답)</span>
+<span class="n">edu4</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s1">'1 없음'</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s1">'2 초등'</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s1">'3 중등'</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s1">'3 중등'</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s1">'3 중등'</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s1">'4 대학'</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s1">'4 대학'</span><span class="p">}</span>
+<span class="n">isco</span> <span class="o">=</span> <span class="n">pr</span><span class="p">[</span><span class="s1">'ST08Q01'</span><span class="p">]</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">'9999'</span><span class="p">)</span>
+<span class="n">focc</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="s1">'3'</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pr</span><span class="o">.</span><span class="n">index</span><span class="p">)</span>
+<span class="n">focc</span><span class="p">[</span><span class="n">isco</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s1">'01234'</span><span class="p">))]</span> <span class="o">=</span> <span class="s1">'1'</span>
+<span class="n">focc</span><span class="p">[</span><span class="n">isco</span><span class="o">.</span><span class="n">str</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="s1">'578'</span><span class="p">))</span> <span class="o">|</span> <span class="n">isco</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s1">'95'</span><span class="p">)]</span> <span class="o">=</span> <span class="s1">'2'</span>
+<span class="n">focc</span><span class="p">[</span><span class="n">isco</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="s1">'9997'</span><span class="p">,</span> <span class="s1">'9998'</span><span class="p">,</span> <span class="s1">'9999'</span><span class="p">])]</span> <span class="o">=</span> <span class="s1">'3'</span>
+<span class="n">loc</span> <span class="o">=</span> <span class="n">pr</span><span class="p">[[</span><span class="s1">'CNT'</span><span class="p">,</span> <span class="s1">'SCHOOLID'</span><span class="p">]]</span><span class="o">.</span><span class="n">merge</span><span class="p">(</span><span class="n">sch</span><span class="p">,</span> <span class="n">how</span><span class="o">=</span><span class="s1">'left'</span><span class="p">,</span> <span class="n">on</span><span class="o">=</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">,</span> <span class="s1">'SCHOOLID'</span><span class="p">])[</span><span class="s1">'SC07Q01'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="c1"># 환경 열 가지. 범주 변수는 더미로 바꿔 둔다(첫 범주가 기준)</span>
+<span class="n">dummies</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">,</span> <span class="n">p</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">get_dummies</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">p</span><span class="p">,</span> <span class="n">drop_first</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+<span class="n">groups</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'성별'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'여학생'</span><span class="p">:</span> <span class="p">(</span><span class="n">pnum</span><span class="p">(</span><span class="s1">'ST04Q01'</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)}),</span>
+    <span class="s1">'아버지 학력'</span><span class="p">:</span> <span class="n">dummies</span><span class="p">(</span><span class="n">pnum</span><span class="p">(</span><span class="s1">'FISCED'</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">edu4</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">'1 없음'</span><span class="p">),</span> <span class="s1">'fed'</span><span class="p">),</span>
+    <span class="s1">'어머니 학력'</span><span class="p">:</span> <span class="n">dummies</span><span class="p">(</span><span class="n">pnum</span><span class="p">(</span><span class="s1">'MISCED'</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">edu4</span><span class="p">)</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">'1 없음'</span><span class="p">),</span> <span class="s1">'med'</span><span class="p">),</span>
+    <span class="s1">'아버지 직업'</span><span class="p">:</span> <span class="n">dummies</span><span class="p">(</span><span class="n">focc</span><span class="p">,</span> <span class="s1">'focc'</span><span class="p">),</span>
+    <span class="s1">'학교 소재지'</span><span class="p">:</span> <span class="n">dummies</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">loc</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pr</span><span class="o">.</span><span class="n">index</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">(</span>
+        <span class="p">{</span><span class="s1">'1'</span><span class="p">:</span> <span class="s1">'1'</span><span class="p">,</span> <span class="s1">'2'</span><span class="p">:</span> <span class="s1">'1'</span><span class="p">,</span> <span class="s1">'3'</span><span class="p">:</span> <span class="s1">'2'</span><span class="p">,</span> <span class="s1">'4'</span><span class="p">:</span> <span class="s1">'3'</span><span class="p">,</span> <span class="s1">'5'</span><span class="p">:</span> <span class="s1">'3'</span><span class="p">})</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">'4'</span><span class="p">),</span> <span class="s1">'loc'</span><span class="p">),</span>
+    <span class="s1">'가정 언어'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'다른말'</span><span class="p">:</span> <span class="n">pnum</span><span class="p">(</span><span class="s1">'ST12Q01'</span><span class="p">)</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)}),</span>
+    <span class="s1">'이민 배경'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'이민'</span><span class="p">:</span> <span class="n">pnum</span><span class="p">(</span><span class="s1">'IMMIG'</span><span class="p">)</span><span class="o">.</span><span class="n">isin</span><span class="p">([</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)}),</span>
+    <span class="s1">'책'</span><span class="p">:</span> <span class="n">dummies</span><span class="p">(</span><span class="n">pnum</span><span class="p">(</span><span class="s1">'ST15Q01'</span><span class="p">)</span><span class="o">.</span><span class="n">map</span><span class="p">({</span><span class="mi">1</span><span class="p">:</span> <span class="s1">'1'</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span> <span class="s1">'2'</span><span class="p">,</span> <span class="mi">3</span><span class="p">:</span> <span class="s1">'3'</span><span class="p">,</span> <span class="mi">4</span><span class="p">:</span> <span class="s1">'4'</span><span class="p">,</span> <span class="mi">5</span><span class="p">:</span> <span class="s1">'4'</span><span class="p">,</span> <span class="mi">6</span><span class="p">:</span> <span class="s1">'4'</span><span class="p">})</span><span class="o">.</span><span class="n">fillna</span><span class="p">(</span><span class="s1">'5'</span><span class="p">),</span> <span class="s1">'books'</span><span class="p">),</span>
+    <span class="s1">'내구재'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="n">k</span><span class="p">:</span> <span class="n">f</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">[(</span><span class="s1">'식기세척기'</span><span class="p">,</span> <span class="n">yes</span><span class="p">,</span> <span class="s1">'ST13Q13'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'DVD'</span><span class="p">,</span> <span class="n">yes</span><span class="p">,</span> <span class="s1">'ST13Q14'</span><span class="p">),</span>
+                          <span class="p">(</span><span class="s1">'휴대전화'</span><span class="p">,</span> <span class="n">some</span><span class="p">,</span> <span class="s1">'ST14Q01'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'TV'</span><span class="p">,</span> <span class="n">some</span><span class="p">,</span> <span class="s1">'ST14Q02'</span><span class="p">),</span>
+                          <span class="p">(</span><span class="s1">'컴퓨터'</span><span class="p">,</span> <span class="n">some</span><span class="p">,</span> <span class="s1">'ST14Q03'</span><span class="p">),</span> <span class="p">(</span><span class="s1">'자동차'</span><span class="p">,</span> <span class="n">some</span><span class="p">,</span> <span class="s1">'ST14Q04'</span><span class="p">)]}),</span>
+    <span class="s1">'문화 소유물'</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">'문학'</span><span class="p">:</span> <span class="n">yes</span><span class="p">(</span><span class="s1">'ST13Q08'</span><span class="p">),</span> <span class="s1">'시집'</span><span class="p">:</span> <span class="n">yes</span><span class="p">(</span><span class="s1">'ST13Q09'</span><span class="p">),</span> <span class="s1">'미술품'</span><span class="p">:</span> <span class="n">yes</span><span class="p">(</span><span class="s1">'ST13Q10'</span><span class="p">)}),</span>
+<span class="p">}</span>
+<span class="n">X_all</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">groups</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">group_cols</span> <span class="o">=</span> <span class="p">{</span><span class="n">g</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span> <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+<span class="n">y_all</span><span class="p">,</span> <span class="n">w_all</span> <span class="o">=</span> <span class="n">pnum</span><span class="p">(</span><span class="s1">'PV1MATH'</span><span class="p">),</span> <span class="n">pnum</span><span class="p">(</span><span class="s1">'W_FSTUWT'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'환경 변수(더미 포함)'</span><span class="p">,</span> <span class="n">X_all</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="s1">'개'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>환경 변수(더미 포함) 27 개
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id11">
+<h2>8. 한 나라에서 변수 하나의 몫을 측정하는 세 가지 길<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 6절(이민 배경의 몫을 측정하는 세 길)</p>
+<p>원 연구(7장, Ferreira and Gignoux 2014)는 교육 기회 불평등을 점수 분산 가운데 환경으로 설명되는 몫, 즉 <span class="math notranslate nohighlight">\(R^2\)</span>으로 측정한다. 그 <span class="math notranslate nohighlight">\(R^2\)</span> 가운데 이민 배경의 몫은 얼마인가? 이민 가정 학생이 많은 독일의 데이터로 계산한다. 1부처럼 두 가지 길이 있다.</p>
+<ul class="simple">
+<li><p><strong>혼자</strong> — 이민 배경 하나만 넣고 회귀한 <span class="math notranslate nohighlight">\(R^2\)</span>. 3절의 인종만의 몫과 같은 방식이다.</p></li>
+<li><p><strong>마지막에 더하기</strong> — 다른 아홉 환경을 모두 넣은 회귀에 이민 배경을 마지막으로 더할 때 늘어나는 <span class="math notranslate nohighlight">\(R^2\)</span>. 4절의 인종의 기여와 같은 방식이다.</p></li>
+</ul>
+<p>원 연구는 셋째 길을 사용한다. 회귀로 예측한 점수 <span class="math notranslate nohighlight">\(\hat y\)</span>를 환경별 성분 <span class="math notranslate nohighlight">\(\hat y_j = C_j\hat\beta_j\)</span>의 합으로 나타내면, 그 분산을 다음처럼 분해할 수 있다(원 연구 워킹페이퍼판의 식 18).</p>
+<div class="math notranslate nohighlight">
+\[R^2 = \frac{\operatorname{Var}(\hat y)}{\operatorname{Var}(y)} = \sum_j \frac{\operatorname{Cov}(\hat y_j, \hat y)}{\operatorname{Var}(y)}\]</div>
+<p>환경 <span class="math notranslate nohighlight">\(j\)</span>의 몫은 <span class="math notranslate nohighlight">\(\operatorname{Cov}(\hat y_j, \hat y)/\operatorname{Var}(y)\)</span>다. 원 연구는 이것이 두 경로의 평균이라고 설명한다. 직접 경로는 다른 환경을 모두 고정하고 <span class="math notranslate nohighlight">\(j\)</span>만 사람마다 다르게 두었을 때 예측 점수의 분산 <span class="math notranslate nohighlight">\(\operatorname{Var}(\hat y_j)\)</span>, 잔여 경로는 <span class="math notranslate nohighlight">\(j\)</span>만 모든 사람에게 같은 값으로 고정했을 때 줄어드는 예측 점수의 분산 <span class="math notranslate nohighlight">\(\operatorname{Var}(\hat y) - \operatorname{Var}(\hat y - \hat y_j)\)</span>다. 두 값의 평균은 언제나 이 공분산과 같다. 9장 실습 9절에서 본 직접 불공정과 공정성 격차의 평균과 같은 계산이다. 원 연구는 이 분해를 섀플리-쇼록스 분해라 부른다. 모든 환경의 몫을 더하면 <span class="math notranslate nohighlight">\(R^2\)</span>이 된다.</p>
+<p>모든 계산에서 학생 가중치를 사용한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">wvar</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">((</span><span class="n">a</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">wcov</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">((</span><span class="n">a</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">))</span> <span class="o">*</span> <span class="p">(</span><span class="n">c</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)),</span> <span class="n">weights</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">w</span><span class="p">):</span>
+    <span class="c1"># 가중 최소제곱. 상수항을 붙이고, 계수와 예측값(상수 제외)을 돌려준다</span>
+    <span class="n">Xc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)),</span> <span class="n">X</span><span class="o">.</span><span class="n">values</span><span class="p">])</span>
+    <span class="n">sw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">w</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">lstsq</span><span class="p">(</span><span class="n">Xc</span> <span class="o">*</span> <span class="n">sw</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">],</span> <span class="n">y</span> <span class="o">*</span> <span class="n">sw</span><span class="p">,</span> <span class="n">rcond</span><span class="o">=</span><span class="kc">None</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="n">beta</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">:],</span> <span class="n">index</span><span class="o">=</span><span class="n">X</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">beta</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">values</span> <span class="o">@</span> <span class="n">beta</span><span class="o">.</span><span class="n">values</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">country</span><span class="p">(</span><span class="n">cnt</span><span class="p">):</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="n">pr</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">pr</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">]</span> <span class="o">==</span> <span class="n">cnt</span><span class="p">]</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">X_all</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">X</span><span class="o">.</span><span class="n">loc</span><span class="p">[:,</span> <span class="n">X</span><span class="o">.</span><span class="n">std</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>                 <span class="c1"># 그 나라에서 값이 하나뿐인 열은 뺀다</span>
+    <span class="k">return</span> <span class="n">y_all</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">w_all</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">wt</span> <span class="o">=</span> <span class="n">country</span><span class="p">(</span><span class="s1">'DEU'</span><span class="p">)</span>
+<span class="n">mig</span> <span class="o">=</span> <span class="n">group_cols</span><span class="p">[</span><span class="s1">'이민 배경'</span><span class="p">]</span>
+<span class="n">r2</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">yhat</span><span class="p">:</span> <span class="n">wvar</span><span class="p">(</span><span class="n">yhat</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span> <span class="o">/</span> <span class="n">wvar</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span>
+
+<span class="n">beta_full</span><span class="p">,</span> <span class="n">yhat_full</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">yhat_alone</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">[</span><span class="n">mig</span><span class="p">],</span> <span class="n">wt</span><span class="p">)</span>
+<span class="n">_</span><span class="p">,</span> <span class="n">yhat_without</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="n">mig</span><span class="p">),</span> <span class="n">wt</span><span class="p">)</span>
+<span class="n">part</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">mig</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">@</span> <span class="n">beta_full</span><span class="p">[</span><span class="n">mig</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'독일 수학 R² (환경 열 가지):'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r2</span><span class="p">(</span><span class="n">yhat_full</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'이민 배경의 몫'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'  혼자:            '</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r2</span><span class="p">(</span><span class="n">yhat_alone</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'  마지막에 더하기: '</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">r2</span><span class="p">(</span><span class="n">yhat_full</span><span class="p">)</span> <span class="o">-</span> <span class="n">r2</span><span class="p">(</span><span class="n">yhat_without</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'  섀플리:          '</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">wcov</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">yhat_full</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span> <span class="o">/</span> <span class="n">wvar</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">wt</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">direct</span> <span class="o">=</span> <span class="n">wvar</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span> <span class="o">/</span> <span class="n">wvar</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span>
+<span class="n">residual</span> <span class="o">=</span> <span class="p">(</span><span class="n">wvar</span><span class="p">(</span><span class="n">yhat_full</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span> <span class="o">-</span> <span class="n">wvar</span><span class="p">(</span><span class="n">yhat_full</span> <span class="o">-</span> <span class="n">part</span><span class="p">,</span> <span class="n">wt</span><span class="p">))</span> <span class="o">/</span> <span class="n">wvar</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'  (두 길의 평균:    '</span><span class="p">,</span> <span class="nb">round</span><span class="p">((</span><span class="n">direct</span> <span class="o">+</span> <span class="n">residual</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">')'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'  두 길: 직접'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">direct</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">' 잔여'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">residual</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'독일 이민 가정 학생 비율:'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="s1">'이민'</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">wt</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>독일 수학 R² (환경 열 가지): 0.343
+이민 배경의 몫
+  혼자:             0.053
+  마지막에 더하기:  0.002
+  섀플리:           0.014
+  (두 길의 평균:     0.014 )
+  두 길: 직접 0.004  잔여 0.024
+독일 이민 가정 학생 비율: 0.134
+</pre></div>
+</div>
+</div>
+</div>
+<p>세 값이 크게 다르다. 이민 배경만 넣으면 점수 분산의 5.3%를 설명하지만, 부모의 학력과 직업, 집에 있는 책을 함께 넣으면 그 대부분이 겹친다. 독일의 이민 가정은 부모의 학력과 직업 지위가 낮은 경우가 많기 때문이다. 섀플리 몫은 겹치는 부분을 나누므로 두 극단의 사이에 있다. 1부에서 인종의 몫이 11%와 8%로 달랐던 문제에 규칙 하나를 적용한 것이다. 다만 “반씩 나눈다”는 규칙도 하나의 선택이다.</p>
+</section>
+<section id="id12">
+<h2>9. 섀플리 분해 — 모든 나라, 모든 환경<a class="headerlink" href="#id12" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 7절(57개 나라)</p>
+<p>같은 계산을 57개 나라, 열 가지 환경 모두에 적용한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">cnt</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">pr</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()):</span>
+    <span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">wt</span> <span class="o">=</span> <span class="n">country</span><span class="p">(</span><span class="n">cnt</span><span class="p">)</span>
+    <span class="n">beta</span><span class="p">,</span> <span class="n">yhat</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'나라'</span><span class="p">:</span> <span class="n">cnt</span><span class="p">,</span> <span class="s1">'이민 가정(%)'</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X_all</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pr</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">]</span> <span class="o">==</span> <span class="n">cnt</span><span class="p">,</span> <span class="s1">'이민'</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">wt</span><span class="p">),</span>
+           <span class="s1">'다른 말(%)'</span><span class="p">:</span> <span class="mi">100</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">X_all</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">pr</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">]</span> <span class="o">==</span> <span class="n">cnt</span><span class="p">,</span> <span class="s1">'다른말'</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">wt</span><span class="p">),</span>
+           <span class="s1">'R²'</span><span class="p">:</span> <span class="n">wvar</span><span class="p">(</span><span class="n">yhat</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span> <span class="o">/</span> <span class="n">wvar</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">wt</span><span class="p">)}</span>
+    <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">cols</span> <span class="ow">in</span> <span class="n">group_cols</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">cols</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">beta</span><span class="o">.</span><span class="n">index</span><span class="p">]</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">@</span> <span class="n">beta</span><span class="p">[</span><span class="n">cols</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="k">if</span> <span class="n">cols</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+        <span class="n">row</span><span class="p">[</span><span class="n">g</span><span class="p">]</span> <span class="o">=</span> <span class="n">wcov</span><span class="p">(</span><span class="n">part</span><span class="p">,</span> <span class="n">yhat</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span> <span class="o">/</span> <span class="n">wvar</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+<span class="n">sh</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'나라'</span><span class="p">)</span>
+<span class="n">check</span> <span class="o">=</span> <span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="n">group_cols</span><span class="p">)]</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'R²'</span><span class="p">])</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'몫의 합과 R²의 차이(최대):'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">check</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">sh</span><span class="p">[</span><span class="s1">'출신(이민+언어)'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'이민 배경'</span><span class="p">]</span> <span class="o">+</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'가정 언어'</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'57개 나라 평균 — 이민 배경'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'이민 배경'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">' 가정 언어'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'가정 언어'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span>
+      <span class="s1">' 출신'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'출신(이민+언어)'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">' 책'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'책'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">' R²'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'R²'</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'출신의 몫이 0.02를 넘는 나라:'</span><span class="p">,</span> <span class="p">(</span><span class="n">sh</span><span class="p">[</span><span class="s1">'출신(이민+언어)'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.02</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="s1">'개'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'출신의 몫이 책의 몫보다 큰 나라:'</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">sh</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">sh</span><span class="p">[</span><span class="s1">'출신(이민+언어)'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">sh</span><span class="p">[</span><span class="s1">'책'</span><span class="p">]]))</span>
+<span class="n">sh</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'출신(이민+언어)'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>몫의 합과 R²의 차이(최대): 0.0
+57개 나라 평균 — 이민 배경 0.007  가정 언어 0.004  출신 0.011  책 0.075  R² 0.249
+출신의 몫이 0.02를 넘는 나라: 9 개
+출신의 몫이 책의 몫보다 큰 나라: ['LIE', 'QAT']
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>이민 가정(%)</th>
+      <th>다른 말(%)</th>
+      <th>R²</th>
+      <th>성별</th>
+      <th>아버지 학력</th>
+      <th>어머니 학력</th>
+      <th>아버지 직업</th>
+      <th>학교 소재지</th>
+      <th>가정 언어</th>
+      <th>이민 배경</th>
+      <th>책</th>
+      <th>내구재</th>
+      <th>문화 소유물</th>
+      <th>출신(이민+언어)</th>
+    </tr>
+    <tr>
+      <th>나라</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>QAT</th>
+      <td>36.887</td>
+      <td>23.402</td>
+      <td>0.262</td>
+      <td>0.009</td>
+      <td>0.014</td>
+      <td>0.003</td>
+      <td>0.051</td>
+      <td>0.040</td>
+      <td>0.020</td>
+      <td>0.080</td>
+      <td>0.012</td>
+      <td>0.017</td>
+      <td>0.016</td>
+      <td>0.101</td>
+    </tr>
+    <tr>
+      <th>CHE</th>
+      <td>22.095</td>
+      <td>14.800</td>
+      <td>0.282</td>
+      <td>0.006</td>
+      <td>0.021</td>
+      <td>0.014</td>
+      <td>0.031</td>
+      <td>0.013</td>
+      <td>0.007</td>
+      <td>0.050</td>
+      <td>0.106</td>
+      <td>0.011</td>
+      <td>0.023</td>
+      <td>0.057</td>
+    </tr>
+    <tr>
+      <th>BEL</th>
+      <td>13.076</td>
+      <td>16.551</td>
+      <td>0.333</td>
+      <td>0.002</td>
+      <td>0.031</td>
+      <td>0.049</td>
+      <td>0.056</td>
+      <td>0.011</td>
+      <td>-0.001</td>
+      <td>0.052</td>
+      <td>0.065</td>
+      <td>0.029</td>
+      <td>0.039</td>
+      <td>0.051</td>
+    </tr>
+    <tr>
+      <th>LIE</th>
+      <td>36.319</td>
+      <td>11.524</td>
+      <td>0.325</td>
+      <td>-0.000</td>
+      <td>0.067</td>
+      <td>0.002</td>
+      <td>0.019</td>
+      <td>0.037</td>
+      <td>0.028</td>
+      <td>0.019</td>
+      <td>0.038</td>
+      <td>0.043</td>
+      <td>0.073</td>
+      <td>0.046</td>
+    </tr>
+    <tr>
+      <th>DNK</th>
+      <td>7.508</td>
+      <td>4.308</td>
+      <td>0.219</td>
+      <td>0.004</td>
+      <td>0.014</td>
+      <td>0.019</td>
+      <td>0.028</td>
+      <td>0.002</td>
+      <td>0.014</td>
+      <td>0.013</td>
+      <td>0.065</td>
+      <td>0.010</td>
+      <td>0.050</td>
+      <td>0.027</td>
+    </tr>
+    <tr>
+      <th>AUT</th>
+      <td>13.058</td>
+      <td>9.688</td>
+      <td>0.308</td>
+      <td>0.016</td>
+      <td>0.004</td>
+      <td>0.016</td>
+      <td>0.022</td>
+      <td>0.007</td>
+      <td>0.009</td>
+      <td>0.018</td>
+      <td>0.154</td>
+      <td>0.018</td>
+      <td>0.045</td>
+      <td>0.027</td>
+    </tr>
+    <tr>
+      <th>DEU</th>
+      <td>13.430</td>
+      <td>7.953</td>
+      <td>0.343</td>
+      <td>0.010</td>
+      <td>0.015</td>
+      <td>0.035</td>
+      <td>0.047</td>
+      <td>0.009</td>
+      <td>0.012</td>
+      <td>0.014</td>
+      <td>0.141</td>
+      <td>0.013</td>
+      <td>0.046</td>
+      <td>0.026</td>
+    </tr>
+    <tr>
+      <th>NLD</th>
+      <td>11.042</td>
+      <td>5.790</td>
+      <td>0.278</td>
+      <td>0.006</td>
+      <td>0.013</td>
+      <td>0.020</td>
+      <td>0.060</td>
+      <td>0.010</td>
+      <td>0.003</td>
+      <td>0.018</td>
+      <td>0.119</td>
+      <td>0.006</td>
+      <td>0.023</td>
+      <td>0.021</td>
+    </tr>
+    <tr>
+      <th>LUX</th>
+      <td>35.447</td>
+      <td>80.773</td>
+      <td>0.295</td>
+      <td>0.010</td>
+      <td>0.008</td>
+      <td>0.016</td>
+      <td>0.068</td>
+      <td>0.009</td>
+      <td>0.007</td>
+      <td>0.014</td>
+      <td>0.110</td>
+      <td>0.013</td>
+      <td>0.041</td>
+      <td>0.020</td>
+    </tr>
+    <tr>
+      <th>MEX</th>
+      <td>2.298</td>
+      <td>3.399</td>
+      <td>0.268</td>
+      <td>0.003</td>
+      <td>0.004</td>
+      <td>0.026</td>
+      <td>0.017</td>
+      <td>0.078</td>
+      <td>0.001</td>
+      <td>0.016</td>
+      <td>0.036</td>
+      <td>0.073</td>
+      <td>0.014</td>
+      <td>0.017</td>
+    </tr>
+    <tr>
+      <th>SVK</th>
+      <td>0.461</td>
+      <td>14.875</td>
+      <td>0.312</td>
+      <td>0.009</td>
+      <td>0.017</td>
+      <td>0.014</td>
+      <td>0.038</td>
+      <td>0.006</td>
+      <td>0.016</td>
+      <td>0.001</td>
+      <td>0.147</td>
+      <td>0.056</td>
+      <td>0.009</td>
+      <td>0.016</td>
+    </tr>
+    <tr>
+      <th>SWE</th>
+      <td>10.649</td>
+      <td>7.930</td>
+      <td>0.232</td>
+      <td>0.001</td>
+      <td>0.003</td>
+      <td>0.019</td>
+      <td>0.051</td>
+      <td>0.005</td>
+      <td>0.004</td>
+      <td>0.012</td>
+      <td>0.091</td>
+      <td>0.011</td>
+      <td>0.035</td>
+      <td>0.016</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">top</span> <span class="o">=</span> <span class="n">sh</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s1">'출신(이민+언어)'</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">5.5</span><span class="p">,</span> <span class="mf">3.6</span><span class="p">))</span>
+<span class="n">bar</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mf">0.62</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s1">'black'</span><span class="p">,</span> <span class="n">linewidth</span><span class="o">=</span><span class="mf">0.56</span><span class="p">)</span>   <span class="c1"># 검정 테두리. 색은 밝기가 달라 흑백으로 인쇄해도 구별된다</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">top</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">top</span><span class="p">[</span><span class="s1">'이민 배경'</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#1F3F8F'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'이민 배경'</span><span class="p">,</span> <span class="o">**</span><span class="n">bar</span><span class="p">)</span>   <span class="c1"># 남색</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">barh</span><span class="p">(</span><span class="n">top</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">top</span><span class="p">[</span><span class="s1">'가정 언어'</span><span class="p">],</span> <span class="n">left</span><span class="o">=</span><span class="n">top</span><span class="p">[</span><span class="s1">'이민 배경'</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s1">'#DB9600'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'가정 언어'</span><span class="p">,</span> <span class="o">**</span><span class="n">bar</span><span class="p">)</span>   <span class="c1"># 주황</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">tick_params</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">invert_yaxis</span><span class="p">()</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'수학 점수 분산 가운데 몫(섀플리)'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'출신의 몫이 큰 15개 나라, PISA 2006'</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s1">'lower right'</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="../_images/1b048fc7689de4e02d3100d370c92a00da16d6386c47b6632383ff037778b232.png" src="../_images/1b048fc7689de4e02d3100d370c92a00da16d6386c47b6632383ff037778b232.png" />
+</div>
+</div>
+<p>출신의 몫이 큰 나라는 카타르와 이민 가정 학생이 많은 서유럽 나라들(스위스, 벨기에, 리히텐슈타인, 오스트리아, 덴마크, 독일, 네덜란드)이다. 그러나 출신의 몫은 가장 큰 카타르에서 수학 점수 분산의 10%이고, 나머지 나라에서는 6%를 넘지 않는다. 카타르와 리히텐슈타인을 빼면 모든 나라에서 집에 있는 책 하나의 몫보다 작다. 표의 다른 열과 비교해 보자.</p>
+</section>
+<section id="id13">
+<h2>10. 원 연구 표 5와 비교하기<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 8절(원 연구 표 5를 다시 계산하면)</p>
+<p>원 연구의 표 5는 같은 분해의 결과를 나라마다 보고한다. 몇 나라의 “가정 언어”와 “이민 배경” 값을 원 연구 표의 열 이름 그대로 옮겨 이 실습 코드의 값과 비교한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">paper</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>          <span class="c1"># 원 연구 표 5(수학), 열 이름 그대로</span>
+    <span class="s1">'원 연구: 가정 언어'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'QAT'</span><span class="p">:</span> <span class="mf">.079</span><span class="p">,</span> <span class="s1">'BEL'</span><span class="p">:</span> <span class="mf">.053</span><span class="p">,</span> <span class="s1">'CHE'</span><span class="p">:</span> <span class="mf">.050</span><span class="p">,</span> <span class="s1">'AUT'</span><span class="p">:</span> <span class="mf">.018</span><span class="p">,</span> <span class="s1">'NLD'</span><span class="p">:</span> <span class="mf">.018</span><span class="p">,</span>
+                     <span class="s1">'DEU'</span><span class="p">:</span> <span class="mf">.014</span><span class="p">,</span> <span class="s1">'MEX'</span><span class="p">:</span> <span class="mf">.014</span><span class="p">,</span> <span class="s1">'ESP'</span><span class="p">:</span> <span class="mf">.010</span><span class="p">,</span> <span class="s1">'BGR'</span><span class="p">:</span> <span class="mf">.001</span><span class="p">,</span> <span class="s1">'KOR'</span><span class="p">:</span> <span class="mf">.000</span><span class="p">},</span>
+    <span class="s1">'원 연구: 이민 배경'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'QAT'</span><span class="p">:</span> <span class="mf">.016</span><span class="p">,</span> <span class="s1">'BEL'</span><span class="p">:</span> <span class="mf">.000</span><span class="p">,</span> <span class="s1">'CHE'</span><span class="p">:</span> <span class="mf">.006</span><span class="p">,</span> <span class="s1">'AUT'</span><span class="p">:</span> <span class="mf">.008</span><span class="p">,</span> <span class="s1">'NLD'</span><span class="p">:</span> <span class="mf">.004</span><span class="p">,</span>
+                     <span class="s1">'DEU'</span><span class="p">:</span> <span class="mf">.012</span><span class="p">,</span> <span class="s1">'MEX'</span><span class="p">:</span> <span class="mf">.002</span><span class="p">,</span> <span class="s1">'ESP'</span><span class="p">:</span> <span class="mf">.001</span><span class="p">,</span> <span class="s1">'BGR'</span><span class="p">:</span> <span class="mf">.012</span><span class="p">,</span> <span class="s1">'KOR'</span><span class="p">:</span> <span class="mf">.001</span><span class="p">},</span>
+<span class="p">})</span>
+<span class="n">ours</span> <span class="o">=</span> <span class="n">sh</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">paper</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="p">[</span><span class="s1">'가정 언어'</span><span class="p">,</span> <span class="s1">'이민 배경'</span><span class="p">]]</span><span class="o">.</span><span class="n">add_prefix</span><span class="p">(</span><span class="s1">'이 실습 코드: '</span><span class="p">)</span>
+<span class="n">same</span> <span class="o">=</span> <span class="p">(</span><span class="n">paper</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">ours</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
+<span class="n">swap</span> <span class="o">=</span> <span class="p">(</span><span class="n">paper</span><span class="o">.</span><span class="n">values</span> <span class="o">-</span> <span class="n">ours</span><span class="o">.</span><span class="n">values</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'열 이름대로 비교한 차이(최대):'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">same</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s1">'  두 열을 바꿔 비교한 차이(최대):'</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">swap</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">paper</span><span class="p">,</span> <span class="n">ours</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>열 이름대로 비교한 차이(최대): 0.064   두 열을 바꿔 비교한 차이(최대): 0.004
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>원 연구: 가정 언어</th>
+      <th>원 연구: 이민 배경</th>
+      <th>이 실습 코드: 가정 언어</th>
+      <th>이 실습 코드: 이민 배경</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>QAT</th>
+      <td>0.079</td>
+      <td>0.016</td>
+      <td>0.020</td>
+      <td>0.080</td>
+    </tr>
+    <tr>
+      <th>BEL</th>
+      <td>0.053</td>
+      <td>0.000</td>
+      <td>-0.001</td>
+      <td>0.052</td>
+    </tr>
+    <tr>
+      <th>CHE</th>
+      <td>0.050</td>
+      <td>0.006</td>
+      <td>0.007</td>
+      <td>0.050</td>
+    </tr>
+    <tr>
+      <th>AUT</th>
+      <td>0.018</td>
+      <td>0.008</td>
+      <td>0.009</td>
+      <td>0.018</td>
+    </tr>
+    <tr>
+      <th>NLD</th>
+      <td>0.018</td>
+      <td>0.004</td>
+      <td>0.003</td>
+      <td>0.018</td>
+    </tr>
+    <tr>
+      <th>DEU</th>
+      <td>0.014</td>
+      <td>0.012</td>
+      <td>0.012</td>
+      <td>0.014</td>
+    </tr>
+    <tr>
+      <th>MEX</th>
+      <td>0.014</td>
+      <td>0.002</td>
+      <td>0.001</td>
+      <td>0.016</td>
+    </tr>
+    <tr>
+      <th>ESP</th>
+      <td>0.010</td>
+      <td>0.001</td>
+      <td>0.001</td>
+      <td>0.009</td>
+    </tr>
+    <tr>
+      <th>BGR</th>
+      <td>0.001</td>
+      <td>0.012</td>
+      <td>0.010</td>
+      <td>0.001</td>
+    </tr>
+    <tr>
+      <th>KOR</th>
+      <td>0.000</td>
+      <td>0.001</td>
+      <td>0.001</td>
+      <td>-0.000</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>두 열의 값이 원 연구와 실습에서 서로 반대로 나타난다. 원 연구의 “가정 언어” 값은 이 실습 코드의 “이민 배경” 값과 맞고, 원 연구의 “이민 배경” 값은 이 실습 코드의 “가정 언어” 값과 맞는다. 카타르는 0.079와 0.080, 벨기에는 0.053과 0.052다. 표의 열 나라 모두에서 두 열을 바꿔 비교하면 0.004 안에서 맞는다.</p>
+<p>전체 <span class="math notranslate nohighlight">\(R^2\)</span>은 원 연구와 잘 맞고(7장 실습에서 52개국 상관계수 0.995), 다른 열(부모 학력, 책 등)도 대체로 맞는다. 그러므로 이 실습 코드의 계산 방법은 원 연구와 같다고 볼 수 있다. 그렇다면 원 연구 표에서 두 열의 이름이 서로 바뀌었거나, 원 연구가 두 변수를 이 실습 코드와 다르게 만들었을 것이다. 원문만으로는 어느 쪽인지 알 수 없다. 이 실습 코드는 PISA 변수 설명서대로 IMMIG를 이민 배경, ST12Q01을 가정 언어로 사용했다.</p>
+<p>이런 차이는 공개 데이터로 다시 계산해 보아야 찾을 수 있다.</p>
+</section>
+<section id="id14">
+<h2>11. 몫이 크다는 것은 불리하다는 뜻인가<a class="headerlink" href="#id14" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 9절(몫의 크기와 방향)</p>
+<p>섀플리 몫은 점수 차이의 크기만 나타내고, 어느 집단의 점수가 높은지는 나타내지 않는다. 이민 가정 학생과 본토 학생의 점수 차이를 그대로, 그리고 다른 환경을 고정하고 비교한다. 다른 환경을 고정한 차이는 8절의 회귀(열 가지 모두)에서 이민 배경의 계수다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">cnt</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'QAT'</span><span class="p">,</span> <span class="s1">'BEL'</span><span class="p">,</span> <span class="s1">'CHE'</span><span class="p">,</span> <span class="s1">'AUT'</span><span class="p">,</span> <span class="s1">'DEU'</span><span class="p">,</span> <span class="s1">'NLD'</span><span class="p">,</span> <span class="s1">'FRA'</span><span class="p">,</span> <span class="s1">'USA'</span><span class="p">,</span> <span class="s1">'CAN'</span><span class="p">,</span> <span class="s1">'AUS'</span><span class="p">,</span> <span class="s1">'HKG'</span><span class="p">,</span> <span class="s1">'MAC'</span><span class="p">]:</span>
+    <span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">wt</span> <span class="o">=</span> <span class="n">country</span><span class="p">(</span><span class="n">cnt</span><span class="p">)</span>
+    <span class="n">beta</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">wt</span><span class="p">)</span>
+    <span class="n">m_</span> <span class="o">=</span> <span class="n">X</span><span class="p">[</span><span class="s1">'이민'</span><span class="p">]</span><span class="o">.</span><span class="n">values</span> <span class="o">==</span> <span class="mi">1</span>
+    <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'나라'</span><span class="p">:</span> <span class="n">cnt</span><span class="p">,</span> <span class="s1">'이민 가정(%)'</span><span class="p">:</span> <span class="n">sh</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">cnt</span><span class="p">,</span> <span class="s1">'이민 가정(%)'</span><span class="p">],</span>
+                 <span class="s1">'그대로의 차이'</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">m_</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">wt</span><span class="p">[</span><span class="n">m_</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="o">~</span><span class="n">m_</span><span class="p">],</span> <span class="n">weights</span><span class="o">=</span><span class="n">wt</span><span class="p">[</span><span class="o">~</span><span class="n">m_</span><span class="p">]),</span>
+                 <span class="s1">'다른 환경 고정'</span><span class="p">:</span> <span class="n">beta</span><span class="p">[</span><span class="s1">'이민'</span><span class="p">],</span> <span class="s1">'섀플리 몫'</span><span class="p">:</span> <span class="n">sh</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">cnt</span><span class="p">,</span> <span class="s1">'이민 배경'</span><span class="p">]})</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s1">'나라'</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>이민 가정(%)</th>
+      <th>그대로의 차이</th>
+      <th>다른 환경 고정</th>
+      <th>섀플리 몫</th>
+    </tr>
+    <tr>
+      <th>나라</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>QAT</th>
+      <td>36.887</td>
+      <td>59.708</td>
+      <td>47.614</td>
+      <td>0.080</td>
+    </tr>
+    <tr>
+      <th>BEL</th>
+      <td>13.076</td>
+      <td>-95.617</td>
+      <td>-54.100</td>
+      <td>0.052</td>
+    </tr>
+    <tr>
+      <th>CHE</th>
+      <td>22.095</td>
+      <td>-72.848</td>
+      <td>-37.395</td>
+      <td>0.050</td>
+    </tr>
+    <tr>
+      <th>AUT</th>
+      <td>13.058</td>
+      <td>-71.267</td>
+      <td>-20.582</td>
+      <td>0.018</td>
+    </tr>
+    <tr>
+      <th>DEU</th>
+      <td>13.430</td>
+      <td>-66.491</td>
+      <td>-17.910</td>
+      <td>0.014</td>
+    </tr>
+    <tr>
+      <th>NLD</th>
+      <td>11.042</td>
+      <td>-63.847</td>
+      <td>-23.008</td>
+      <td>0.018</td>
+    </tr>
+    <tr>
+      <th>FRA</th>
+      <td>12.600</td>
+      <td>-46.399</td>
+      <td>-9.519</td>
+      <td>0.005</td>
+    </tr>
+    <tr>
+      <th>USA</th>
+      <td>14.742</td>
+      <td>-24.690</td>
+      <td>8.781</td>
+      <td>-0.003</td>
+    </tr>
+    <tr>
+      <th>CAN</th>
+      <td>20.026</td>
+      <td>-4.423</td>
+      <td>-4.950</td>
+      <td>0.000</td>
+    </tr>
+    <tr>
+      <th>AUS</th>
+      <td>21.387</td>
+      <td>12.925</td>
+      <td>8.799</td>
+      <td>0.002</td>
+    </tr>
+    <tr>
+      <th>HKG</th>
+      <td>43.205</td>
+      <td>-13.226</td>
+      <td>3.104</td>
+      <td>-0.001</td>
+    </tr>
+    <tr>
+      <th>MAC</th>
+      <td>72.198</td>
+      <td>13.534</td>
+      <td>13.879</td>
+      <td>0.005</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<p>서유럽의 이민 가정 학생은 본토 학생보다 수학 점수가 수십 점 낮다. 부모의 학력과 직업, 집에 있는 책 같은 다른 환경을 고정하면 차이가 줄지만, 벨기에에서는 54점, 스위스에서는 37점이 남는다. 반면 카타르, 오스트레일리아, 마카오에서는 이민 가정 학생의 점수가 오히려 높고, 캐나다는 거의 같다. 미국과 홍콩은 그대로의 차이는 음수지만 다른 환경을 고정한 차이는 양수다.</p>
+<p>카타르는 이민 배경의 몫이 가장 크지만 이민 가정 학생의 점수가 본토 학생보다 높다. 그러므로 몫의 크기만으로 이민 가정 학생이 불리하다고 해석할 수 없다. 몫은 어느 집단의 점수가 높은지를 나타내지 않는다. 그것은 집단의 평균이나 회귀계수의 부호를 함께 보아야 알 수 있다.</p>
+</section>
+<section id="id15">
+<h2>12. 한국과 다문화<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 10절(한국과 다문화)</p>
+<p>한국 표본에서 이민 가정 학생과 집에서 시험 언어가 아닌 말을 사용하는 학생의 수를 센다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">kor</span> <span class="o">=</span> <span class="n">pr</span><span class="p">[</span><span class="s1">'CNT'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KOR'</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'한국 학생 수:'</span><span class="p">,</span> <span class="n">kor</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'이민 가정 학생 수:'</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">X_all</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">kor</span><span class="p">,</span> <span class="s1">'이민'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'집에서 다른 말을 사용하는 학생 수:'</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">X_all</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">kor</span><span class="p">,</span> <span class="s1">'다른말'</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="n">sh</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s1">'KOR'</span><span class="p">,</span> <span class="p">[</span><span class="s1">'R²'</span><span class="p">,</span> <span class="s1">'이민 배경'</span><span class="p">,</span> <span class="s1">'가정 언어'</span><span class="p">]]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>한국 학생 수: 5176
+이민 가정 학생 수: 1
+집에서 다른 말을 사용하는 학생 수: 4
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>R²       0.214
+이민 배경   -0.000
+가정 언어    0.001
+Name: KOR, dtype: float64
+</pre></div>
+</div>
+</div>
+</div>
+<p>2006년 PISA의 한국 표본 5천여 명 가운데 이민 가정 학생은 한 명이다. 이 데이터로는 한국에서 이민 배경의 몫을 측정할 수 없다. 몫이 0인 것은 이민 배경이 점수와 관계가 없어서가 아니라, 비교할 학생이 없어서다.</p>
+<p>2006년의 15살은 1990년 무렵에 태어났다. 한국에서 국제결혼 가정의 자녀가 늘어난 것은 그 뒤의 일이다. 한국의 다문화 학생을 대상으로 기회 불평등을 측정하려면 더 최근의 데이터, 그리고 다문화 학생을 충분히 포함하도록 설계된 표본이 필요하다. 표본에 든 사람이 적은 집단의 몫은 표준오차가 크다. 6장 실습 7절의 “작은 유형”과 같은 문제다.</p>
+</section>
+<section id="id16">
+<h2>13. 숫자를 바꿔 확인하기<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<p>▶ 본문: 10장 4절, 6절, 7절, 10절</p>
+<ol class="arabic simple">
+<li><p>1부에서 인종의 몫을 “11%”로 보도할지 “8%”로 보도할지 정해야 한다면 어느 쪽을 선택하겠는가? 브라질 정부가 인종 할당제(대학 입학 정원의 일부를 흑인·혼혈 학생에게 주는 제도)를 검토하는 상황이라면 답이 달라지는가?</p></li>
+<li><p>8절의 계산을 프랑스와 미국에 해 보자. 이민 배경의 세 가지 몫은 독일과 어떻게 다른가?</p></li>
+<li><p>11절에서 이민 1세대와 2세대를 나누면 결과가 어떻게 달라질까? <code class="docutils literal notranslate"><span class="pre">IMMIG</span></code>가 2인 학생과 3인 학생을 따로 더미로 만들어 다시 계산해 보자.</p></li>
+<li><p>가정 언어와 이민 배경은 크게 겹친다. 두 변수 가운데 하나만 넣으면 다른 하나의 몫은 어디로 가는가? 섀플리 분해는 이 문제를 어떻게 다루나?</p></li>
+</ol>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./10-ethnicity"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">10장 인종·민족·이민: 출신이 만드는 기회의 차이</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../11-growth/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">11장 성장: 기회 불평등은 성장을 해치는가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">준비 — 패키지와 글꼴</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 데이터 준비</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">1부 브라질의 인종</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">2. 브라질 — 표본과 환경 변수</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">3. 인종만으로 나누면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">4. 다른 환경을 고정하면 — 인종의 기여</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">5. 두 값은 왜 다른가 — 인종과 부모 학력</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">6. 가장 불리한 유형은 누구인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">2부 이민 배경과 가정 언어</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pisa">7. PISA — 데이터 읽기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">8. 한 나라에서 변수 하나의 몫을 측정하는 세 가지 길</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">9. 섀플리 분해 — 모든 나라, 모든 환경</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">10. 원 연구 표 5와 비교하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">11. 몫이 크다는 것은 불리하다는 뜻인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">12. 한국과 다문화</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">13. 숫자를 바꿔 확인하기</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

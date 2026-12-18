@@ -1,0 +1,967 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="6장 소득: 기회 불평등은 나라마다 얼마나 다른가" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book8/06-income/index.html" />
+<meta property="og:site_name" content="기회 불평등 측정" />
+<meta property="og:description" content="이 장부터는 앞에서 배운 방법을 분야별 연구에 적용한다. 첫 분야는 소득이다. 이 장은 Ferreira and Gignoux (2011a)를 소개한다. 이 연구는 중남미 여섯 나라의 가구조사에 동일한 방법을 적용해, 소득 불평등 가운데 관찰한 환경으로 설명되는 비율, 즉 기회 불평..." />
+<meta name="description" content="이 장부터는 앞에서 배운 방법을 분야별 연구에 적용한다. 첫 분야는 소득이다. 이 장은 Ferreira and Gignoux (2011a)를 소개한다. 이 연구는 중남미 여섯 나라의 가구조사에 동일한 방법을 적용해, 소득 불평등 가운데 관찰한 환경으로 설명되는 비율, 즉 기회 불평..." />
+
+    <title>6장 소득: 기회 불평등은 나라마다 얼마나 다른가 &#8212; 기회 불평등 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6483c133" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '06-income/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="실습 — 소득 불평등 가운데 기회 불평등은 몇 퍼센트인가" href="python-notebook.html" />
+    <link rel="prev" title="실습 — 환경을 하나씩 더하면" href="../05-lower-bound/python-notebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-types/index.html">3장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-regression/index.html">4장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-lower-bound/index.html">5장 측정값은 하한이다</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-lower-bound/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">6장 소득: 기회 불평등은 나라마다 얼마나 다른가</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-education/index.html">7장 교육: 시험 점수는 출신에 얼마나 좌우되는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-policy/index.html">8장 정책: 교육비를 어떻게 나눌 것인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-health/index.html">9장 건강: 생활 습관은 누구의 몫인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-ethnicity/index.html">10장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-ethnicity/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../11-growth/index.html">11장 성장: 기회 불평등은 성장을 해치는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../11-growth/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-conclusion/index.html">12장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-roemer/index.html">13장 John Roemer: 기회 불평등을 측정할 수 있게 한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book8" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/06-income/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6장 소득: 기회 불평등은 나라마다 얼마나 다른가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 같은 나라, 다른 출발선</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">여섯 나라의 조사</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pnad-1996">브라질 PNAD 1996</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 환경과 유형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">다섯 가지 환경</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1인당 가족 소득</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">108개 유형</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 비파라미터형 방법</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">5. 파라미터형 방법</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6. 환경 하나씩 — 환경별 기여</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">환경 하나의 기여</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">기여를 더하면</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">섀플리 분해</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">7. 근로소득과 성별</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">8. 여섯 나라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">9. 환경을 더할수록</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">10. 나라 비교는 얼마나 믿을 만한가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">11. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>6장 소득: 기회 불평등은 나라마다 얼마나 다른가<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>이 장부터는 앞에서 배운 방법을 분야별 연구에 적용한다. 첫 분야는 소득이다. 이 장은 Ferreira and Gignoux (2011a)를 소개한다. 이 연구는 중남미 여섯 나라의 가구조사에 동일한 방법을 적용해, 소득 불평등 가운데 관찰한 환경으로 설명되는 비율, 즉 기회 불평등의 몫을 측정한다. 여섯 나라 가운데 브라질의 데이터는 앞에서 사용한 PNAD 1996이므로(4장), 실습은 브라질의 결과를 원래 데이터로 다시 계산한다.</p>
+<section id="id2">
+<h2>1. 같은 나라, 다른 출발선<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>1996년 브라질의 30~49살 어른 두 사람을 생각해 보자. 한 사람은 북동부에서 태어난 흑인 또는 혼혈이다. 아버지는 농사를 지었고, 부모는 모두 학교를 다니지 않았거나 학력이 알려지지 않았다. 다른 한 사람은 상파울루에서 태어난 백인이다. 아버지는 농사를 짓지 않았고, 부모 모두 초등학교 5학년 이상을 다녔다.</p>
+<p>두 사람 모두 태어날 곳과 부모를 스스로 선택하지 않았다. 그런데 첫째 사람과 조건이 같은 사람들의 1인당 가족 소득은 평균 한 달 81헤알이고, 둘째 사람과 조건이 같은 사람들은 평균 1,292헤알이다. 둘째 쪽이 첫째 쪽의 16배다. 이 나이대 가구주와 배우자 가운데 첫째 사람과 조건이 같은 사람은 6.4%이고, 둘째 사람과 조건이 같은 사람은 1.3%다.</p>
+<p>그러나 조건이 같은 사람들 사이에서도 소득은 크게 다르다. 브라질의 소득 불평등 가운데 조건의 차이로 설명되는 비율은 얼마인가? 조건을 인종, 아버지의 직업, 아버지의 학력, 어머니의 학력, 출생 지역의 다섯 가지로 정하면, 그 답은 3분의 1쯤이다.</p>
+</section>
+<section id="id3">
+<h2>2. 원 연구와 데이터<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<div class="book-box box-study admonition">
+<p class="admonition-title">Ferreira and Gignoux (2011a)의 중남미 여섯 나라 비교</p>
+<ul class="simple">
+<li><p>나라와 데이터: 브라질(PNAD 1996), 콜롬비아(ECV 2003), 에콰도르(ECV 2006), 과테말라(ENCOVI 2000), 파나마(ENV 2003), 페루(ENAHO 2001)의 가구조사.</p></li>
+<li><p>대상: 30~49살 가구주와 배우자. 1인당 가족 소득을 분석한 표본은 나라마다 4,556~70,521명이다.</p></li>
+<li><p>환경: 인종, 아버지 직업, 아버지 학력, 어머니 학력, 출생 지역. 근로소득을 분석할 때는 성별을 더한다. 콜롬비아와 페루의 조사에는 아버지 직업이 없다.</p></li>
+<li><p>결과 변수: 본인의 근로소득, 1인당 가족 소득, 1인당 소비(브라질 제외).</p></li>
+<li><p>방법: 환경이 동일한 사람들을 하나의 유형으로 묶고, 소득 불평등 가운데 환경의 차이로 설명되는 몫을 구한다. 유형 평균을 그대로 사용하는 방법(비파라미터형)과 회귀를 사용하는 방법(파라미터형)으로 구한다. 그리고 환경 하나하나의 기여를 따로 구한다. 불평등 지수는 주로 평균로그편차(MLD)다.</p></li>
+<li><p>핵심 결과: 1인당 가족 소득 불평등의 25%(콜롬비아)~36%(과테말라)가 관찰한 환경으로 설명된다. 1인당 소비로는 27~53%다. 환경별 기여는 어머니 학력이 가장 크다.</p></li>
+<li><p>판본: 근로소득의 자세한 결과는 학술지판에 없고 워킹페이퍼판(Ferreira and Gignoux, 2008)에 있다.</p></li>
+</ul>
+</div>
+<section id="id4">
+<h3>여섯 나라의 조사<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>소득과 출신을 함께 물은 조사는 흔하지 않다. 원 연구는 중남미에서 부모의 학력이나 직업을 물은 가구조사 여섯 개를 사용한다. 나라마다 표본 크기가 크게 다르다. 브라질은 70,521명이라 108개 유형마다 평균 650명쯤이 있다. 과테말라(5,988명)와 파나마(4,556명)는 유형마다 60명쯤이고, 5명이 안 되는 유형이 4분의 1을 넘는다. 사람이 적은 유형의 평균은 표본에 따라 크게 달라지므로, 유형 사이의 차이가 실제보다 크게 측정될 수 있다(12장 6절).</p>
+</section>
+<section id="pnad-1996">
+<h3>브라질 PNAD 1996<a class="headerlink" href="#pnad-1996" title="Link to this heading">#</a></h3>
+<p>브라질 데이터는 앞에서 사용한 PNAD 1996이다(4장). 이 조사는 가구주와 배우자에게 부모의 학력과 열다섯 살 때 아버지의 직업을 물었고, 누구나 등록 없이 받을 수 있다. 그래서 이 장의 실습은 원 연구의 브라질 분석을 원래 데이터로 다시 계산한다. 이 장에서 브라질의 표와 그림, 본문의 숫자는 모두 이 실습으로 계산한 값이고, 원 연구의 브라질 결과는 결론만 인용한다. 여섯 나라를 서로 비교하는 숫자는 원 연구의 값이다.</p>
+<p>원 연구의 표본은 학교를 마치고 일하는 나이인 30~49살의 가구주와 배우자로, 남성과 여성을 모두 포함한다. 실습에서 이렇게 고르면 73,847명이고, 그 가운데 소득과 환경이 모두 있는 70,135명이 분석 표본이다. 원 연구처럼 표본 가중치를 사용한다.</p>
+<p>실습의 숫자는 원 연구와 조금 다르다. 30~49살 가구주와 배우자의 수는 원 연구와 같지만, 원 연구가 각 변수의 “모름”을 어떻게 처리했는지 밝히지 않아 분석 표본이 400명쯤 적다. 출생 지역이 비어 있는 사람도 원 연구와 다르게 처리했다. 그래도 기회 불평등의 몫은 원 연구와 0.011 이하로 다르고, 이 차이는 원 연구가 보고한 몫의 표준오차(0.008)와 비슷한 크기다. 환경별 기여의 크기 순서도 같다(실습 코드 12절).</p>
+</section>
+</section>
+<section id="id5">
+<h2>3. 환경과 유형<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3>다섯 가지 환경<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>표 6-1은 원 연구가 브라질에서 사용한 환경과 범주다. 원 연구는 어느 나라에서나 환경 하나를 세 범주 이하로 묶는다. 사람이 없거나 아주 적은 유형을 줄이기 위해서다. 유형의 수는 환경마다의 범주 수를 모두 곱한 것이므로, 범주가 많으면 유형이 빠르게 늘어난다. 예를 들어 아버지 학력과 어머니 학력을 각각 여섯 범주로 나누면 유형이 2 × 2 × 6 × 6 × 3 = 432개가 되고, 사람이 적은 유형이 많아진다.</p>
+<p><strong>표 6-1. 브라질의 환경 변수와 범주</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>환경</p></th>
+<th class="head text-left"><p>범주</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>인종</p></td>
+<td class="text-left"><p>백인 / 흑인과 혼혈</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>아버지 직업</p></td>
+<td class="text-left"><p>농업 / 그 밖(모름 포함)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>아버지 학력</p></td>
+<td class="text-left"><p>없음 또는 모름 / 1~4학년 / 5학년 이상</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>어머니 학력</p></td>
+<td class="text-left"><p>없음 또는 모름 / 1~4학년 / 5학년 이상</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>출생 지역</p></td>
+<td class="text-left"><p>상파울루와 연방구 / 남동부 나머지, 남부, 중서부 / 북동부와 북부</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 아시아계(주로 일본계)와 원주민은 합쳐 400명쯤이라 뺐다. 아버지 직업이 비어 있는 사람(3분의 1쯤)은 “그 밖”에 넣었다. 출생 주가 비어 있으면 지금 사는 주에서 태어난 것으로 보았다.<br />
+자료: 범주는 Ferreira and Gignoux (2011a)의 표 3. 데이터는 PNAD 1996(6장 실습 코드 4절).</p>
+</section>
+<section id="id7">
+<h3>1인당 가족 소득<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>원 연구가 주로 분석하는 결과 변수는 가족의 월 소득을 가족 수로 나눈 1인당 가족 소득이다. 가족은 소득을 함께 사용하고 근로소득 밖의 소득도 있으므로, 원 연구는 이 값이 본인의 근로소득보다 생활 수준을 더 잘 나타낸다고 본다. 전업주부처럼 일하지 않는 사람은 본인 소득으로 분석하면 표본에서 빠지거나 소득이 0인 사람으로 집계되지만, 1인당 가족 소득으로는 생활 수준을 나타낼 수 있다. 브라질의 1인당 가족 소득은 가중치 없이 구한 평균이 291헤알, 중위값이 140헤알이다. 평균이 중위값의 2배를 넘는 것은 소득이 아주 높은 소수가 있어 분포가 오른쪽으로 길게 치우쳤기 때문이다.</p>
+</section>
+<section id="id8">
+<h3>108개 유형<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>원 연구는 불평등 지수로 주로 MLD를 사용한다. 전체 불평등이 유형 사이 불평등과 유형 안 불평등의 합으로 분해되고, 유형 사이 불평등을 어느 길로 계산해도 같은 값이 나오기 때문이다(경로 독립성, 3장 2절). 표본 가중치 <span class="math notranslate nohighlight">\(w_i\)</span>를 사용하면 MLD는 다음과 같다.</p>
+<div class="math notranslate nohighlight">
+\[\text{MLD}(y) = \sum_i \frac{w_i}{\sum_j w_j} \ln\frac{\bar y}{y_i}\]</div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\bar y\)</span>는 가중 평균이다. 브라질 1인당 가족 소득의 MLD는 0.690이다.</p>
+<p>다섯 환경이 모두 동일한 사람들을 하나의 유형으로 묶으면 유형은 2 × 2 × 3 × 3 × 3 = 108개다. 브라질에서는 108개가 모두 나타나고, 한 유형에 평균 649명이 있다. 5명이 안 되는 유형은 6.5%다. 유형 사이의 소득 차이는 관찰한 환경 때문에 생긴 차이이고, 같은 유형 안의 소득 차이는 관찰한 환경으로 설명되지 않는 차이다.</p>
+</section>
+</section>
+<section id="id9">
+<h2>4. 비파라미터형 방법<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>가장 단순한 방법은 앞에서 본 사전 접근과 같다(3장). 각 사람의 소득을 그 사람이 속한 유형의 평균 소득으로 바꾼다. 원 연구는 이렇게 바꾼 분포를 매끈하게 한 분포(smoothed distribution)라고 부른다. 유형 안의 소득 차이를 지워 분포를 매끈하게 했다는 뜻이고, 앞에서 본 유형 평균 분포 <span class="math notranslate nohighlight">\(X_B\)</span>와 같다. 이 분포의 MLD가 전체 MLD에서 차지하는 비율이 기회 불평등의 몫이다.</p>
+<div class="math notranslate nohighlight">
+\[\text{IOp}_N = \frac{\text{MLD}(\mu_{t(i)})}{\text{MLD}(y_i)}\]</div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\mu_{t(i)}\)</span>는 사람 <span class="math notranslate nohighlight">\(i\)</span>가 속한 유형 <span class="math notranslate nohighlight">\(t\)</span>의 평균 소득이다. <span class="math notranslate nohighlight">\(\text{IOp}_N\)</span>은 기회 불평등의 몫 <span class="math notranslate nohighlight">\(\text{IOp}_r\)</span>을 이 방법으로 구한 것이다. 원 연구는 이 값을 <span class="math notranslate nohighlight">\(\theta_r\)</span>로 표기한다. 이 방법은 소득과 환경의 관계에 어떤 모양도 가정하지 않으므로 비파라미터형 방법이라고 부른다.</p>
+<p><strong>그림 6-1. 브라질 108개 유형의 1인당 가족 소득 평균</strong></p>
+<a class="reference internal image-reference" href="../_images/type-means1.png"><img alt="../_images/type-means1.png" src="../_images/type-means1.png" style="width: 700px;" />
+</a>
+<p>주: 막대의 너비는 유형의 인구 비율이다. 작은 원은 표본이 30명이 안 되는 유형이다(막대가 너무 좁아 원으로 표시했다). 파선은 가중 평균이다. 30~49살 가구주와 배우자, 가중치 사용.<br />
+자료: PNAD 1996(6장 실습 코드 8절).</p>
+<p>그림 6-1은 108개 유형의 평균 소득을 낮은 것부터 차례로 놓은 것이다. 인구의 3분의 2쯤이 평균 소득이 전체 평균보다 낮은 유형에 속한다. 맨 왼쪽의 넓은 막대가 앞에서 본 첫째 사람의 유형이고, 가장 높은 막대가 둘째 사람의 유형이다. 표본이 30명 이상인 유형 가운데 평균 소득이 가장 낮은 다섯 유형은 모두 부모 학력이 4학년 이하이거나 알려지지 않은 흑인·혼혈이고, 그 가운데 넷이 북동·북부 출생이다. 평균 소득이 가장 높은 다섯 유형은 모두 백인이고, 그 가운데 넷은 부모가 모두 5학년 이상을 다녔다(실습 코드 8절).</p>
+<p>유형 사이 MLD는 0.219이고, 전체 MLD 0.690에서 차지하는 몫 <span class="math notranslate nohighlight">\(\text{IOp}_N\)</span>은 0.318이다.</p>
+<p>그림에서 작은 원으로 표시한 30명 미만의 유형 24개는 평균이 표본에 따라 크게 달라진다. 그래서 유형의 평균 소득은 30명 이상인 유형끼리 비교한다. 그 가운데 가장 높은 평균은 가장 낮은 평균의 16.0배다.</p>
+</section>
+<section id="id10">
+<h2>5. 파라미터형 방법<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>비파라미터형 방법의 약점은 사람이 적은 유형의 평균이 표본에 따라 크게 달라진다는 것이다. 원 연구는 이를 보완하려고 여섯 나라 모두에서 파라미터형 몫도 구한다. 파라미터형 몫은 로그 소득을 환경으로 회귀한 축약식으로 구한다(4장 4절).</p>
+<div class="math notranslate nohighlight">
+\[\ln y_i = \alpha^* + C_i\psi + u_i\]</div>
+<p>여기에서 <span class="math notranslate nohighlight">\(C_i\)</span>는 표 6-1의 환경 범주를 나타내는 더미 변수들이다. 예측값 <span class="math notranslate nohighlight">\(\exp(\hat\alpha^* + C_i\hat\psi)\)</span>로 만든 분포의 MLD를 전체 MLD로 나눈 값이 파라미터형 몫 <span class="math notranslate nohighlight">\(\text{IOp}_P\)</span>다. 108개 유형의 평균 대신 상수와 계수 8개만 추정하므로 작은 유형에 덜 민감하다. 그 대신 환경의 효과가 로그 소득에 각각 더해진다고 가정하므로, 북동부에서 태어난 흑인·혼혈에게만 더해지는 소득 차이 같은 환경끼리의 상호작용(interaction)은 반영하지 못한다. 표 6-2는 회귀의 결과다.</p>
+<p><strong>표 6-2. 브라질의 1인당 가족 소득(로그)을 환경으로 회귀한 결과</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>변수</p></th>
+<th class="head text-right"><p>계수</p></th>
+<th class="head text-right"><p>표준오차</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>상수</p></td>
+<td class="text-right"><p>5.462</p></td>
+<td class="text-right"><p>0.008</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>흑인·혼혈</p></td>
+<td class="text-right"><p>−0.392</p></td>
+<td class="text-right"><p>0.008</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>아버지 직업 농업</p></td>
+<td class="text-right"><p>−0.283</p></td>
+<td class="text-right"><p>0.008</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>아버지 학력 5학년 이상</p></td>
+<td class="text-right"><p>0.477</p></td>
+<td class="text-right"><p>0.016</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>아버지 학력 없음·모름</p></td>
+<td class="text-right"><p>−0.244</p></td>
+<td class="text-right"><p>0.009</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>어머니 학력 5학년 이상</p></td>
+<td class="text-right"><p>0.508</p></td>
+<td class="text-right"><p>0.016</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>어머니 학력 없음·모름</p></td>
+<td class="text-right"><p>−0.294</p></td>
+<td class="text-right"><p>0.009</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>출생 지역 북동·북부</p></td>
+<td class="text-right"><p>−0.306</p></td>
+<td class="text-right"><p>0.009</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>출생 지역 상파울루·연방구</p></td>
+<td class="text-right"><p>0.378</p></td>
+<td class="text-right"><p>0.010</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(R^2\)</span></p></td>
+<td class="text-right"><p>0.307</p></td>
+<td class="text-right"><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 70,135명, 가중 최소제곱. 기준 집단은 백인, 아버지 직업 그 밖, 부모 학력 1~4학년, 남동·남·중서부 출생이다. 표준오차는 표본 설계(층과 군집)를 반영하지 않았다.<br />
+자료: PNAD 1996(6장 실습 코드 9절).</p>
+<p>표 6-2에서 보듯이 모든 계수가 표준오차의 20배를 넘는다. 흑인·혼혈, 아버지 직업 농업, 부모 학력 없음·모름, 북동·북부 출생의 계수는 음수이고, 부모 학력 5학년 이상과 상파울루·연방구 출생의 계수는 양수다.</p>
+<p><strong>기준 집단의 소득.</strong> 상수 5.462는 기준 집단의 로그 소득 예측값으로, 소득으로는 <span class="math notranslate nohighlight">\(e^{5.462}\)</span>, 약 236헤알이다.</p>
+<p><strong>인종과 아버지 직업.</strong> 다른 환경이 같을 때 흑인·혼혈의 1인당 가족 소득은 백인보다 약 32.4% 낮고(<span class="math notranslate nohighlight">\(e^{-0.392}-1\)</span>), 아버지가 농사를 지었으면 약 24.6% 낮다. 인종의 효과는 뒤에서 다시 다룬다(10장).</p>
+<p><strong>부모 학력과 출생 지역.</strong> 아버지 학력이 5학년 이상이면 기준(1~4학년)보다 약 61.1% 높고, 없음·모름이면 약 21.7% 낮다. 양 끝의 차이 0.721은 소득이 약 2.1배 다르다는 뜻이다. 어머니 학력은 각각 66.2%, −25.5%로 아버지 학력보다 조금 크다. 북동·북부에서 태어났으면 약 26.4% 낮고, 상파울루·연방구에서 태어났으면 약 45.9% 높다.</p>
+<p><strong>표준오차와 95% 신뢰구간.</strong> 흑인·혼혈 계수의 95% 신뢰구간은 −0.408~−0.376으로 0을 포함하지 않는다. 다만 같은 군집에 사는 사람들은 소득이 비슷하므로, 표본 설계를 반영하지 않은 이 표준오차는 대개 실제보다 작다. 원 연구는 층과 군집을 반영한 부트스트랩을 사용한다. 그래도 모든 계수가 표준오차의 20배를 넘으므로, 표준오차가 두세 배 커져도 모든 계수가 0과 구별된다.</p>
+<p><strong><span class="math notranslate nohighlight">\(R^2\)</span>.</strong> 다섯 환경은 로그 소득 분산의 30.7%를 설명한다. 파라미터형 몫 <span class="math notranslate nohighlight">\(\text{IOp}_P\)</span>는 0.329로 <span class="math notranslate nohighlight">\(R^2\)</span>보다 조금 크다. 분산의 비율과 MLD의 비율은 소득이 로그정규분포를 따르면 같아진다(12장 7절의 상자). 실제 소득 분포는 로그정규분포와 정확히 같지 않으므로 두 값이 조금 다르다.</p>
+<p>파라미터형 몫 0.329는 비파라미터형 몫 0.318과 거의 같다. 원 연구도 여섯 나라 모두에서 두 몫의 차이가 통계적으로 유의하지 않다고 보고했다. 두 값이 크게 다르면 사람이 적은 유형이 많거나 환경끼리의 상호작용이 클 가능성이 있다.</p>
+<p>원 연구가 보고한 파라미터형 몫은 계산 방법이 이 장과 조금 다르다. 원 연구는 예측값의 분포를 사용하지 않는다. 모든 사람의 환경을 평균으로 바꾸고 잔차는 그대로 둔 분포를 만들어, 그 분포의 MLD가 전체 MLD보다 줄어든 비율을 구한다. 두 계산은 같은 몫을 추정하지만 값이 정확히 같지는 않다. 이 장의 데이터에서 원 연구의 방법으로 계산한 파라미터형 몫은 0.311이고, 원 연구가 보고한 값은 0.322다(실습 코드 9절). 원 연구에서는 여섯 나라 모두에서 파라미터형 몫이 비파라미터형 몫보다 조금 작았고, 이 장의 데이터에서도 0.311은 비파라미터형 몫 0.318보다 작다.</p>
+</section>
+<section id="id11">
+<h2>6. 환경 하나씩 — 환경별 기여<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<section id="id12">
+<h3>환경 하나의 기여<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>파라미터형 방법으로는 환경 하나의 기여를 따로 측정할 수 있다. 환경 <span class="math notranslate nohighlight">\(J\)</span>의 더미 변수만 모든 사람에게 표본 평균으로 바꾸고, 다른 환경과 잔차는 그대로 둔다.</p>
+<div class="math notranslate nohighlight">
+\[\tilde y_i^{J} = \exp\left(\hat\alpha^* + \bar C^{J}\hat\psi_J + C_i^{-J}\hat\psi_{-J} + \hat u_i\right)\]</div>
+<p>여기에서 <span class="math notranslate nohighlight">\(\bar C^{J}\)</span>는 환경 <span class="math notranslate nohighlight">\(J\)</span>의 더미 변수의 평균, <span class="math notranslate nohighlight">\(C_i^{-J}\)</span>는 나머지 환경이다. 이때 불평등이 줄어든 비율 <span class="math notranslate nohighlight">\(1 - \text{MLD}(\tilde y^J)/\text{MLD}(y)\)</span>를 이 장은 환경 <span class="math notranslate nohighlight">\(J\)</span>의 기여라고 부르고, 환경마다 구한 값을 환경별 기여라고 부른다. 원 연구는 이것을 부분 몫(partial share)이라고 부르고, 환경 하나의 부분 효과를 추정하는 계산이라고 설명한다. 그러나 이것은 앞에서 본 부분 효과와 다르다(4장 4절). 4장의 부분 효과는 노력을 그대로 둔 채 모든 환경의 직접 효과를 한꺼번에 없앤 것이다. 환경별 기여는 환경 하나의 효과만 없앤 것이고, 축약식의 계수를 사용하므로 그 효과에는 직접 효과와 간접 효과가 모두 들어 있다.</p>
+<p>브라질에서는 어머니 학력(0.147)과 아버지 학력(0.136)의 기여가 가장 크고, 인종(0.079)과 출생 지역(0.072)이 그다음이며, 아버지 직업(0.042)이 가장 작다.</p>
+</section>
+<section id="id13">
+<h3>기여를 더하면<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<p>다섯 기여를 더하면 0.476으로, 전체 몫 0.329보다 크다. 환경끼리 서로 상관되어 있기 때문이다. 부모 학력이 낮은 사람은 북동부 출신이 많고 흑인·혼혈이 많아서, 어느 하나를 평균으로 바꾸면 그 환경이 다른 환경과 상관되어 있던 부분도 함께 사라진다. 환경별 기여는 “다른 환경을 그대로 두고 이 환경 하나의 차이만 없앨 때 줄어드는 불평등”이다. 전체 몫을 분해한 부분이 아니므로 더해서 전체가 된다고 보아서는 안 된다. 또한 관찰하지 못한 환경이 관찰한 환경과 상관되어 있으면 계수가 편향되므로, 환경 하나의 기여는 전체 몫보다 더 조심해서 해석해야 한다(5장 2절). 원 연구도 환경별 기여는 하한이 아니며, 회귀에서 빠진 환경이 관찰한 환경과 상관되어 있지 않다는 강한 가정이 있어야 의미가 있다고 밝혔다.</p>
+<p>환경끼리 겹치는 부분을 어떻게 나누느냐에 따라 몫이 달라진다는 것은 환경이 둘인 가상의 예로 확인할 수 있다. 환경 A와 B가 함께 소득 불평등의 25%를 설명하고, A만 넣으면 20%, B만 넣으면 15%를 설명한다고 하자. A와 B의 몫은 각각 얼마인가? 표 6-3은 세 가지 답이다.</p>
+<p><strong>표 6-3. 두 환경의 몫을 분해하는 세 방법(가상의 예)</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>분해하는 방법</p></th>
+<th class="head text-right"><p>A의 몫(%)</p></th>
+<th class="head text-right"><p>B의 몫(%)</p></th>
+<th class="head text-right"><p>합(%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>혼자: 그 환경만 넣는다</p></td>
+<td class="text-right"><p>20</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>35</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>마지막에 더하기: 다른 환경을 넣은 뒤 더한다</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>5</p></td>
+<td class="text-right"><p>15</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>섀플리: 두 길의 평균</p></td>
+<td class="text-right"><p>15</p></td>
+<td class="text-right"><p>10</p></td>
+<td class="text-right"><p>25</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>“혼자”는 두 환경이 겹치는 부분 10을 양쪽에 모두 넣어 합이 전체보다 크다. “마지막에 더하기”는 겹치는 부분을 어느 쪽에도 넣지 않아 합이 전체보다 작다. 이 장의 환경별 기여는 환경 하나만 평균으로 바꾸고 나머지를 그대로 두므로 “마지막에 더하기”에 가깝지만, 하나를 바꾸면 그와 겹친 효과도 함께 사라져 브라질처럼 합이 전체보다 커질 수도 있다.</p>
+</section>
+<section id="id14">
+<h3>섀플리 분해<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<p>겹치는 부분을 나누는 규칙을 하나 정하면 몫을 더해 전체가 되게 할 수 있다. 게임 이론의 섀플리 값(Shapley value)은 여럿이 함께 만든 것을 나눌 때, 들어오는 순서를 모두 바꿔 가며 각자가 더한 양을 평균한 값이다. 환경이 둘이면 순서는 A 먼저와 B 먼저의 둘뿐이므로, 표 6-3처럼 “혼자”와 “마지막에 더하기”의 평균이 된다. 겹치는 부분을 반씩 나누므로 몫을 모두 더하면 정확히 전체가 된다. Shorrocks (2013)는 불평등 분해에 이 방법을 사용하자고 제안했고, 이를 섀플리-쇼록스 분해(Shapley-Shorrocks decomposition)라고 한다. 교육(7장)과 인종·민족·이민(10장)의 원 연구는 이 생각을 회귀를 순서마다 다시 추정하지 않고 전체 회귀의 계수를 고정한 채 적용한다(10장 6절).</p>
+<p>섀플리 분해가 모든 문제를 해결하는 것은 아니다. 겹치는 부분을 반씩 나누는 것도 여러 규칙 가운데 하나다. 예를 들어 부모 학력의 차이가 인종 차별에서 생겼다고 보는 사람은 겹치는 부분을 모두 인종의 몫으로 보아야 한다고 주장할 수 있다.</p>
+</section>
+</section>
+<section id="id15">
+<h2>7. 근로소득과 성별<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>원 연구는 본인의 월 근로소득도 결과 변수로 사용한다. 이때는 일하는 사람만 표본에 남고, 성별을 환경에 더한다. 1인당 가족 소득을 분석할 때는 성별을 넣지 않는다. 1인당 가족 소득은 가구 단위의 값이고, 누가 가구주가 되는지와 결혼해 가구를 이루는지에는 본인의 선택이 들어가므로, 원 연구는 이 분석에서 가구주의 성별을 환경으로 볼 수 없다고 판단한다.</p>
+<p>실습에서 근로소득이 있는 사람은 50,296명이고, 유형은 108개 유형을 성별로 다시 나눈 216개 가운데 213개가 나타난다. 전체 MLD는 0.615, 비파라미터형 몫은 0.343, 파라미터형 몫은 0.342로 1인당 가족 소득보다 조금 크다. 기여는 어머니 학력(0.121)과 아버지 학력(0.111)이 크고, 성별은 0.034로 가장 작다.</p>
+<p>성별의 기여가 작다는 것이 여성의 근로소득이 남성과 비슷하다는 뜻은 아니다. 이 나이대 남성은 거의 모두 일하지만 여성은 일하는 비율이 훨씬 낮고, 일하지 않는 여성은 표본에서 빠진다. 누가 일하느냐에도 기회 불평등이 있다면 그 부분은 측정값에 나타나지 않는다. 원 연구는 일하는 사람만 표본에 남는 표본 선택을 보정하지 않는다. 일하는 사람을 조건으로 한 근로소득의 기회 불평등을 측정하는 것이 목적이기 때문이다. 성별은 본인이 선택하지 않은 환경이지만, 성별에 따른 차이 가운데 어디까지를 기회 불평등으로 볼지는 판단이 필요하다(1장 10절).</p>
+<p>워킹페이퍼판에서 근로소득으로 구한 몫은 브라질(0.35)이 여섯 나라 가운데 가장 컸다. 1인당 가족 소득으로 바꾸면 다른 다섯 나라에서는 몫이 커졌는데, 브라질만 조금 작아졌다. 환경은 근로소득 말고도 재산 소득과 이전 소득 같은 다른 소득, 배우자 선택, 가족 구성(특히 자녀 수)에 영향을 준다. 워킹페이퍼판은 이 세 경로의 기회 불평등이 다른 다섯 나라에서는 근로소득의 기회 불평등을 더 키우고, 브라질에서는 일부 상쇄한다고 해석했다.</p>
+</section>
+<section id="id16">
+<h2>8. 여섯 나라<a class="headerlink" href="#id16" title="Link to this heading">#</a></h2>
+<p>그림 6-2는 원 연구의 1인당 가족 소득 결과로, 가로축에 전체 불평등, 세로축에 기회 불평등의 몫을 놓은 것이다.</p>
+<p><strong>그림 6-2. 중남미 여섯 나라의 전체 불평등과 기회 불평등의 몫(1인당 가족 소득)</strong></p>
+<a class="reference internal image-reference" href="../_images/six-countries.png"><img alt="../_images/six-countries.png" src="../_images/six-countries.png" style="width: 484px;" />
+</a>
+<p>주: 전체 불평등과 몫은 모두 MLD로 측정했다. 몫은 비파라미터형이다.<br />
+자료: Ferreira and Gignoux (2011a)의 표 6.</p>
+<p>그림 6-2에서 보듯이 몫은 콜롬비아 0.252에서 과테말라 0.359까지다. 전체 불평등이 큰 나라에서 몫도 큰 편이지만 순서는 같지 않다. 브라질은 전체 불평등이 가장 크지만 몫은 셋째다. 페루는 전체 불평등이 가장 작은데 몫은 에콰도르와 콜롬비아보다 크다. 워킹페이퍼판의 근로소득에서는 차이가 더 분명해서, 브라질은 전체 불평등이 여섯 나라 가운데 넷째인데 몫은 가장 컸다. 워킹페이퍼판은 이 차이를 근거로, 기회 불평등과 결과 불평등이 같은 것을 다르게 측정한 값이 아니라 분포의 서로 다른 특징을 나타낸다고 해석했다.</p>
+<p>몫은 비율이라서 전체 불평등의 크기를 반영하지 않는다. 절대 크기, 즉 유형 사이 MLD로 보면 브라질 0.227, 과테말라와 파나마 0.213, 에콰도르 0.164, 페루 0.163, 콜롬비아 0.144로, 몫으로는 셋째인 브라질이 가장 크다.</p>
+<p>그림 6-3은 여섯 나라의 환경별 기여다. 모든 나라에서 어머니 학력의 기여가 가장 크고(콜롬비아는 아버지 학력과 거의 같다), 과테말라에서는 0.212에 이른다. 부모 학력 다음으로 큰 환경은 나라마다 다르다. 브라질과 과테말라는 인종, 파나마와 페루는 출생 지역, 에콰도르는 아버지 직업이다. 콜롬비아에서는 인종의 기여가 0이다.</p>
+<p><strong>그림 6-3. 중남미 여섯 나라의 환경별 기여(1인당 가족 소득, MLD)</strong></p>
+<a class="reference internal image-reference" href="../_images/partial-shares.png"><img alt="../_images/partial-shares.png" src="../_images/partial-shares.png" style="width: 700px;" />
+</a>
+<p>주: 콜롬비아와 페루는 아버지 직업이 데이터에 없다. 나라는 비파라미터형 몫의 크기 순으로 놓았다.<br />
+자료: Ferreira and Gignoux (2011a)의 표 9.</p>
+</section>
+<section id="id17">
+<h2>9. 환경을 더할수록<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<p>관찰한 환경으로 측정한 기회 불평등은 하한이다(5장). 원 연구도 측정값이 하한이라고 밝혔다. 그림 6-4는 브라질 데이터로 환경을 하나씩 더하며 파라미터형 몫을 계산한 결과다.</p>
+<p><strong>그림 6-4. 환경을 하나씩 더할 때 브라질의 기회 불평등 몫</strong></p>
+<a class="reference internal image-reference" href="../_images/adding-circumstances.png"><img alt="../_images/adding-circumstances.png" src="../_images/adding-circumstances.png" style="width: 700px;" />
+</a>
+<p>주: 1인당 가족 소득, 파라미터형 몫(MLD). 앞의 환경을 모두 넣은 채로 다음 환경을 더했다.<br />
+자료: PNAD 1996(6장 실습 코드 13절).</p>
+<p>출생 지역만으로는 11.0%이고, 인종을 더하면 15.3%, 아버지 직업을 더하면 18.3%, 아버지 학력을 더하면 29.4%, 어머니 학력까지 더하면 32.9%다. 마지막에 넣은 어머니 학력도 몫을 3.5%포인트 높였다. 환경을 다섯 개 넣은 뒤에도 몫이 계속 커지고 있다는 뜻이다. PNAD에 없는 부모의 재산, 형제의 수, 어릴 때의 건강까지 관찰한다면 몫은 줄지 않고 대개 더 커진다. 그래서 32.9%는 “적어도 이만큼”이라는 뜻이다. 아버지 직업이 데이터에 없는 콜롬비아와 페루는 환경이 하나 적으므로, 몫이 그만큼 작게 측정되었을 수 있다.</p>
+<p>환경 하나를 더할 때 몫이 늘어난 크기를 그 환경의 기여로 해석해서는 안 된다. 뒤의 환경과 겹치는 부분이 먼저 들어간 환경의 몫으로 집계되므로, 그 크기는 넣는 순서에 따라 달라진다. 순서에 따라 달라지지 않는 것은 앞에서 본 환경별 기여다.</p>
+<p>몫이 작게 측정되는 까닭은 하나 더 있다. 한 시점의 소득에 포함된 일시적인 변동과 측정 오차는 유형 안의 차이로 집계된다. 그만큼 전체 불평등이 커지므로 몫은 작아진다. 원 연구는 일시적 변동이 작은 1인당 소비로도 몫을 구한다. 소비 데이터가 있는 다섯 나라 모두에서 소비로 구한 몫이 소득으로 구한 몫보다 컸고, 과테말라는 53%에 이르렀다. 원 연구는 이 결과를 근거로, 한 시점의 소득으로 구한 몫이 평생 소득의 기회 불평등을 과소 추정할 가능성이 있다고 해석했다.</p>
+<p>그렇다고 환경을 계속 잘게 나눌 수는 없다. 범주를 늘리면 유형의 수가 범주 수의 곱으로 늘고, 사람이 적은 유형의 평균은 표본에 따라 크게 달라져 비파라미터형 몫이 실제보다 크게 측정된다(과적합, 5장 7절). 환경을 더 관찰하면 하한이 높아지지만, 사람이 적은 유형이 많아지면 몫이 실제보다 커진다. 환경과 범주를 몇 개로 할지는 이 두 효과를 함께 고려해 정해야 한다.</p>
+</section>
+<section id="id18">
+<h2>10. 나라 비교는 얼마나 믿을 만한가<a class="headerlink" href="#id18" title="Link to this heading">#</a></h2>
+<p>표 6-4는 여러 나라에서 측정한 소득의 기회 불평등 몫을 모은 것이다.</p>
+<p><strong>표 6-4. 여러 나라에서 측정한 소득의 기회 불평등 몫</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>나라</p></th>
+<th class="head text-left"><p>연구</p></th>
+<th class="head text-left"><p>결과와 표본</p></th>
+<th class="head text-left"><p>환경</p></th>
+<th class="head text-left"><p>지수</p></th>
+<th class="head text-left"><p>몫</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>스웨덴</p></td>
+<td class="text-left"><p>Björklund et al. (2012)</p></td>
+<td class="text-left"><p>장기 소득(32~38살 평균), 남성</p></td>
+<td class="text-left"><p>부모 소득, 부모 학력, 가족 유형, 형제 수, 지능지수, 체질량지수(1,152개 유형)</p></td>
+<td class="text-left"><p>지니, MLD</p></td>
+<td class="text-left"><p>지니 28.2%(이 가운데 지능지수 11.7%포인트), MLD 13.1%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>노르웨이</p></td>
+<td class="text-left"><p>Aaberge et al. (2011)</p></td>
+<td class="text-left"><p>장기 소득</p></td>
+<td class="text-left"><p>부모 학력, 큰 가족, 대도시 출생, 출생 코호트</p></td>
+<td class="text-left"><p>지니</p></td>
+<td class="text-left"><p>3분의 1 미만</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>이탈리아</p></td>
+<td class="text-left"><p>Checchi and Peragine (2010)</p></td>
+<td class="text-left"><p>근로소득</p></td>
+<td class="text-left"><p>부모 학력(표본을 권역과 성별로 나눠 계산)</p></td>
+<td class="text-left"><p>MLD</p></td>
+<td class="text-left"><p>약 20%(남녀를 합쳐 계산한 값)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>미국</p></td>
+<td class="text-left"><p>Pistolesi (2009)</p></td>
+<td class="text-left"><p>5년 평균 근로소득</p></td>
+<td class="text-left"><p>나이, 인종, 부모 학력, 출생 지역, 아버지 직업</p></td>
+<td class="text-left"><p>지니</p></td>
+<td class="text-left"><p>약 35%</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>중남미 여섯 나라</p></td>
+<td class="text-left"><p>Ferreira and Gignoux (2011a)</p></td>
+<td class="text-left"><p>1인당 가족 소득</p></td>
+<td class="text-left"><p>인종, 부모 학력, 아버지 직업, 출생 지역</p></td>
+<td class="text-left"><p>MLD</p></td>
+<td class="text-left"><p>23~34%(파라미터형)</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>튀르키예</p></td>
+<td class="text-left"><p>Ferreira et al. (2011)</p></td>
+<td class="text-left"><p>1인당 소비(추정), 결혼한 적 있는 30~49살 여성</p></td>
+<td class="text-left"><p>출생 권역, 출생지(도시·농촌), 부모 학력, 모어, 형제 수(768개 유형)</p></td>
+<td class="text-left"><p>MLD</p></td>
+<td class="text-left"><p>적어도 26%(파라미터형)</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>코트디부아르, 가나</p></td>
+<td class="text-left"><p>Cogneau and Mesplé-Somps (2008)</p></td>
+<td class="text-left"><p>1인당 가구 소비, 20~69살 남성</p></td>
+<td class="text-left"><p>아버지 직업과 학력, 출생 지역</p></td>
+<td class="text-left"><p>지니</p></td>
+<td class="text-left"><p>약 3분의 1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 연구마다 결과, 환경, 지수, 측정 방법이 다르다. 이 표의 숫자를 서로 바로 비교하면 안 된다. 스웨덴의 몫은 출생 연도 1955~1967년 전체의 값이고, 유형마다 잔차의 분산이 다른 데서 생긴 부분(지니로 5.9%포인트)이 들어 있다. 원 연구는 이 부분도 환경 때문에 생긴 것으로 본다. 미국은 직접 불공정 방식으로 측정한 몫을 1968~2001년에 걸쳐 평균한 값이다. 이탈리아는 학술지판(2010)에서 남녀를 합쳐 사후 접근으로 계산한 값(19.5%)이고, 남녀의 소득 차이가 들어 있다. 남녀를 따로 계산하면 북부 3.9~5.1%, 중남부 9.3~10.0%다(3장 5절). 3장은 성별의 차이를 미리 제거한 워킹페이퍼판(2005)을 사용하는데, 그 판에서 근로소득 불평등 가운데 기회 불평등의 몫은 북부가 약 20분의 1, 중남부가 약 10분의 1이다. 코트디부아르(1985~88년)와 가나(1998년)의 몫은 원 연구가 보고한 기회 불평등의 지니 계수를 전체 지니 계수로 나눈 값이다. 가나의 1988년 조사로는 약 22%다. 튀르키예의 몫은 워킹페이퍼판(2010)에서 확인한 파라미터형 값이고, 비파라미터형으로는 32%다.<br />
+자료: 각 행의 연구.</p>
+<p>표의 숫자를 지수가 같은 것끼리 놓으면, MLD로는 스웨덴(13%)이 가장 작고 이탈리아(약 20%)가 그다음이며, 튀르키예(26%)는 중남미 여섯 나라(23~34%)의 범위 안에 있다. 지니로는 스웨덴(28%)이 미국(약 35%)과 아프리카 두 나라(약 3분의 1)보다 작다. 노르웨이 연구는 기회 불평등이 결과 불평등의 3분의 1 미만이라고만 보고해, 스웨덴과 바로 비교하기 어렵다. 부모의 학력과 직업으로 나눈 유형의 소득 분포를 서구 아홉 나라에서 비교한 Lefranc et al. (2008)도 스웨덴을 노르웨이, 서독과 함께 기회 불평등이 가장 작은 집단으로, 이탈리아와 미국을 가장 큰 집단으로 분류했다. 이 연구에서는 소득 불평등이 큰 나라일수록 기회 불평등도 큰 경향이 있었다.</p>
+<p>그러나 이 숫자들은 같은 기준으로 측정한 것이 아니다. 스웨덴 연구는 남성만 분석하고, 여섯 환경으로 사람들을 1,152개 유형으로 나눈다. 이탈리아 연구는 환경이 부모 학력 하나이고, 표의 값에는 남녀의 소득 차이가 함께 들어 있다. 남성만 계산한 이탈리아의 몫은 북부 5.1%, 중남부 10.0%로 스웨덴의 13%보다 작다. 그러나 이탈리아의 환경을 스웨덴만큼 잘게 나눴다면 몫이 더 커졌을 수 있으므로, 이 숫자로 두 나라의 순서를 정할 수는 없다. 결과 변수도 장기 소득, 한 해의 소득, 소비로 연구마다 다르다. 그래서 “MLD로 측정한 몫이 브라질은 33%, 스웨덴은 13%이므로 브라질의 기회 불평등이 스웨덴의 두 배 반이다”라고 말할 수는 없다. 환경, 결과 변수, 불평등 지수가 모두 동일할 때에만 “몇 배”라고 말할 수 있다.</p>
+<p>Brunori et al. (2013)은 39개 나라의 연구를 모은 국제 비교이지만, 나라마다 유형을 나눈 환경이 달라 결과를 바로 비교하기 어렵다. 여러 나라에서 같은 환경 변수를 같은 범주로 조사한 데이터가 있어야 이 문제를 해결할 수 있다.</p>
+</section>
+<section id="id19">
+<h2>11. 다른 분야에서<a class="headerlink" href="#id19" title="Link to this heading">#</a></h2>
+<p>이 장의 두 방법은 소득이 아닌 결과에도 그대로 사용할 수 있다. 어느 분야든 보고할 때 밝혀야 할 것은 같다. 어떤 환경을 몇 개의 범주로 나눴는지, 유형마다 사람이 몇 명인지, 비파라미터형과 파라미터형의 몫이 얼마나 다른지, 그리고 그 몫이 하한이라는 것이다.</p>
+<p>다음 장은 교육이다. Ferreira and Gignoux (2014)는 같은 방법을 PISA의 시험 점수에 적용해, 열다섯 살 학생들의 점수 차이 가운데 가정 배경으로 설명되는 몫을 측정한다. 시험 점수의 척도는 시험마다 정한 것이라, 이 연구는 MLD 대신 분산의 비율(<span class="math notranslate nohighlight">\(R^2\)</span>)을 사용한다.</p>
+</section>
+<section id="id20">
+<h2>직접 해 보기<a class="headerlink" href="#id20" title="Link to this heading">#</a></h2>
+<p>이 장의 실습 코드는 주피터 노트북 파일 <a class="reference download internal" download="" href="../_downloads/eff7c4d20191f479c4a7631567d2942b/python-notebook.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">python-notebook.ipynb</span></code></a>다. 설명 글과 파이썬 코드가 번갈아 들어 있어서, 위에서부터 차례로 실행하며 따라 할 수 있다. 브라질 PNAD 1996으로 다음을 차례로 해 본다.</p>
+<ol class="arabic simple">
+<li><p>브라질 통계청에서 데이터를 받고(약 31MB), 30~49살 가구주와 배우자를 고른다.</p></li>
+<li><p>인종, 아버지 직업, 부모 학력, 출생 지역을 원 연구의 범주로 만들고, 108개 유형으로 묶는다.</p></li>
+<li><p>1인당 가족 소득의 MLD를 구하고, 비파라미터형 몫과 파라미터형 몫을 계산한다.</p></li>
+<li><p>환경마다 기여를 구하고 원 연구의 표와 비교한다.</p></li>
+<li><p>근로소득과 성별로 같은 계산을 다시 한다.</p></li>
+<li><p>원 연구의 여섯 나라 결과를 모으고, 환경을 하나씩 더해 하한의 뜻을 확인한다.</p></li>
+</ol>
+<p>4장 실습을 했다면 데이터를 다시 받지 않아도 된다. 처음부터 끝까지 몇 분 안에 끝난다. 부모 학력의 범주를 여섯 개로 늘려 다시 실행해 보자. 비파라미터형 몫과 파라미터형 몫 가운데 어느 쪽이 더 많이 달라지는지 확인할 수 있다.</p>
+<p>숫자를 바꿔 확인하는 문제는 실습 코드 14절에 있다.</p>
+</section>
+<section id="id21">
+<h2>참고문헌<a class="headerlink" href="#id21" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Aaberge, R., M. Mogstad, and V. Peragine (2011). “Measuring Long-Term Inequality of Opportunity.” <em>Journal of Public Economics</em> 95(3~4), 193~204.</p></li>
+<li><p>Björklund, A., M. Jäntti, and J. E. Roemer (2012). “Equality of Opportunity and the Distribution of Long-Run Income in Sweden.” <em>Social Choice and Welfare</em> 39(2~3), 675~696.</p></li>
+<li><p>Brunori, P., F. H. G. Ferreira, and V. Peragine (2013). “Inequality of Opportunity, Income Inequality and Economic Mobility.” World Bank Policy Research Working Paper 6304.</p></li>
+<li><p>Checchi, D., and V. Peragine (2010). “Inequality of Opportunity in Italy.” <em>Journal of Economic Inequality</em> 8(4), 429~450.</p></li>
+<li><p>Cogneau, D., and S. Mesplé-Somps (2008). “Inequality of Opportunity for Income in Five Countries of Africa.” In <em>Inequality and Opportunity: Papers from the Second ECINEQ Society Meeting</em>, edited by J. Bishop and B. Zheng, 99~128. Emerald Group Publishing.</p></li>
+<li><p>Ferreira, F. H. G., and J. Gignoux (2008). “The Measurement of Inequality of Opportunity: Theory and an Application to Latin America.” World Bank Policy Research Working Paper 4659.</p></li>
+<li><p>Ferreira, F. H. G., and J. Gignoux (2011a). “The Measurement of Inequality of Opportunity: Theory and an Application to Latin America.” <em>Review of Income and Wealth</em> 57(4), 622~657.</p></li>
+<li><p>Ferreira, F. H. G., and J. Gignoux (2014). “The Measurement of Educational Inequality: Achievement and Opportunity.” <em>World Bank Economic Review</em> 28(2), 210~246.</p></li>
+<li><p>Ferreira, F. H. G., J. Gignoux, and M. Aran (2011). “Measuring Inequality of Opportunity with Imperfect Data: The Case of Turkey.” <em>Journal of Economic Inequality</em> 9(4), 651~680.</p></li>
+<li><p>Lefranc, A., N. Pistolesi, and A. Trannoy (2008). “Inequality of Opportunities vs. Inequality of Outcomes: Are Western Societies All Alike?” <em>Review of Income and Wealth</em> 54(4), 513~546.</p></li>
+<li><p>Pistolesi, N. (2009). “Inequality of Opportunity in the Land of Opportunities, 1968~2001.” <em>Journal of Economic Inequality</em> 7, 411~433.</p></li>
+<li><p>Shorrocks, A. F. (2013). “Decomposition Procedures for Distributional Analysis: A Unified Framework Based on the Shapley Value.” <em>Journal of Economic Inequality</em> 11(1), 99~126.</p></li>
+</ul>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./06-income"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../05-lower-bound/python-notebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">실습 — 환경을 하나씩 더하면</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python-notebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">실습 — 소득 불평등 가운데 기회 불평등은 몇 퍼센트인가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 같은 나라, 다른 출발선</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">여섯 나라의 조사</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pnad-1996">브라질 PNAD 1996</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 환경과 유형</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">다섯 가지 환경</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">1인당 가족 소득</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">108개 유형</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">4. 비파라미터형 방법</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">5. 파라미터형 방법</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6. 환경 하나씩 — 환경별 기여</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">환경 하나의 기여</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">기여를 더하면</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">섀플리 분해</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">7. 근로소득과 성별</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">8. 여섯 나라</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">9. 환경을 더할수록</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">10. 나라 비교는 얼마나 믿을 만한가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">11. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

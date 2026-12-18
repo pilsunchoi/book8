@@ -1,0 +1,734 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="11장 성장: 기회 불평등은 성장을 해치는가" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book8/11-growth/index.html" />
+<meta property="og:site_name" content="기회 불평등 측정" />
+<meta property="og:description" content="나라의 생활 수준은 흔히 1인당 국내총생산(GDP)으로 측정하고, 경제 성장은 그 증가율로 측정한다. 불평등을 줄이면 성장이 느려지는가, 빨라지는가? 이것은 경제학에서 오래 논쟁해 온 질문이다. 이 장은 이 질문에 기회 불평등의 개념을 적용한 Marrero and Rodríguez..." />
+<meta name="description" content="나라의 생활 수준은 흔히 1인당 국내총생산(GDP)으로 측정하고, 경제 성장은 그 증가율로 측정한다. 불평등을 줄이면 성장이 느려지는가, 빨라지는가? 이것은 경제학에서 오래 논쟁해 온 질문이다. 이 장은 이 질문에 기회 불평등의 개념을 적용한 Marrero and Rodríguez..." />
+
+    <title>11장 성장: 기회 불평등은 성장을 해치는가 &#8212; 기회 불평등 측정</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6483c133" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '11-growth/index';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="실습 — 기회 불평등은 성장을 해치는가" href="python-notebook.html" />
+    <link rel="prev" title="실습 — 출신이 만드는 기회의 차이" href="../10-ethnicity/python-notebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../00-preface/index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="기회 불평등 측정"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="기회 불평등 측정"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../01-fairness/index.html">1장 어떤 불평등이 불공정한가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../01-fairness/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../02-simulation/index.html">2장 같은 사회, 다른 판단</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../02-simulation/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../03-types/index.html">3장 유형으로 나눠 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../03-types/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../04-regression/index.html">4장 회귀분석으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../04-regression/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../05-lower-bound/index.html">5장 측정값은 하한이다</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../05-lower-bound/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../06-income/index.html">6장 소득: 기회 불평등은 나라마다 얼마나 다른가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../06-income/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../07-education/index.html">7장 교육: 시험 점수는 출신에 얼마나 좌우되는가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../07-education/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../08-policy/index.html">8장 정책: 교육비를 어떻게 나눌 것인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../08-policy/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../09-health/index.html">9장 건강: 생활 습관은 누구의 몫인가</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../09-health/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../10-ethnicity/index.html">10장 인종·민족·이민: 출신이 만드는 기회의 차이</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../10-ethnicity/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="current reference internal" href="#">11장 성장: 기회 불평등은 성장을 해치는가</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../12-conclusion/index.html">12장 맺음: 기회 불평등을 측정한다는 것</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../12-conclusion/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../13-roemer/index.html">13장 John Roemer: 기회 불평등을 측정할 수 있게 한 사람</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../13-roemer/python-notebook.html">실습 코드</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book8" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/11-growth/index.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>11장 성장: 기회 불평등은 성장을 해치는가</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 불평등과 성장, 엇갈린 답</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">시뮬레이션 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 총불평등을 둘로 분해하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 환경을 일부만 사용하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">5. 표본이 작으면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6. 발전을 다르게 측정하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">참고문헌</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>11장 성장: 기회 불평등은 성장을 해치는가<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<p>나라의 생활 수준은 흔히 1인당 국내총생산(GDP)으로 측정하고, 경제 성장은 그 증가율로 측정한다. 불평등을 줄이면 성장이 느려지는가, 빨라지는가? 이것은 경제학에서 오래 논쟁해 온 질문이다.</p>
+<p>이 장은 이 질문에 기회 불평등의 개념을 적용한 Marrero and Rodríguez (2013)를 소개한다. 이 연구는 미국의 주별 데이터로 소득 불평등을 기회 불평등과 나머지로 분해하고, 두 부분이 성장과 반대 방향의 관계에 있다는 결과를 보고했다. 원 연구의 데이터는 이용 조건 때문에 실습에 사용할 수 없으므로, 실습은 원 연구의 구조를 본뜬 시뮬레이션 데이터를 사용한다. 이 시뮬레이션은 원 연구와 같은 결과가 나오도록 만든 것이므로 원 연구의 결과를 다시 확인해 주지 않는다. 이 장은 시뮬레이션을 측정 오차와 표본 크기가 회귀 계수를 어떻게 바꾸는지 확인하는 데 사용한다. 끝에서는 기회의 평등으로 발전 자체를 측정하자는 제안도 짧게 소개한다.</p>
+<section id="id2">
+<h2>1. 불평등과 성장, 엇갈린 답<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>경제학의 실증 연구는 소득 불평등과 성장의 관계에 서로 다른 답을 내 왔다. 불평등이 성장을 높인다는 연구도, 낮춘다는 연구도, 관계가 없다는 연구도 있다. 세계은행의 『세계개발보고서 2006』(World Bank, 2005)도 나라 사이의 통계에서 그 관계가 분명하지 않다고 인정하면서, 형평이 장기적인 성장을 돕는다고 주장했다(1장 7절의 상자). 수익을 낼 수 있는 사업 구상이 있는 사람이 담보가 없어 돈을 빌리지 못하면 그 투자가 이루어지지 않아 사회 전체의 생산이 줄고, 권력이 크게 불평등하면 성장을 저해하는 제도가 생긴다는 것이다.</p>
+<p>Marrero and Rodríguez (2013)는 연구 결과가 서로 다른 이유가 불평등을 원천에 따라 분해하지 않고 하나의 값으로 측정하는 데 있다고 보았다. 노력의 차이에서 온 불평등, 즉 노력 불평등(IE)은 더 노력한 만큼 더 벌 수 있다는 유인이 되어 사람들이 교육과 일에 더 투자하게 하므로 성장을 높일 수 있다. 하지만 기회 불평등(IO)이 크면 재능보다 출신 배경에 따라 누가 교육을 받고 인적 자본을 쌓을지가 정해지므로 성장을 낮출 수 있다. IO와 IE는 원 연구가 사용하는 약자이고, 이 장도 그대로 사용한다. 두 효과가 반대 방향이라면, 둘을 더한 총불평등으로 회귀했을 때 두 효과가 상쇄되어 계수가 0에 가깝게 추정될 수 있다.</p>
+</section>
+<section id="id3">
+<h2>2. 원 연구와 데이터<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<div class="book-box box-study admonition">
+<p class="admonition-title">Marrero and Rodríguez (2013)의 기회 불평등과 성장</p>
+<ul class="simple">
+<li><p>데이터: 미국 PSID(Panel Study of Income Dynamics)의 18~65살 가구주. 26개 주, 1970년·1980년·1990년. 관측은 주와 연도의 조합 78개다.</p></li>
+<li><p>유형: 인종(백인, 그 밖) × 아버지 학력(4개 범주)의 8개.</p></li>
+<li><p>방법: 주마다 소득 불평등을 평균로그편차(MLD)로 측정한다(3장 1절). 이 MLD를 유형 평균으로 만든 분포의 MLD인 기회 불평등(IO)과 나머지인 노력 불평등(IE)으로 분해한다. IO는 3장의 사전 접근으로 구한 기회 불평등과 같다. 그런 다음 이후 10년 동안의 주의 1인당 실질 소득 증가율을 IO와 IE에 회귀한다. 기본 추정 방법은 패널 데이터에 사용하는 시스템 GMM(system GMM)이고, 최소제곱 회귀로도 확인한다.</p></li>
+<li><p>핵심 결과: IO와 IE로 분해해 함께 넣으면 IO의 계수는 음, IE의 계수는 양으로 유의하다. 총불평등만 넣으면 계수가 양이지만 관계가 약하다.</p></li>
+<li><p>워킹페이퍼판(2010): 25~50살 남성 가구주, 23개 주, 1980년과 1990년(관측 46개). 최소제곱 회귀로 추정했고, 총불평등만 넣으면 유의하지 않다. 이 장의 시뮬레이션과 표 11-1은 이 판을 따른다.</p></li>
+</ul>
+</div>
+<p>원 연구에는 두 판이 있다. 워킹페이퍼판인 Marrero and Rodríguez (2010)는 23개 주의 1980년과 1990년 관측 46개를 한데 모아 최소제곱 회귀로 추정했다. 학술지판(2013)은 주를 26개로, 시점을 1970년까지 넓히고 표본도 18~65살 가구주로 넓혔으며, 시스템 GMM을 기본 추정 방법으로 삼았다. IO의 계수가 음이고 IE의 계수가 양이라는 결론은 두 판에서 같지만, 계수의 크기는 다르다. 학술지판의 기본 추정에서 IE의 계수는 60.7, IO의 계수는 −80.4이고, 최소제곱 회귀로는 93.8과 −107.9다(학술지판의 표 2와 표 4, 통제 변수를 모두 넣은 모형). 학술지판은 유의성을 단측 검정으로 표시했고, 그 기준으로 네 계수 모두 5% 수준에서 유의하다.</p>
+<p>이 장의 시뮬레이션과 표 11-1은 워킹페이퍼판을 따른다. 최소제곱 회귀는 이 책에서 배운 방법으로 따라 할 수 있지만 시스템 GMM은 이 책의 범위를 넘고, 뒤에서 볼 인종만 또는 아버지 학력만으로 측정한 IO의 결과는 워킹페이퍼판에만 있기 때문이다. 아래에서 원 연구의 숫자는 따로 밝히지 않으면 워킹페이퍼판의 것이다.</p>
+<section id="id4">
+<h3>시뮬레이션 데이터<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>PSID는 미시간 대학의 사이트에 가입하면 누구나 받을 수 있지만, 이용 약관이 AI 프로그램과 대형 언어 모델을 PSID 데이터와 함께 사용하는 것을 금한다. 그래서 이 장의 실습은 원 연구의 구조를 본뜬 시뮬레이션 데이터를 사용한다.</p>
+<p>이 장은 워킹페이퍼판의 구조대로 미국 23개 주의 1980년과 1990년 데이터를 다음과 같이 만들었다. 먼저 주마다 흑인 비중, 흑인의 소득 불이익(백인과의 로그 소득 차이), 아버지 학력에 따른 소득 차이, 유형 안에서 소득이 흩어진 정도를 정해 IO와 IE의 참값을 계산했다. 그런 다음 IE 참값의 40배를 더하고 IO 참값의 300배를 빼는 식으로 성장률(10년 동안의 증가율, %)을 만들었다. 즉 다른 조건이 같으면 성장률은 IE가 0.01 늘 때 0.4%포인트 높아지고, IO가 0.01 늘 때 3%포인트 낮아진다. 원 연구의 계수 크기로 만들면 관측 46개로는 추정한 계수가 0과 구별되지 않으므로, 효과를 원 연구보다 크게 정했다. 마지막으로 주마다 표본을 뽑아 IO와 IE를 측정했다. 참값을 알므로, 표본에서 측정한 값이 참값과 얼마나 다른지, 그 차이가 회귀 계수를 어떻게 바꾸는지 확인할 수 있다.</p>
+</section>
+</section>
+<section id="id5">
+<h2>3. 총불평등을 둘로 분해하면<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>원 연구는 PSID에서 주마다 총불평등과 IO를 측정한다. 미국 전체로 보면 1980년 총불평등은 0.253, IO는 0.011로 총불평등의 4.4%이고, 1990년에는 0.327과 0.024로 7.3%다. 학술지판은 표본이 다르고 소득에서 경력의 효과를 제거했으며, 총불평등은 0.106과 0.175, IO의 비율은 4.4%와 5.7%다. 그런 다음 이후 10년의 성장률을 먼저 총불평등만으로 회귀하고, 다음으로 두 가지 식으로 회귀한다. 식 번호는 원 연구의 것이고, 물결표(~) 왼쪽이 종속 변수, 오른쪽이 설명 변수다.</p>
+<ul class="simple">
+<li><p>식(6): 성장률 ~ 총불평등 + IO</p></li>
+<li><p>식(8): 성장률 ~ IE + IO</p></li>
+</ul>
+<p>총불평등은 IE와 IO의 합이므로 두 식의 예측값과 <span class="math notranslate nohighlight">\(R^2\)</span>은 같고, 계수의 뜻만 다르다. 총불평등을 <span class="math notranslate nohighlight">\(\text{Total}\)</span>, 그 계수를 <span class="math notranslate nohighlight">\(b_{\text{Total}}\)</span>, IO의 계수를 <span class="math notranslate nohighlight">\(b_{\text{IO}}\)</span>라고 하면, 식(6)의 설명 변수 부분은 다음과 같이 바꿔 쓸 수 있다.</p>
+<div class="math notranslate nohighlight">
+\[b_{\text{Total}}\,\text{Total} + b_{\text{IO}}\,\text{IO} = b_{\text{Total}}\,(\text{IE} + \text{IO}) + b_{\text{IO}}\,\text{IO} = b_{\text{Total}}\,\text{IE} + (b_{\text{Total}} + b_{\text{IO}})\,\text{IO}\]</div>
+<p>식(6)의 총불평등 계수는 식(8)의 IE 계수와 같고, 식(8)의 IO 계수는 식(6)의 두 계수를 더한 것이다. 따라서 식(6)의 IO 계수는 총불평등을 고정한 채 그 일부가 IE에서 IO로 바뀔 때 성장률이 달라지는 정도이고, 식(8)의 IO 계수는 IE를 고정한 채 IO가 늘 때 성장률이 달라지는 정도다. 표 11-1은 원 연구의 계수와 시뮬레이션의 계수를 비교한 것이다. 원 연구 열은 통제 변수를 모두 넣은 추정이고, 시뮬레이션 열은 통제 변수 세 가지만 넣었다. 아래 네 행(인종만, 아버지 학력만)은 뒤에서 다룬다.</p>
+<p><strong>표 11-1. 기회 불평등과 성장: 원 연구와 시뮬레이션</strong></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>모형</p></th>
+<th class="head text-left"><p>변수</p></th>
+<th class="head text-right"><p>계수: 원 연구(워킹페이퍼판)</p></th>
+<th class="head text-right"><p>계수: 시뮬레이션</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>총불평등만</p></td>
+<td class="text-left"><p>총불평등</p></td>
+<td class="text-right"><p>2.79</p></td>
+<td class="text-right"><p>8.4</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>식(6)</p></td>
+<td class="text-left"><p>총불평등</p></td>
+<td class="text-right"><p>10.80***</p></td>
+<td class="text-right"><p>29.0***</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>식(6)</p></td>
+<td class="text-left"><p>IO</p></td>
+<td class="text-right"><p>−26.32***</p></td>
+<td class="text-right"><p>−277.3***</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>식(8)</p></td>
+<td class="text-left"><p>IE</p></td>
+<td class="text-right"><p>10.80***</p></td>
+<td class="text-right"><p>29.0***</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>식(8)</p></td>
+<td class="text-left"><p>IO</p></td>
+<td class="text-right"><p>−15.53***</p></td>
+<td class="text-right"><p>−248.3***</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>인종만</p></td>
+<td class="text-left"><p>IE</p></td>
+<td class="text-right"><p>9.32***</p></td>
+<td class="text-right"><p>21.0**</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>인종만</p></td>
+<td class="text-left"><p>IO</p></td>
+<td class="text-right"><p>−39.13**</p></td>
+<td class="text-right"><p>−278.7***</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>아버지 학력만</p></td>
+<td class="text-left"><p>IE</p></td>
+<td class="text-right"><p>5.54</p></td>
+<td class="text-right"><p>16.3</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>아버지 학력만</p></td>
+<td class="text-left"><p>IO</p></td>
+<td class="text-right"><p>−12.98</p></td>
+<td class="text-right"><p>−202.0*</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 종속 변수는 그다음 10년 동안 주의 1인당 실질 소득 증가율이다. 별표는 유의수준이다(*** 1%, ** 5%, * 10%). 원 연구의 값은 통제 변수를 모두 넣은 열(2)이다. 원 연구는 처음의 1인당 소득, 1980년대, 지역, 학력 구성, 산업 구성, 농가 비율, 고용 증가를 통제했고 표준오차는 White의 방법으로 구했다. 시뮬레이션은 앞의 세 가지만 통제하고 표준오차를 주 단위로 묶어 구했다.<br />
+자료: 원 연구는 Marrero and Rodríguez (2010)의 표 3, 표 4, 표 7. 실습은 시뮬레이션 데이터(11장 실습 코드 6절).</p>
+<p>표 11-1에서 보듯이 총불평등만 넣으면 원 연구와 시뮬레이션 모두 계수가 유의하지 않다. 이 결과만 보면 “불평등은 성장과 관계가 없으므로 분배 정책은 성장에 영향을 주지 않는다”고 결론 내리기 쉽지만, 원 연구는 그것이 잘못이라고 적었다. 총불평등을 IE와 IO로 분해하면 IE의 계수는 양, IO의 계수는 음이고, 둘 다 1% 수준에서 유의하다. 원 연구는 이 결과를 두 효과가 총불평등 안에서 상쇄되었다는 뜻으로 해석했다. 학술지판에서는 총불평등만 넣은 계수가 통제 변수를 적게 넣은 모형에서 18.5로 유의하지 않고, 모두 넣은 모형에서 24.2로 유의하다. 학술지판은 이 관계를 양이지만 약하다고 적었다. 원 연구의 숫자도 앞의 관계를 만족한다. 식(6)의 두 계수를 더하면 <span class="math notranslate nohighlight">\(10.7953 + (-26.3222) = -15.5269\)</span>로 식(8)의 IO 계수가 된다(표에는 반올림해 적었다). 이 장은 시뮬레이션의 효과를 원 연구보다 크게 정했으므로, 두 열은 부호와 유의성만 비교한다.</p>
+<p>시뮬레이션에서는 참값으로도 회귀할 수 있다. 참값의 IE와 IO로 회귀하면 IE의 계수는 30.0(표준오차 5.8), IO의 계수는 −320.4(표준오차 25.4)로, 성장률을 만들 때 정한 40과 −300에서 표준오차의 두 배 이내에 있다. 하지만 표본에서 측정한 IO로 회귀하면 IO의 계수는 −248.3으로, 절댓값이 줄어 0 쪽으로 치우친다. 측정한 IO에는 어느 사람들이 표본에 뽑혔는지에 따라 달라지는 측정 오차가 들어 있기 때문이다. 설명 변수에 측정 오차가 있으면 그 계수의 추정값이 0 쪽으로 치우치는데, 이것을 희석 편향(attenuation bias)이라고 한다.</p>
+</section>
+<section id="id6">
+<h2>4. 환경을 일부만 사용하면<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>IO는 연구자가 관찰한 환경만으로 측정한다. 관찰하지 못한 환경 때문에 생긴 불평등은 IE에 포함되므로, 측정한 IO는 모든 환경을 관찰했을 때의 IO의 하한이다(5장). 워킹페이퍼판은 인종만(유형 2개), 또는 아버지 학력만(유형 4개)으로 IO를 다시 측정해 같은 회귀를 추정한다. 이 분석은 학술지판에는 없다.</p>
+<p>결과는 표 11-1의 아래 네 행에 있다. 원 연구에서 인종만 사용한 IO의 계수는 여전히 음이고(−39.13, 5% 수준에서 유의), 아버지 학력만 사용하면 IO와 IE의 계수가 모두 유의하지 않다. 원 연구는 이것을 IO가 성장을 낮추는 효과를 설명하는 데 인종이 아버지 학력보다 중요하다는 뜻으로 해석했다. 시뮬레이션에서도 인종만 사용한 IO의 계수는 1% 수준에서 유의하다. 하지만 아버지 학력만 사용한 IO의 계수는 표준오차가 인종만 사용한 경우의 두 배로 커져 10% 수준에서만 유의하고, IE의 계수도 유의하지 않게 된다. 표본을 40번 다시 뽑으면 인종만 사용한 IO의 계수는 40번 모두 1% 수준에서 유의하고, 아버지 학력만 사용한 IO의 계수는 7번만 10% 수준에서 유의하다(실습 코드 5절).</p>
+<p>시뮬레이션에서 이런 결과가 나온 이유는 데이터를 만든 방법에 있다. 이 장은 흑인의 소득 불이익을 주마다 크게 다르게(특히 남부에서 크게), 아버지 학력에 따른 소득 차이를 주마다 비슷하게 만들었다. 그래서 주 사이 IO 차이의 대부분이 인종에서 생긴다. 인종만으로 측정한 IO는 참값(유형 8개의 IO)과의 상관계수가 0.94이고, 아버지 학력만으로 측정한 IO는 0.21로 낮다. 아버지 학력만 사용하면 인종 때문에 생긴 불평등이 IE에 포함된다. 그러면 IE에 성장을 낮추는 부분이 포함되므로 IE의 계수도 유의하지 않게 된다.</p>
+<p>따라서 원 연구의 이 결과만으로는 인종에 따른 불평등이 아버지 학력에 따른 불평등보다 성장을 더 많이 낮춘다고 말할 수 없다. 그 데이터에서 주 사이의 IO 차이를 인종이 더 많이 만들었기 때문일 수도 있다. 어떤 환경에 따른 소득 차이가 주마다 거의 같으면, 그 환경으로 측정한 IO도 주마다 거의 같아 성장률의 차이를 설명할 수 없다. 다만 시뮬레이션으로는 이런 가능성이 있다는 것만 확인할 수 있고, 원 연구의 데이터가 실제로 그러했는지는 알 수 없다.</p>
+</section>
+<section id="id7">
+<h2>5. 표본이 작으면<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p>원 연구의 주별 표본은 1980년에 53~288명, 1990년에 67~332명이다(표본을 넓힌 학술지판에서는 74~438명과 72~434명이다). 지금까지 이 장은 주마다 원 연구 1980년 관측 수의 열 배를 표본으로 뽑았다(1990년은 그 0.9배). 그림 11-1은 열 배의 표본(왼쪽)과 원 연구와 비슷한 크기로 다시 뽑은 표본(오른쪽)에서 측정한 IO를 참값과 비교한 것이다.</p>
+<p><strong>그림 11-1. 표본 크기와 측정한 기회 불평등</strong></p>
+<a class="reference internal image-reference" href="../_images/io-sample-size.png"><img alt="../_images/io-sample-size.png" src="../_images/io-sample-size.png" style="width: 700px;" />
+</a>
+<p>주: 점 하나는 주와 연도의 조합 하나(46개)이고, 점의 크기는 표본 크기에 비례한다. 점선은 측정값이 참값과 같은 선이다. IO는 유형 8개(인종 × 아버지 학력)로 측정했다. 참값의 평균은 0.025다.<br />
+자료: 시뮬레이션 데이터(11장 실습 코드 5절).</p>
+<p>그림 11-1에서 보듯이 표본이 작으면 측정한 IO가 참값보다 크게 나온다. 오른쪽 패널에서는 점이 점선보다 위쪽에 몰리고, 측정값의 평균이 0.038로 참값의 평균 0.025보다 50% 넘게 크다. 유형이 8개이고 주의 표본이 수십 명이면 어떤 유형에는 몇 명밖에 없고, 그 몇 명의 평균은 표본에 따라 크게 달라진다. 유형 평균의 이런 표본 오차는 유형 평균들 사이의 차이를 키우므로, 유형 평균으로 계산한 IO는 평균적으로 참값보다 크다. 앞에서 본 작은 유형의 문제다(5장 7절, 6장 9절). 참값과의 상관계수도 열 배 표본의 0.95에서 0.63으로 낮아진다.</p>
+<p>그 결과 회귀의 IO 계수는 0 쪽으로 더 많이 치우친다. 원 연구 크기의 표본으로 식(8)을 추정하면 IE의 계수는 22.1로 1% 수준에서 유의하지만, IO의 계수는 −49.5로 절댓값이 줄고 10% 수준에서도 유의하지 않다. 이것은 표본을 한 번 뽑은 결과다. 원 연구 크기의 표본을 40번 다시 뽑으면 IO의 계수가 10% 수준에서 유의한 것은 21번이고, 계수의 평균은 −44.3이다. 표본이 열 배일 때는 40번 모두 1% 수준에서 유의하고 계수의 평균은 −228.8이다(실습 코드 5절). 즉 표본이 원 연구만큼 작으면, IO가 성장률을 낮추도록 데이터를 만들었는데도 표본의 절반쯤에서는 그 효과가 유의하게 나타나지 않는다. 원 연구도 표본이 작은 것을 염려해, 1990년 관측이 적은 주부터 차례로 빼며 결과가 유지되는지 확인했다. 원 연구는 주를 10개까지 줄여도 IE의 계수는 양, IO의 계수는 음으로 유의했다고 보고했다(워킹페이퍼판의 표 8). 학술지판은 주마다 관측이 50명 이상이어야 한다는 기준을 20명, 30명, 70명, 100명으로 바꿔 확인했다. 계수의 부호는 모두 같았지만, 100명 기준(13개 주)에서 통제 변수를 적게 넣은 모형은 두 계수 모두 유의하지 않았다(학술지판의 표 5).</p>
+<p>이 장은 IO가 성장을 낮추고 IE가 높이도록 시뮬레이션 데이터를 만들었다. 그러므로 시뮬레이션에서 원 연구와 같은 결과가 나온 것은 원 연구가 옳다는 증거가 아니다. 그 대신 시뮬레이션으로 원 연구의 결과를 해석할 때 주의할 점 두 가지를 확인할 수 있다. 첫째, 표본이 작으면 측정한 IO가 참값보다 커지고, IO의 계수가 0 쪽으로 치우친다. 둘째, 성장을 낮추는 관찰하지 못한 환경 때문에 생긴 불평등이 IE에 포함되어 있다면, IE의 계수는 노력 불평등의 효과보다 작게 추정되었을 수 있다. 두 가지 모두 이 장이 정한 가정 아래에서 확인한 것이므로, 원 연구의 데이터에서 편향이 얼마나 큰지는 시뮬레이션으로 알 수 없다.</p>
+<p>한편 Ferreira et al. (2018)은 같은 물음을 각각 42개 나라에서 모은 소득·지출 조사 117개와 인구보건조사 134개로 분석했는데, 두 데이터 어디에서도 기회 불평등과 성장 사이에 뚜렷한 관계가 나타나지 않아, 나라별 데이터는 기회 불평등이 성장을 낮춘다는 가설을 뒷받침하지 않는다고 보고했다. 다만 이 연구도 나라마다 관찰한 환경이 적어 기회 불평등이 실제보다 작게 측정되었으므로, 이 결과를 가설에 대한 믿을 만한 검정이 아니라 탐색으로 보아야 한다고 밝혔다.</p>
+</section>
+<section id="id8">
+<h2>6. 발전을 다르게 측정하기<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>지금까지는 기회 불평등을 성장을 설명하는 변수로 다루었다. 이와 달리 기회의 평등을 발전을 평가하는 기준으로 삼자는 제안도 있다.</p>
+<p>Roemer (2014)는 발전의 척도가 어떤 정의관을 선택하느냐에서 나온다고 본다. 1인당 GDP는 소득을 효용으로 보고 사람들의 효용의 평균을 사회 후생으로 보는 공리주의에서 나온 척도이고, 기회의 평등이 그보다 나은 정의관이라는 것이다. 그래서 Roemer는 경제 발전을 기회를 평등하게 하는 과정으로 보고, 발전을 두 값으로 측정하자고 제안한다. 첫째 값은 발전의 수준으로, 가장 불리한 유형(평균 소득이 가장 낮은 유형)의 평균 소득이다. 둘째 값은 기회가 평등한 정도로, 총불평등 가운데 유형 안의 차이, 즉 노력의 차이에서 온 몫이다. 앞에서 본 IE가 총불평등에서 차지하는 비율이다. Roemer는 불평등 지수로 변동계수의 제곱을 사용하고, 관찰하지 못한 환경의 영향도 노력의 몫에 포함되므로 둘째 값은 노력의 몫의 상한으로 보아야 한다고 덧붙인다. 예를 들어 A나라는 전체 평균 소득이 100, 가장 불리한 유형의 평균 소득이 40이고, B나라는 각각 90과 54라고 하자. 1인당 소득은 A나라가 높지만, 첫째 값은 B나라가 높다(54 대 40). 둘째 값도 B나라가 크다면 B나라는 두 값이 모두 크므로 더 발전했다고 말할 수 있다. 하지만 둘째 값은 A나라가 크다면 두 나라의 순서는 정할 수 없다. Roemer (2014)는 유럽 22개 나라의 남성 노동자를 부모 가운데 학력이 높은 쪽의 학력에 따라 세 유형으로 나누어 두 값을 구했는데, 두 값이 모두 다른 모든 나라보다 큰 나라는 없었다.</p>
+<p>세계은행은 중남미와 카리브 나라들의 기회 불평등을 측정하면서 인간 기회 지수(Human Opportunity Index)를 내놓았다(Paes de Barros et al., 2009). 이 지수는 초등학교 6학년까지 다니기, 깨끗한 물, 전기 같은 아이들의 기본적인 기회를 누리는 아이의 비율을 구한 다음, 그 기회를 누릴 확률이 환경에 따라 다른 정도만큼 비율을 낮춰 숫자 하나로 나타낸다. 예를 들어 6학년까지 다니는 아이가 80%이고, 환경에 따른 차이의 정도(아이마다 환경으로 추정한 확률이 평균에서 벗어난 정도를 0과 1 사이로 나타낸 값)가 0.1이면 지수는 80% × (1 − 0.1) = 72%다. Roemer (2014)는 아이들에게는 노력의 책임을 물을 수 없으므로 아이들 사이의 차이를 모두 환경의 몫으로 보아야 한다고 본다.</p>
+<p>두 제안은 모두 평균만으로는 알 수 없는, 환경에 따른 차이를 발전의 측정에 넣는다. 다만 수준과 평등에 가중치를 얼마씩 줄지는 데이터로 정할 수 없다. Roemer의 두 값은 수준과 평등을 따로 나타내고, 인간 기회 지수는 둘을 숫자 하나로 합쳐 비교하기 쉬운 대신 정보를 일부 잃는다(Roemer, 2014). 앞에서 본 『세계개발보고서 2006』도 사회가 추구할 목표로 평균의 극대화, 불리한 집단의 극대화, 완전한 평등을 함께 제시했을 뿐 어느 하나를 권하지 않았다.</p>
+</section>
+<section id="id9">
+<h2>7. 다른 분야에서<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>Marrero and Rodríguez (2013)의 방법은 소득에 한정되지 않는다. 지역마다 교육 성취의 기회 불평등을 측정하고, 그것이 그 지역의 이후 성장이나 고용과 어떤 관계인지 분석할 수 있다. 또한 인간 기회 지수는 기회를 누렸는지(예, 아니요)를 결과로 사용하므로, 특수교육에서 필요한 지원 서비스를 받는지 같은 결과에 그대로 적용할 수 있다. 다만 다문화 가정 학생처럼 수가 적은 집단을 유형으로 사용하면 작은 유형의 문제가 그대로 생긴다. 특수교육과 다문화에 대한 이 말은 이 책의 판단이고, Roemer의 틀로 두 분야를 다룬 대표 연구는 아직 찾지 못했다. 작은 표본에서 측정한 IO가 참값보다 커지는 문제와, 관찰하지 못한 환경 때문에 측정한 IO가 하한이 되는 문제는 어느 분야에서나 생긴다.</p>
+<p>다음 장은 이 책을 맺으며, 기회 불평등을 측정한 숫자로 무엇을 할 수 있고 무엇을 할 수 없는지 정리한다.</p>
+</section>
+<section id="id10">
+<h2>직접 해 보기<a class="headerlink" href="#id10" title="Link to this heading">#</a></h2>
+<p>이 장의 실습 코드는 주피터 노트북 파일 <a class="reference download internal" download="" href="../_downloads/efe9534d6f9caa7a742378991f0db292/python-notebook.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">python-notebook.ipynb</span></code></a>다. 설명 글과 파이썬 코드가 번갈아 들어 있어서, 위에서부터 차례로 실행하며 따라 할 수 있다. 원 연구의 구조를 본뜬 시뮬레이션 데이터로 다음을 차례로 해 본다.</p>
+<ol class="arabic simple">
+<li><p>미국 23개 주의 1980년과 1990년 데이터를 만들고, 주마다 IO와 IE를 측정한다.</p></li>
+<li><p>총불평등만 넣은 회귀와 IO를 따로 넣은 회귀를 비교한다.</p></li>
+<li><p>인종만, 아버지 학력만으로 IO를 측정해 다시 회귀한다.</p></li>
+<li><p>표본을 원 연구와 비슷한 크기로 줄여 IO가 어떻게 달라지는지 확인하고, 표본을 40번 다시 뽑아 IO의 계수가 유의한 횟수를 센다.</p></li>
+<li><p>원 연구의 계수와 비교한다.</p></li>
+</ol>
+<p>이 실습은 데이터를 직접 만들므로 데이터를 받을 필요가 없다. 원 연구의 PSID를 직접 분석해 보고 싶다면 미시간 대학의 PSID 사이트에 가입해 받을 수 있다. 다만 앞에서 말한 이용 약관 때문에 AI의 도움 없이 직접 분석해야 한다. 숫자를 바꿔 확인하는 문제는 실습 코드 7절에 있다.</p>
+</section>
+<section id="id11">
+<h2>참고문헌<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Ferreira, F. H. G., C. Lakner, M. A. Lugo, and B. Özler (2018). “Inequality of Opportunity and Economic Growth: How Much Can Cross-Country Regressions Really Tell Us?” <em>Review of Income and Wealth</em> 64(4), 800~827.</p></li>
+<li><p>Marrero, G. A., and J. G. Rodríguez (2010). “Inequality of Opportunity and Growth.” ECINEQ Working Paper 2010-154.</p></li>
+<li><p>Marrero, G. A., and J. G. Rodríguez (2013). “Inequality of Opportunity and Growth.” <em>Journal of Development Economics</em> 104, 107~122.</p></li>
+<li><p>Paes de Barros, R., F. H. G. Ferreira, J. R. Molinas Vega, and J. Saavedra Chanduvi (2009). <em>Measuring Inequality of Opportunities in Latin America and the Caribbean</em>. Washington, DC: World Bank.</p></li>
+<li><p>Roemer, J. E. (2014). “Economic Development as Opportunity Equalization.” <em>World Bank Economic Review</em> 28(2), 189~209.</p></li>
+<li><p>World Bank (2005). <em>World Development Report 2006: Equity and Development</em>. Washington, DC: World Bank and Oxford University Press.</p></li>
+</ul>
+</section>
+<div class="toctree-wrapper compound">
+</div>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./11-growth"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="../10-ethnicity/python-notebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">실습 — 출신이 만드는 기회의 차이</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="python-notebook.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">실습 — 기회 불평등은 성장을 해치는가</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 불평등과 성장, 엇갈린 답</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 원 연구와 데이터</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">시뮬레이션 데이터</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">3. 총불평등을 둘로 분해하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">4. 환경을 일부만 사용하면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">5. 표본이 작으면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">6. 발전을 다르게 측정하기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">7. 다른 분야에서</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">직접 해 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">참고문헌</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선</p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
