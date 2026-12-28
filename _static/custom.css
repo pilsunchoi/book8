@@ -1,0 +1,98 @@
+/* 책·보고서·영상을 한 디자인으로 — 글꼴 Pretendard, 바탕 #fcfaf7 (book6과 같은 색) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+html { --pst-font-family-base: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+       --pst-font-family-heading: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; }
+html[data-theme="light"] { --pst-color-background: #fcfaf7; }
+/* 기준 크기 16 → 17px (저자 2026-10-12): Pretendard 한글은 같은 px에서 맑은 고딕보다 작게 그려진다.
+   테마가 rem 단위라 본문·제목·목록이 함께 비례해 커진다 */
+html { font-size: 17px; }
+body { word-break: keep-all; line-height: 1.75; }
+
+/* 위쪽 머리줄의 검색창은 사이드바 검색과 겹친다 (book4에서도 두 개였다) */
+.bd-header .search-button-field, .bd-header .search-button { display: none !important; }
+@media (min-width: 960px) { .bd-header { display: none !important; } }   /* 검색을 숨기면 빈 띠만 남는다 */
+
+/* 보고서 박스 (plan.md 보고서 삽입 규칙)
+   docutils container에는 bootstrap의 .container가 같이 붙어 여백·폭이 덮이므로 div.report-box.container로 명시 */
+div.report-box.container {
+  max-width: none; background: #f6f5f1; border: 1px solid #e4e2dc; border-radius: 14px;
+  padding: 1.6rem 1.9rem 1.2rem !important; margin: 1.6rem 0;
+  box-shadow: 0 6px 22px rgba(11, 11, 11, .05);
+}
+html[data-theme="dark"] div.report-box.container { background: #23221f; border-color: #3a3833; }
+.report-box p.report-caption { font-size: .95rem; font-weight: 600; color: #1f8a77; margin: 0 0 .4rem; letter-spacing: .02em; }
+.report-box p.rubric { border-bottom: none !important; }
+.report-box p.rubric.report-title { font-size: 1.35rem; font-weight: 700; margin: .2rem 0 .6rem; }
+.report-box p.rubric.report-h2 { font-size: 1.05rem; font-weight: 700; margin: 1.1rem 0 .3rem; }
+.report-box div.report-dl.container { max-width: none; padding: 0 !important; margin-top: 1rem; font-size: .95rem; }
+/* 내려받기 링크는 코드 글꼴·회색 상자 없이 보통 링크처럼 */
+code.xref.download { font-family: inherit; font-size: inherit; background: none; border: none; padding: 0; }
+.report-box img { border-radius: 6px; }
+
+/* 강의영상 상자 — 보라(영상 콜아웃과 같은 색) */
+div.admonition.video-box { border-color: #9a7424; }
+div.admonition.video-box > .admonition-title { background: rgba(154, 116, 36, .08); }
+div.admonition.video-box > .admonition-title::after { content: none; }
+
+/* 그림 */
+article img { max-width: 100%; }
+/* 개념도(SVG)는 본래 크기가 작게 잡혀 있어(약 485px) 본문 폭을 채우게 한다 — PNG 그림이 보이던 폭과 같다 (2026-10-26) */
+article img[src$=".svg"] { width: 100%; height: auto; }
+
+/* 작은 글자 하한 (저자 2026-10-12, book4보다 작아 보인다는 지적): Pretendard 한글은 맑은 고딕보다 작아 보이므로
+   테마의 작은 글자(왼쪽 목록 .9rem, 바닥글 .875rem)를 .95rem으로 올린다 */
+.bd-sidebar-primary nav.bd-links a, .bd-sidebar-primary .navbar-nav a { font-size: .95rem; }
+.bd-footer-content, .bd-footer-content p { font-size: .95rem; }
+
+/* 사이드바 로고 크기 (저자 2026-10-12): 글자만 남기자 사이드바 폭을 꽉 채워 커졌다 —
+   마크가 있던 직전 판의 글자 폭(약 182px)보다 아주 약간 크게 */
+.navbar-brand.logo img.logo__image { width: 210px; max-width: 100%; height: auto; }   /* book7: 제목 한 줄 */
+
+/* "보고서의 그림" 링크로 왔을 때 그림이 화면 맨 위에 붙지 않게 */
+.report-box [id^="report-figure-"] { scroll-margin-top: 2rem; }
+
+/* 원고의 "상자: …" (build_site.py가 admonition으로 바꾼다, 저자 2026-12-09) — 무채색 상자, 아이콘 없음 */
+div.admonition.book-box { border: 1px solid #d8d5cc; background: #f6f5f1; border-radius: 10px; }
+div.admonition.book-box > .admonition-title { background: #ecebe5; font-weight: 700; font-size: 1.14em; }
+div.admonition.book-box > .admonition-title::before, div.admonition.book-box > .admonition-title::after { content: none; }
+html[data-theme="dark"] div.admonition.book-box { background: #23221f; border-color: #3a3833; }
+html[data-theme="dark"] div.admonition.book-box > .admonition-title { background: #2c2b27; }
+
+/* 장 제목 바로 아래의 "이 장의 질문" (build_site.py가 admonition으로 바꾼다, 저자 2026-12-10) — 장 안의 상자와 구별되게 옅은 청록 */
+div.admonition.chapter-question { border: 1px solid #a9d3ca; background: #f2f8f6; border-radius: 10px; margin-top: 1.2rem; }
+div.admonition.chapter-question > .admonition-title { background: #e2f1ed; color: #17695b; font-weight: 700; font-size: 1.14em; }
+div.admonition.chapter-question > .admonition-title::before, div.admonition.chapter-question > .admonition-title::after { content: none; }
+html[data-theme="dark"] div.admonition.chapter-question { background: #1d2624; border-color: #2f4a44; }
+html[data-theme="dark"] div.admonition.chapter-question > .admonition-title { background: #22302d; color: #7cc7b6; }
+
+/* book8: 상자 종류별 제목 띠 색 (build_site.py가 "#### 상자(종류): 제목"을 클래스로 바꾼다, 저자 2026-12-13)
+   색은 그림 팔레트에서 빌렸다(style-guide.md 표). 처음에는 띠를 그 색으로 칠했으나 너무 강하다는 저자 의견으로(2026-12-13)
+   띠는 그 색을 옅게 섞은 바탕에 검은 글자로, 종류 색은 왼쪽 굵은 선과 종류 이름표에만 진하게 쓴다. */
+div.admonition.book-box {
+  --box-c: #6b6b6b;
+  border: 1px solid color-mix(in srgb, var(--box-c) 30%, #fff);
+  border-left: 4px solid var(--box-c);
+  background: #fcfcfa; }
+div.admonition.book-box > .admonition-title {
+  background: color-mix(in srgb, var(--box-c) 12%, #fff); color: #1a1a1a; }
+div.admonition.book-box > .admonition-title::before {
+  content: var(--box-kind); position: static; display: block; width: auto; height: auto;
+  margin: 0 0 .1em 0; padding: 0; background: none; -webkit-mask: none; mask: none;
+  font-size: .72em; font-weight: 600; letter-spacing: .02em;
+  color: color-mix(in srgb, var(--box-c) 75%, #000); }
+div.admonition.box-study   { --box-c: #1F3F8F; --box-kind: "연구 소개"; }
+div.admonition.box-concept { --box-c: #009E73; --box-kind: "개념"; }
+div.admonition.box-pair    { --box-c: #DB9600; --box-kind: "헷갈리기 쉬운 두 개념"; }
+div.admonition.box-myth    { --box-c: #D55E00; --box-kind: "흔한 오해"; }
+div.admonition.box-reading { --box-c: #CC79A7; }   /* 이름표 없음(저자 2026-12-16): 제목만으로 무엇인지 드러나는 사례, 논쟁, 인물 */
+div.admonition.box-reading > .admonition-title::before { content: none; display: none; }
+div.admonition.box-summary { --box-c: #6BAED6; --box-kind: "요약"; }
+html[data-theme="dark"] div.admonition.book-box {
+  background: #23221f; border-color: color-mix(in srgb, var(--box-c) 35%, #23221f); border-left-color: var(--box-c); }
+html[data-theme="dark"] div.admonition.book-box > .admonition-title {
+  background: color-mix(in srgb, var(--box-c) 14%, #23221f); color: #e8e6e0; }
+html[data-theme="dark"] div.admonition.book-box > .admonition-title::before {
+  color: color-mix(in srgb, var(--box-c) 70%, #fff); }
+/* 시작하며의 구성 그림과 다음 문단 사이에 한 줄 띄움(저자 2026-12-17) */
+img[src$="book-map.png"] { display: block; margin-bottom: 1.75em; }
